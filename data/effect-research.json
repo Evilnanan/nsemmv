@@ -10,7 +10,7 @@
     "withMechanicsOnly": 41,
     "nativeStacking": 644,
     "catalog": 2266,
-    "catalogWithDetails": 2149
+    "catalogWithDetails": 2150
   },
   "effects": {
     "0": {
@@ -29406,15 +29406,18 @@
       "states": [
         2095
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8982202
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "godfrey-charge"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
         "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "各动作进入与命中相对时序、完整武器卸下及联机。原生持握位置切换后已取得的增攻继续计时"
       ],
       "gameplayVerified": false
     },
@@ -50854,6 +50857,7 @@
   "frostStealthEvidenceSha256": "b3dddf200bd0085788054b87a9fba4e13dcf8db6d574224318112ac9c6fc4707",
   "friedeFrostEvidenceSha256": "e6db9a8c8793842d5a355f2d4317519af247cbbdcfe3e3820886cbee5cb04799",
   "weaponAilmentsEvidenceSha256": "d4db3acc11e1b9ca2a45f8d9c568febda6e8900f05ad95b9f7d6b65bce77411c",
+  "godfreyChargeEvidenceSha256": "dfbee8fec0b089774879c4f9a36c0f0f5d4a640f960517aeb8e021c98341b5a0",
   "duchessStealthEvidenceSha256": "1bacf7b86e05ea11a7eea71b4acf1a2f4e9eede181de9067079a3aec8e6430c3",
   "undertakerContactEvidenceSha256": "41b3426c06a935731345a6273092c00e00b3c8dc05e8b4ac8fa98fd13e65d2b4",
   "guardianUltimateEvidenceSha256": "0aa635b470e79e39e70d10ba7925ac8ae864d89aeb5c9e17cc848b0e15185e0a",

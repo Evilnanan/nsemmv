@@ -1398,6 +1398,17 @@ if not args.extract_only:
     assert {k: len(v) for k, v in weapon_ailments['checks'].items()} == dict(
         assembly=18, onset=12, recipients=99, mixed=27, lifecycle=10, art=12, outgoing=8, lease=8, pulses=9)
     assert all(len(row['packets']) == 13 for row in weapon_ailments['checks']['outgoing'])
+godfrey_charge_path = ROOT / 'data/effect-godfrey-charge-evidence.json'
+godfrey_charge = json.loads(godfrey_charge_path.read_text())
+if not args.extract_only:
+    assert godfrey_charge['schema'] == 1 and not godfrey_charge['gameplayVerified']
+    assert godfrey_charge['regulationSha256'] == catalog['regulationSha256']
+    assert godfrey_charge['exeSha256'] == evidence['exeSha256'] and godfrey_charge['paramSha256'] == evidence['paramSha256']
+    assert godfrey_charge['paramHashes']['EquipParamWeapon'] == weapon_variants['paramHashes']['EquipParamWeapon']
+    assert godfrey_charge['paramHashes']['AttachEffectParam'] == spell_duration['attachParamSha256']
+    assert {k: len(v) for k, v in godfrey_charge['checks'].items()} == dict(slots=42, windows=176, duration=18)
+    for row in godfrey_charge['checks']['windows']:
+        assert row['attackRates'] == [godfrey_charge['rate'] if row['life'] else 1] * 5
 duchess_stealth_path = ROOT / 'data/effect-duchess-stealth-evidence.json'
 duchess_stealth = json.loads(duchess_stealth_path.read_text())
 if not args.extract_only:
@@ -1536,6 +1547,7 @@ if args.extract:
     needed.update(f['root'] for f in weapon_ailment_families.values())
     needed.update(branch[1] for branch in weapon_bloodflame['branches'].values())
     needed.add(weapon_bloodflame['payload'])
+    needed.add(godfrey_charge['seed'])
     for id in catalog['effects']:
         a = attaches[id]
         roots = {field: int(a[field]) for field in ROOTS if a[field] > 0}
@@ -1958,6 +1970,7 @@ STACKING_RULES = {
     'friede-frost': ('不可叠加', '冻伤增攻只生效一份，再次触发刷新持续时间', ['friede-frost', 'frost-stealth']),
     'weapon-ailment-refresh': ('不可叠加', '同一增攻只生效一份，再次触发刷新持续时间', ['weapon-ailments']),
     'weapon-ailment-layers': ('可叠加', '每次出血增攻各自计时，倍率相乘。再发动战技刷新血焰', ['weapon-ailments']),
+    'godfrey-charge': ('不可叠加', '再次使出蓄力重攻击刷新持续时间', ['godfrey-charge']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2705,6 +2718,17 @@ for id, effect in source['effects'].items():
                      restrictions=[], scope=[], duration=weapon_bloodflame['buildupDuration'], interval=weapon_bloodflame['buildupInterval']),
             ])
             rule = 'weapon-ailment-layers'
+    if int(id) == godfrey_charge['effect']:
+        assert effect['roots'] == {'passiveSpEffectId_1': godfrey_charge['root']}
+        seed, leaf = (source['spells'][str(godfrey_charge[key])] for key in ('seed', 'leaf'))
+        assert seed['cycleOccurrenceSpEffectId'] == godfrey_charge['leaf']
+        assert leaf['effectEndurance'] == godfrey_charge['duration']
+        assert all(leaf[f'{channel}AttackRate'] == godfrey_charge['rate'] for channel in ('physics', 'magic', 'fire', 'thunder', 'dark'))
+        blocks = [dict(source=godfrey_charge['leaf'], phase='使出蓄力重攻击时', linked=False,
+                       values=[['攻击倍率', '+' + num((godfrey_charge['rate'] - 1) * 100) + '%']],
+                       restrictions=['葛孚雷的王斧'], scope=[], duration=godfrey_charge['duration'], interval=None)]
+        info = None
+        rule = 'godfrey-charge'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -3941,6 +3965,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('完整装备切换、场景碰撞及联机。已验证武器本体的装配与常规异常发作通知')
         if weapon_ailment_families[id]['layers']:
             questions.append('可同时活跃的层数上限、实际战技调度、火属性的最终信仰补正、换手时附魔的移除')
+    if rules[id] == 'godfrey-charge':
+        questions.append('各动作进入与命中相对时序、完整武器卸下及联机。原生持握位置切换后已取得的增攻继续计时')
     if rules[id] == 'nearby-rot-recovery':
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他腐败来源与动作中断、当前 HP 最终写入／上限、DLL／完整装备重建／卸下／死亡／重载／多人；已验证原生发作、条件清理与再发作、范围通知的显式接收、恢复量取整／组合及持续时间刷新')
     if rules[id] == 'nearby-ailment-attack':
@@ -4195,6 +4221,7 @@ research['ailmentGrowthEvidenceSha256'] = hashlib.sha256(ailment_growth_path.rea
 research['frostStealthEvidenceSha256'] = hashlib.sha256(frost_stealth_path.read_bytes()).hexdigest()
 research['friedeFrostEvidenceSha256'] = hashlib.sha256(friede_frost_path.read_bytes()).hexdigest()
 research['weaponAilmentsEvidenceSha256'] = hashlib.sha256(weapon_ailments_path.read_bytes()).hexdigest()
+research['godfreyChargeEvidenceSha256'] = hashlib.sha256(godfrey_charge_path.read_bytes()).hexdigest()
 research['duchessStealthEvidenceSha256'] = hashlib.sha256(duchess_stealth_path.read_bytes()).hexdigest()
 research['undertakerContactEvidenceSha256'] = hashlib.sha256(undertaker_contact_path.read_bytes()).hexdigest()
 research['guardianUltimateEvidenceSha256'] = hashlib.sha256(guardian_ultimate_path.read_bytes()).hexdigest()

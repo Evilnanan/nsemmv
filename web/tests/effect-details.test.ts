@@ -1567,6 +1567,19 @@ describe("MMV effect details", () => {
     ]);
   });
 
+  it("shows the charge-triggered Axe of Godfrey boost separately from a weapon skill", () => {
+    expect(research.godfreyChargeEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-godfrey-charge-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    const detail = effectDetail(9230500)!;
+    expect(detail.stacking).toBe("不可叠加");
+    expect(detail.stackingDetail).toContain("刷新持续时间");
+    expect(detail.blocks).toMatchObject([{
+      source: 8982202, phase: "使出蓄力重攻击时", restrictions: ["葛孚雷的王斧"],
+      values: [["攻击倍率", "+20%"]], duration: 15, interval: null,
+    }]);
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(
