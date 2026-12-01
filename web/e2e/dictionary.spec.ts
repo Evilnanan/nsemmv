@@ -122,6 +122,18 @@ test("dictionary works without a save, preserves distinct variants and exposes n
   await expect(detail).toContainText("对方格挡精力伤害");
   await expect(detail).toContainText("各层独立计时，倍率相乘");
   await backToList(page, isMobile);
+  for (const [name, id, value] of [
+    ["无上庇佑", 9031000, "0.5 米"],
+    ["女王的庇佑", 9111500, "5 枚"],
+    ["黄金一族的庇佑", 9150400, "0.1 → 4.5 米"],
+  ] as const) {
+    await search.fill(name);
+    await page.locator(`[data-effect-id="${id}"]`).click();
+    await expect(detail).toContainText("蓄力重攻击时");
+    await expect(detail).toContainText("不可叠加");
+    await expect(detail).toContainText(value);
+    await backToList(page, isMobile);
+  }
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");

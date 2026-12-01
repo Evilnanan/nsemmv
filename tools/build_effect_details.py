@@ -1446,6 +1446,23 @@ if not args.extract_only:
     for row in frayed_stance['checks']['packets']:
         rate = frayed_stance['attackRate'] ** row['layers'] if row['weapon'] > 0 else 1
         assert all(math.isclose(value, rate, abs_tol=1e-6) for value in row['rates'])
+charged_waves_path = ROOT / 'data/effect-charged-weapon-shockwaves-evidence.json'
+charged_waves = json.loads(charged_waves_path.read_text())
+charged_wave_families = charged_waves['effects']
+if not args.extract_only:
+    assert charged_waves['schema'] == 1 and not charged_waves['gameplayVerified']
+    assert charged_waves['regulationSha256'] == catalog['regulationSha256']
+    assert charged_waves['exeSha256'] == evidence['exeSha256'] and charged_waves['paramSha256'] == evidence['paramSha256']
+    assert charged_waves['paramHashes'] == {k: v for k, v in weapon_ailments['paramHashes'].items() if k != 'ReinforceParamWeapon'} | {
+        'AttachEffectParam': spell_duration['attachParamSha256']}
+    assert set(charged_wave_families) == {'9031000', '9111500', '9150400'}
+    assert {k: len(v) for k, v in charged_waves['checks'].items()} == dict(projectiles=36, radii=28, dispatch=180)
+    for row in charged_waves['checks']['dispatch']:
+        assert bool(row['bullet']) == (row['active'] and row['ready'])
+    wave_projectiles = {row['bullet']: row for row in charged_waves['checks']['projectiles'] if row['fps'] == 60}
+    assert wave_projectiles[4196]['emitted'] == 0
+    wave_radii = {row['elapsed']: row['radius'] for row in charged_waves['checks']['radii'] if row['bullet'] == 4195}
+    assert wave_radii[.06] == wave_radii[.2]
 duchess_stealth_path = ROOT / 'data/effect-duchess-stealth-evidence.json'
 duchess_stealth = json.loads(duchess_stealth_path.read_text())
 if not args.extract_only:
@@ -2016,6 +2033,7 @@ STACKING_RULES = {
     'shared-order': ('不可叠加', '重复施加会刷新。与黄金树立誓、振奋香相互覆盖，后施加的生效', ['shared-order']),
     'twin-princes': ('不可叠加', '多份效果共用连击累积和发射节奏', ['twin-princes']),
     'frayed-stance': ('可叠加', '各层独立计时，倍率相乘', ['frayed-stance']),
+    'charged-weapon-shockwaves': ('不可叠加', '同一次蓄力重攻击只触发一轮', ['charged-weapon-shockwaves']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2821,6 +2839,32 @@ for id, effect in source['effects'].items():
         info = None
         notes.append('攻击增益也适用于其他武器。魔法和祷告同样提高对方的格挡精力损耗。')
         rule = 'frayed-stance'
+    if id in charged_wave_families:
+        family = charged_wave_families[id]
+        root = family['root']
+        assert effect['roots'] == {'passiveSpEffectId_1': root}
+        assert source['spells'][str(root)]['stateInfo'] == family['state']
+        if id == '9031000':
+            weapon, action = '神躯化剑', '释放圣属性光波'
+            wave = wave_projectiles[890000905]
+            values = [['光波数量', num(wave['emitted']) + ' 道'],
+                      ['光波判定半径', num(wave['startRadius']) + ' 米']]
+        elif id == '9111500':
+            weapon, action = '玛莉卡的石槌', '释放圣属性冲击波'
+            wave = wave_projectiles[892000000]
+            burst = wave_projectiles[wave['child']]
+            values = [['初始弹体', num(wave['emitted']) + ' 枚'],
+                      ['后续冲击判定半径', num(burst['startRadius']) + ' 米']]
+        else:
+            weapon, action = '葛瑞克的王斧', '释放撼地冲击波'
+            wave = wave_projectiles[4195]
+            values = [['冲击波数量', num(wave['emitted']) + ' 道'],
+                      ['判定半径', num(wave_radii[0]) + ' → ' + num(wave_radii[.06]) + ' 米'],
+                      ['扩张用时', num(.06) + ' 秒']]
+        blocks = [dict(source=root, phase='蓄力重攻击时 · ' + action, linked=False,
+                       values=values, restrictions=[weapon], scope=[], duration=None, interval=None)]
+        info = None
+        rule = 'charged-weapon-shockwaves'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -4065,6 +4109,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('全部动作的命中累积、切换持握、光球追踪及派生弹体的时序、完整场景碰撞与伤害写入。已核对原生选敌、发射数量及连击计时')
     if rules[id] == 'frayed-stance':
         questions.append('基础动画循环长度、完整换装和动作中断、实际伤害写入及层数上限。已核对两种架势的动作窗口、独立计时、武器和法术的伤害倍率分流')
+    if rules[id] == 'charged-weapon-shockwaves':
+        questions.append('完整动作中断、实际场景弹道与碰撞、命中记录合并及联机。已验证蓄力事件、武器位置、原生发射数量和判定半径')
     if rules[id] == 'nearby-rot-recovery':
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他腐败来源与动作中断、当前 HP 最终写入／上限、DLL／完整装备重建／卸下／死亡／重载／多人；已验证原生发作、条件清理与再发作、范围通知的显式接收、恢复量取整／组合及持续时间刷新')
     if rules[id] == 'nearby-ailment-attack':
@@ -4323,6 +4369,7 @@ research['godfreyChargeEvidenceSha256'] = hashlib.sha256(godfrey_charge_path.rea
 research['sharedOrderEvidenceSha256'] = hashlib.sha256(shared_order_path.read_bytes()).hexdigest()
 research['twinPrincesEvidenceSha256'] = hashlib.sha256(twin_princes_path.read_bytes()).hexdigest()
 research['frayedStanceEvidenceSha256'] = hashlib.sha256(frayed_stance_path.read_bytes()).hexdigest()
+research['chargedWeaponShockwavesEvidenceSha256'] = hashlib.sha256(charged_waves_path.read_bytes()).hexdigest()
 research['duchessStealthEvidenceSha256'] = hashlib.sha256(duchess_stealth_path.read_bytes()).hexdigest()
 research['undertakerContactEvidenceSha256'] = hashlib.sha256(undertaker_contact_path.read_bytes()).hexdigest()
 research['guardianUltimateEvidenceSha256'] = hashlib.sha256(guardian_ultimate_path.read_bytes()).hexdigest()

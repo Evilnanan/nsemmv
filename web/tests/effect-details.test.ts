@@ -1624,6 +1624,27 @@ describe("MMV effect details", () => {
     expect(detail.notes.join(" ")).toContain("魔法和祷告同样提高对方的格挡精力损耗");
   });
 
+  it("shows charged shockwave counts, hit radii, and stacking by weapon", () => {
+    expect(research.chargedWeaponShockwavesEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-charged-weapon-shockwaves-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    for (const { id, root, weapon, values } of [
+      { id: 9031000, root: 8980200, weapon: "神躯化剑", values: [["光波数量", "1 道"], ["光波判定半径", "0.5 米"]] },
+      { id: 9111500, root: 8981300, weapon: "玛莉卡的石槌", values: [["初始弹体", "5 枚"], ["后续冲击判定半径", "1.5 米"]] },
+      { id: 9150400, root: 8981600, weapon: "葛瑞克的王斧", values: [
+        ["冲击波数量", "1 道"], ["判定半径", "0.1 → 4.5 米"], ["扩张用时", "0.06 秒"],
+      ] },
+    ]) {
+      const detail = effectDetail(id)!;
+      expect(detail.stacking).toBe("不可叠加");
+      expect(detail.stackingDetail).toBe("同一次蓄力重攻击只触发一轮");
+      expect(detail.blocks).toMatchObject([{
+        source: root, restrictions: [weapon], values, duration: null, interval: null,
+        phase: expect.stringMatching(/^蓄力重攻击时/),
+      }]);
+    }
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(
