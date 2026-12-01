@@ -1420,6 +1420,20 @@ if not args.extract_only:
     assert {k: len(v) for k, v in shared_order['checks'].items()} == dict(cast=72, queue=7, filter=44, attack=78, overlap=16, duration=24)
     assert shared_order['projectiles']['804000000']['targetMask'] == 4
     assert shared_order['projectiles']['804000003']['targetMask'] == 2
+twin_princes_path = ROOT / 'data/effect-twin-princes-evidence.json'
+twin_princes = json.loads(twin_princes_path.read_text())
+if not args.extract_only:
+    assert twin_princes['schema'] == 1 and not twin_princes['gameplayVerified']
+    assert twin_princes['regulationSha256'] == catalog['regulationSha256']
+    assert twin_princes['exeSha256'] == evidence['exeSha256'] and twin_princes['paramSha256'] == evidence['paramSha256']
+    assert twin_princes['paramHashes'] == weapon_ailments['paramHashes']
+    assert {k: len(v) for k, v in twin_princes['checks'].items()} == dict(
+        assembly=4, markers=30, schedules=36, rearm=15, queue=1, shots=30, route=4, relations=11, scans=27)
+    for row in twin_princes['checks']['route']:
+        assert row['route'] == list(range(row['targets'])) * twin_princes['shotsPerTarget']
+    for row in twin_princes['checks']['scans']:
+        assert row['settings'][:2] == [twin_princes['maxTargets'], twin_princes['searchRadius']]
+        assert row['shots'] == (len(row['chosen']) * twin_princes['shotsPerTarget'] or twin_princes['shotsWithoutTarget'])
 duchess_stealth_path = ROOT / 'data/effect-duchess-stealth-evidence.json'
 duchess_stealth = json.loads(duchess_stealth_path.read_text())
 if not args.extract_only:
@@ -1560,6 +1574,7 @@ if args.extract:
     needed.add(weapon_bloodflame['payload'])
     needed.add(godfrey_charge['seed'])
     needed.update((shared_order['seed'], shared_order['buff']))
+    needed.update((twin_princes['root'], twin_princes['leaf']))
     for id in catalog['effects']:
         a = attaches[id]
         roots = {field: int(a[field]) for field in ROOTS if a[field] > 0}
@@ -1986,6 +2001,7 @@ STACKING_RULES = {
     'weapon-ailment-layers': ('可叠加', '每次出血增攻各自计时，倍率相乘。再发动战技刷新血焰', ['weapon-ailments']),
     'godfrey-charge': ('不可叠加', '再次使出蓄力重攻击刷新持续时间', ['godfrey-charge']),
     'shared-order': ('不可叠加', '重复施加会刷新。与黄金树立誓、振奋香相互覆盖，后施加的生效', ['shared-order']),
+    'twin-princes': ('不可叠加', '多份效果共用连击累积和发射节奏', ['twin-princes']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2756,6 +2772,23 @@ for id, effect in source['effects'].items():
                        restrictions=['黄金律法大剑', '自身与附近队友'], scope=[], duration=shared_order['duration'], interval=None)]
         info = None
         rule = 'shared-order'
+    if int(id) == twin_princes['attach']:
+        assert effect['roots'] == {'passiveSpEffectId_1': twin_princes['missingAttachRoot']}
+        root, leaf = (source['spells'][str(twin_princes[key])] for key in ('root', 'leaf'))
+        assert root['accumuOverVal'] == twin_princes['threshold'] and root['accumuVal'] == twin_princes['pointsPerSecond']
+        assert leaf['behaviorId'] == twin_princes['behavior'] and leaf['motionInterval'] == twin_princes['sustainedInterval']
+        blocks = [dict(source=twin_princes['root'], branches=[twin_princes['leaf']],
+                       phase='连击达标时 · 发射追踪光球', linked=False,
+                       values=[['连击门槛', num(root['accumuOverVal']) + ' 点'],
+                               ['搜敌半径', num(twin_princes['searchRadius']) + ' 米'],
+                               ['每轮每个选中目标', num(twin_princes['shotsPerTarget']) + ' 枚'],
+                               ['伤害类型', '圣属性']],
+                       restrictions=['孪生王子大剑'], scope=[], duration=None, interval=None)]
+        info = None
+        notes.extend([f'优先选取最近的 {twin_princes["maxTargets"]} 个敌人，无目标时仍发射 {twin_princes["shotsWithoutTarget"]} 枚。',
+                      f'不同攻击累积点数不同。连击进度每秒减少 {num(-root["accumuVal"])} 点，发射时保留累积。',
+                      f'持续达标时约每 {num(leaf["motionInterval"])} 秒发射一轮。效果消退后再次达标可重新触发。'])
+        rule = 'twin-princes'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -3996,6 +4029,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('各动作进入与命中相对时序、完整武器卸下及联机。原生持握位置切换后已取得的增攻继续计时')
     if rules[id] == 'shared-order':
         questions.append('场景碰撞、队友接收的距离边界、实际伤害写入与联机。已验证两个弹体的阵营筛选、套用与覆盖')
+    if rules[id] == 'twin-princes':
+        questions.append('全部动作的命中累积、切换持握、光球追踪及派生弹体的时序、完整场景碰撞与伤害写入。已核对原生选敌、发射数量及连击计时')
     if rules[id] == 'nearby-rot-recovery':
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他腐败来源与动作中断、当前 HP 最终写入／上限、DLL／完整装备重建／卸下／死亡／重载／多人；已验证原生发作、条件清理与再发作、范围通知的显式接收、恢复量取整／组合及持续时间刷新')
     if rules[id] == 'nearby-ailment-attack':
@@ -4252,6 +4287,7 @@ research['friedeFrostEvidenceSha256'] = hashlib.sha256(friede_frost_path.read_by
 research['weaponAilmentsEvidenceSha256'] = hashlib.sha256(weapon_ailments_path.read_bytes()).hexdigest()
 research['godfreyChargeEvidenceSha256'] = hashlib.sha256(godfrey_charge_path.read_bytes()).hexdigest()
 research['sharedOrderEvidenceSha256'] = hashlib.sha256(shared_order_path.read_bytes()).hexdigest()
+research['twinPrincesEvidenceSha256'] = hashlib.sha256(twin_princes_path.read_bytes()).hexdigest()
 research['duchessStealthEvidenceSha256'] = hashlib.sha256(duchess_stealth_path.read_bytes()).hexdigest()
 research['undertakerContactEvidenceSha256'] = hashlib.sha256(undertaker_contact_path.read_bytes()).hexdigest()
 research['guardianUltimateEvidenceSha256'] = hashlib.sha256(guardian_ultimate_path.read_bytes()).hexdigest()

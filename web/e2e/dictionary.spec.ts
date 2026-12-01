@@ -106,6 +106,14 @@ test("dictionary works without a save, preserves distinct variants and exposes n
   await expect(detail).toContainText("×2");
   await expect(detail).toContainText("与黄金树立誓、振奋香相互覆盖");
   await backToList(page, isMobile);
+  await search.fill("孪生王子的庇佑");
+  await page.locator('[data-effect-id="9040603"]').click();
+  await expect(detail).toContainText("25 点");
+  await expect(detail).toContainText("10 米");
+  await expect(detail).toContainText("每轮每个选中目标");
+  await expect(detail).toContainText("3 枚");
+  await expect(detail).toContainText("约每 5 秒发射一轮");
+  await backToList(page, isMobile);
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");

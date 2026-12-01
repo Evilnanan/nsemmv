@@ -1,0 +1,5694 @@
+{
+  "schema": 1,
+  "gameplayVerified": false,
+  "regulationSha256": "f7c39ad0cad7653530df4c119b96c9b09abc0d38dccf32dd649275a160bf0342",
+  "exeSha256": "9545e8732919bb6a63904cb73223641b3c4f9a67869be5722612acca413e8b3a",
+  "paramSha256": "07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176",
+  "paramHashes": {
+    "EquipParamWeapon": "28adf74850c88ca0b4bb01f355c4f1f8e1b662a56d77894ae74d591b72c1a0ea",
+    "ReinforceParamWeapon": "3d21d0bb1803fbe9df43b083414e365bdd62fa9d13e71c5282898136caae48fd",
+    "BehaviorParam_PC": "f8fa3fd27cb98d45a3e24c69d71d8751df9202e6e379dc34fd77d4ef2e1240bb",
+    "AtkParam_Pc": "1ec1893420053cbfb06e3efb269ade4ba9d6a617d1d3dbb370e837847be05676",
+    "Bullet": "ddce4888040a061cf982a237e8f6e3ddce5f2162a238865a072f75d27b5e9d44"
+  },
+  "attach": 9040603,
+  "missingAttachRoot": 8981505,
+  "weapon": 3560000,
+  "root": 1092460,
+  "leaf": 1092461,
+  "threshold": 25,
+  "pointsPerSecond": -2,
+  "sustainedInterval": 5,
+  "shotsPerTarget": 3,
+  "searchRadius": 10,
+  "maxTargets": 3,
+  "shotsWithoutTarget": 3,
+  "behavior": 890000902,
+  "bullets": [
+    300003000,
+    300003001
+  ],
+  "attack": {
+    "id": 2310736,
+    "darkBase": 55,
+    "darkCorrection": 130
+  },
+  "checks": {
+    "assembly": [
+      {
+        "weapon": 3560000,
+        "reinforceId": 400,
+        "passive": [
+          1092460
+        ],
+        "hit": [
+          2,
+          2
+        ]
+      },
+      {
+        "weapon": 3560001,
+        "reinforceId": 401,
+        "passive": [
+          1092460
+        ],
+        "hit": []
+      },
+      {
+        "weapon": 3560002,
+        "reinforceId": 402,
+        "passive": [
+          1092460
+        ],
+        "hit": []
+      },
+      {
+        "weapon": 3750000,
+        "reinforceId": 100,
+        "passive": [],
+        "hit": []
+      }
+    ],
+    "markers": [
+      {
+        "copies": 0,
+        "marker": 6900,
+        "points": 2,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 0,
+        "marker": 6901,
+        "points": 4,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 0,
+        "marker": 6902,
+        "points": 6,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 0,
+        "marker": 6903,
+        "points": 8,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 0,
+        "marker": 6904,
+        "points": 10,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 0,
+        "marker": 6905,
+        "points": 12,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 0,
+        "marker": 6906,
+        "points": 14,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 0,
+        "marker": 6907,
+        "points": 16,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 0,
+        "marker": 6908,
+        "points": 18,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 0,
+        "marker": 6909,
+        "points": 20,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6900,
+        "points": 2,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6901,
+        "points": 4,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6902,
+        "points": 6,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6903,
+        "points": 8,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6904,
+        "points": 10,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6905,
+        "points": 12,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6906,
+        "points": 14,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6907,
+        "points": 16,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6908,
+        "points": 18,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          18,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 1,
+        "marker": 6909,
+        "points": 20,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6900,
+        "points": 2,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6901,
+        "points": 4,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6902,
+        "points": 6,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6903,
+        "points": 8,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6904,
+        "points": 10,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6905,
+        "points": 12,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6906,
+        "points": 14,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6907,
+        "points": 16,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6908,
+        "points": 18,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          18,
+          0,
+          0
+        ]
+      },
+      {
+        "copies": 3,
+        "marker": 6909,
+        "points": 20,
+        "counters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ]
+      }
+    ],
+    "schedules": [
+      {
+        "fps": 30,
+        "copies": 0,
+        "case": "below",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 30,
+        "copies": 0,
+        "case": "threshold",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 30,
+        "copies": 0,
+        "case": "sustained",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 30,
+        "copies": 0,
+        "case": "separated",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "case": "below",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 24,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 22,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 90,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 120,
+            "points": 16,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "case": "threshold",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 30,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 60,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 77,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 90,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 120,
+            "points": 17,
+            "lease": null
+          }
+        ],
+        "requests": [
+          {
+            "frame": 16,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "case": "sustained",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 7,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 13,
+            "points": 40,
+            "lease": null
+          },
+          {
+            "frame": 14,
+            "points": 40,
+            "lease": 1.5
+          },
+          {
+            "frame": 19,
+            "points": 60,
+            "lease": 1.5
+          },
+          {
+            "frame": 25,
+            "points": 80,
+            "lease": 1.5
+          },
+          {
+            "frame": 30,
+            "points": 78,
+            "lease": 1.5
+          },
+          {
+            "frame": 31,
+            "points": 98,
+            "lease": 1.5
+          },
+          {
+            "frame": 37,
+            "points": 118,
+            "lease": 1.5
+          },
+          {
+            "frame": 43,
+            "points": 138,
+            "lease": 1.5
+          },
+          {
+            "frame": 49,
+            "points": 158,
+            "lease": 1.5
+          },
+          {
+            "frame": 55,
+            "points": 178,
+            "lease": 1.5
+          },
+          {
+            "frame": 60,
+            "points": 176,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 196,
+            "lease": 1.5
+          },
+          {
+            "frame": 67,
+            "points": 216,
+            "lease": 1.5
+          },
+          {
+            "frame": 73,
+            "points": 236,
+            "lease": 1.5
+          },
+          {
+            "frame": 79,
+            "points": 256,
+            "lease": 1.5
+          },
+          {
+            "frame": 85,
+            "points": 276,
+            "lease": 1.5
+          },
+          {
+            "frame": 90,
+            "points": 274,
+            "lease": 1.5
+          },
+          {
+            "frame": 91,
+            "points": 294,
+            "lease": 1.5
+          },
+          {
+            "frame": 97,
+            "points": 314,
+            "lease": 1.5
+          },
+          {
+            "frame": 103,
+            "points": 334,
+            "lease": 1.5
+          },
+          {
+            "frame": 109,
+            "points": 354,
+            "lease": 1.5
+          },
+          {
+            "frame": 115,
+            "points": 374,
+            "lease": 1.5
+          },
+          {
+            "frame": 120,
+            "points": 372,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 392,
+            "lease": 1.5
+          },
+          {
+            "frame": 127,
+            "points": 412,
+            "lease": 1.5
+          },
+          {
+            "frame": 133,
+            "points": 432,
+            "lease": 1.5
+          },
+          {
+            "frame": 139,
+            "points": 452,
+            "lease": 1.5
+          },
+          {
+            "frame": 145,
+            "points": 472,
+            "lease": 1.5
+          },
+          {
+            "frame": 150,
+            "points": 470,
+            "lease": 1.5
+          },
+          {
+            "frame": 151,
+            "points": 490,
+            "lease": 1.5
+          },
+          {
+            "frame": 157,
+            "points": 510,
+            "lease": 1.5
+          },
+          {
+            "frame": 163,
+            "points": 530,
+            "lease": 1.5
+          },
+          {
+            "frame": 169,
+            "points": 550,
+            "lease": 1.5
+          },
+          {
+            "frame": 175,
+            "points": 570,
+            "lease": 1.5
+          },
+          {
+            "frame": 180,
+            "points": 568,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 15,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          },
+          {
+            "frame": 166,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "case": "separated",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 7,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 36,
+            "lease": null
+          },
+          {
+            "frame": 61,
+            "points": 36,
+            "lease": 1.5
+          },
+          {
+            "frame": 90,
+            "points": 34,
+            "lease": 1.5
+          },
+          {
+            "frame": 120,
+            "points": 32,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 62,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "case": "below",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 24,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 22,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 90,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 120,
+            "points": 16,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "case": "threshold",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 30,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 60,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 77,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 90,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 120,
+            "points": 17,
+            "lease": null
+          }
+        ],
+        "requests": [
+          {
+            "frame": 16,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "case": "sustained",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 7,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 13,
+            "points": 40,
+            "lease": null
+          },
+          {
+            "frame": 14,
+            "points": 40,
+            "lease": 1.5
+          },
+          {
+            "frame": 19,
+            "points": 60,
+            "lease": 1.5
+          },
+          {
+            "frame": 25,
+            "points": 80,
+            "lease": 1.5
+          },
+          {
+            "frame": 30,
+            "points": 78,
+            "lease": 1.5
+          },
+          {
+            "frame": 31,
+            "points": 98,
+            "lease": 1.5
+          },
+          {
+            "frame": 37,
+            "points": 118,
+            "lease": 1.5
+          },
+          {
+            "frame": 43,
+            "points": 138,
+            "lease": 1.5
+          },
+          {
+            "frame": 49,
+            "points": 158,
+            "lease": 1.5
+          },
+          {
+            "frame": 55,
+            "points": 178,
+            "lease": 1.5
+          },
+          {
+            "frame": 60,
+            "points": 176,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 196,
+            "lease": 1.5
+          },
+          {
+            "frame": 67,
+            "points": 216,
+            "lease": 1.5
+          },
+          {
+            "frame": 73,
+            "points": 236,
+            "lease": 1.5
+          },
+          {
+            "frame": 79,
+            "points": 256,
+            "lease": 1.5
+          },
+          {
+            "frame": 85,
+            "points": 276,
+            "lease": 1.5
+          },
+          {
+            "frame": 90,
+            "points": 274,
+            "lease": 1.5
+          },
+          {
+            "frame": 91,
+            "points": 294,
+            "lease": 1.5
+          },
+          {
+            "frame": 97,
+            "points": 314,
+            "lease": 1.5
+          },
+          {
+            "frame": 103,
+            "points": 334,
+            "lease": 1.5
+          },
+          {
+            "frame": 109,
+            "points": 354,
+            "lease": 1.5
+          },
+          {
+            "frame": 115,
+            "points": 374,
+            "lease": 1.5
+          },
+          {
+            "frame": 120,
+            "points": 372,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 392,
+            "lease": 1.5
+          },
+          {
+            "frame": 127,
+            "points": 412,
+            "lease": 1.5
+          },
+          {
+            "frame": 133,
+            "points": 432,
+            "lease": 1.5
+          },
+          {
+            "frame": 139,
+            "points": 452,
+            "lease": 1.5
+          },
+          {
+            "frame": 145,
+            "points": 472,
+            "lease": 1.5
+          },
+          {
+            "frame": 150,
+            "points": 470,
+            "lease": 1.5
+          },
+          {
+            "frame": 151,
+            "points": 490,
+            "lease": 1.5
+          },
+          {
+            "frame": 157,
+            "points": 510,
+            "lease": 1.5
+          },
+          {
+            "frame": 163,
+            "points": 530,
+            "lease": 1.5
+          },
+          {
+            "frame": 169,
+            "points": 550,
+            "lease": 1.5
+          },
+          {
+            "frame": 175,
+            "points": 570,
+            "lease": 1.5
+          },
+          {
+            "frame": 180,
+            "points": 568,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 15,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          },
+          {
+            "frame": 166,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "case": "separated",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 7,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 36,
+            "lease": null
+          },
+          {
+            "frame": 61,
+            "points": 36,
+            "lease": 1.5
+          },
+          {
+            "frame": 90,
+            "points": 34,
+            "lease": 1.5
+          },
+          {
+            "frame": 120,
+            "points": 32,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 62,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "case": "below",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "case": "threshold",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "case": "sustained",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "case": "separated",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "case": "below",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 24,
+            "lease": null
+          },
+          {
+            "frame": 61,
+            "points": 22,
+            "lease": null
+          },
+          {
+            "frame": 121,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 181,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 16,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "case": "threshold",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 121,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 153,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 181,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 17,
+            "lease": null
+          }
+        ],
+        "requests": [
+          {
+            "frame": 31,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "case": "sustained",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 27,
+            "points": 40,
+            "lease": null
+          },
+          {
+            "frame": 28,
+            "points": 40,
+            "lease": 1.5
+          },
+          {
+            "frame": 39,
+            "points": 60,
+            "lease": 1.5
+          },
+          {
+            "frame": 51,
+            "points": 80,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 78,
+            "lease": 1.5
+          },
+          {
+            "frame": 63,
+            "points": 98,
+            "lease": 1.5
+          },
+          {
+            "frame": 75,
+            "points": 118,
+            "lease": 1.5
+          },
+          {
+            "frame": 87,
+            "points": 138,
+            "lease": 1.5
+          },
+          {
+            "frame": 99,
+            "points": 158,
+            "lease": 1.5
+          },
+          {
+            "frame": 111,
+            "points": 178,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 176,
+            "lease": 1.5
+          },
+          {
+            "frame": 123,
+            "points": 196,
+            "lease": 1.5
+          },
+          {
+            "frame": 135,
+            "points": 216,
+            "lease": 1.5
+          },
+          {
+            "frame": 147,
+            "points": 236,
+            "lease": 1.5
+          },
+          {
+            "frame": 159,
+            "points": 256,
+            "lease": 1.5
+          },
+          {
+            "frame": 171,
+            "points": 276,
+            "lease": 1.5
+          },
+          {
+            "frame": 181,
+            "points": 274,
+            "lease": 1.5
+          },
+          {
+            "frame": 183,
+            "points": 294,
+            "lease": 1.5
+          },
+          {
+            "frame": 195,
+            "points": 314,
+            "lease": 1.5
+          },
+          {
+            "frame": 207,
+            "points": 334,
+            "lease": 1.5
+          },
+          {
+            "frame": 219,
+            "points": 354,
+            "lease": 1.5
+          },
+          {
+            "frame": 231,
+            "points": 374,
+            "lease": 1.5
+          },
+          {
+            "frame": 241,
+            "points": 372,
+            "lease": 1.5
+          },
+          {
+            "frame": 243,
+            "points": 392,
+            "lease": 1.5
+          },
+          {
+            "frame": 255,
+            "points": 412,
+            "lease": 1.5
+          },
+          {
+            "frame": 267,
+            "points": 432,
+            "lease": 1.5
+          },
+          {
+            "frame": 279,
+            "points": 452,
+            "lease": 1.5
+          },
+          {
+            "frame": 291,
+            "points": 472,
+            "lease": 1.5
+          },
+          {
+            "frame": 301,
+            "points": 470,
+            "lease": 1.5
+          },
+          {
+            "frame": 303,
+            "points": 490,
+            "lease": 1.5
+          },
+          {
+            "frame": 315,
+            "points": 510,
+            "lease": 1.5
+          },
+          {
+            "frame": 327,
+            "points": 530,
+            "lease": 1.5
+          },
+          {
+            "frame": 339,
+            "points": 550,
+            "lease": 1.5
+          },
+          {
+            "frame": 351,
+            "points": 570,
+            "lease": 1.5
+          },
+          {
+            "frame": 361,
+            "points": 568,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 29,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          },
+          {
+            "frame": 329,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "case": "separated",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 61,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 120,
+            "points": 38,
+            "lease": null
+          },
+          {
+            "frame": 121,
+            "points": 36,
+            "lease": 1.5
+          },
+          {
+            "frame": 181,
+            "points": 34,
+            "lease": 1.5
+          },
+          {
+            "frame": 241,
+            "points": 32,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 122,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "case": "below",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 24,
+            "lease": null
+          },
+          {
+            "frame": 61,
+            "points": 22,
+            "lease": null
+          },
+          {
+            "frame": 121,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 181,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 16,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "case": "threshold",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 121,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 153,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 181,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 17,
+            "lease": null
+          }
+        ],
+        "requests": [
+          {
+            "frame": 31,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "case": "sustained",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 27,
+            "points": 40,
+            "lease": null
+          },
+          {
+            "frame": 28,
+            "points": 40,
+            "lease": 1.5
+          },
+          {
+            "frame": 39,
+            "points": 60,
+            "lease": 1.5
+          },
+          {
+            "frame": 51,
+            "points": 80,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 78,
+            "lease": 1.5
+          },
+          {
+            "frame": 63,
+            "points": 98,
+            "lease": 1.5
+          },
+          {
+            "frame": 75,
+            "points": 118,
+            "lease": 1.5
+          },
+          {
+            "frame": 87,
+            "points": 138,
+            "lease": 1.5
+          },
+          {
+            "frame": 99,
+            "points": 158,
+            "lease": 1.5
+          },
+          {
+            "frame": 111,
+            "points": 178,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 176,
+            "lease": 1.5
+          },
+          {
+            "frame": 123,
+            "points": 196,
+            "lease": 1.5
+          },
+          {
+            "frame": 135,
+            "points": 216,
+            "lease": 1.5
+          },
+          {
+            "frame": 147,
+            "points": 236,
+            "lease": 1.5
+          },
+          {
+            "frame": 159,
+            "points": 256,
+            "lease": 1.5
+          },
+          {
+            "frame": 171,
+            "points": 276,
+            "lease": 1.5
+          },
+          {
+            "frame": 181,
+            "points": 274,
+            "lease": 1.5
+          },
+          {
+            "frame": 183,
+            "points": 294,
+            "lease": 1.5
+          },
+          {
+            "frame": 195,
+            "points": 314,
+            "lease": 1.5
+          },
+          {
+            "frame": 207,
+            "points": 334,
+            "lease": 1.5
+          },
+          {
+            "frame": 219,
+            "points": 354,
+            "lease": 1.5
+          },
+          {
+            "frame": 231,
+            "points": 374,
+            "lease": 1.5
+          },
+          {
+            "frame": 241,
+            "points": 372,
+            "lease": 1.5
+          },
+          {
+            "frame": 243,
+            "points": 392,
+            "lease": 1.5
+          },
+          {
+            "frame": 255,
+            "points": 412,
+            "lease": 1.5
+          },
+          {
+            "frame": 267,
+            "points": 432,
+            "lease": 1.5
+          },
+          {
+            "frame": 279,
+            "points": 452,
+            "lease": 1.5
+          },
+          {
+            "frame": 291,
+            "points": 472,
+            "lease": 1.5
+          },
+          {
+            "frame": 301,
+            "points": 470,
+            "lease": 1.5
+          },
+          {
+            "frame": 303,
+            "points": 490,
+            "lease": 1.5
+          },
+          {
+            "frame": 315,
+            "points": 510,
+            "lease": 1.5
+          },
+          {
+            "frame": 327,
+            "points": 530,
+            "lease": 1.5
+          },
+          {
+            "frame": 339,
+            "points": 550,
+            "lease": 1.5
+          },
+          {
+            "frame": 351,
+            "points": 570,
+            "lease": 1.5
+          },
+          {
+            "frame": 361,
+            "points": 568,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 29,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          },
+          {
+            "frame": 329,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "case": "separated",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 61,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 120,
+            "points": 38,
+            "lease": null
+          },
+          {
+            "frame": 121,
+            "points": 36,
+            "lease": 1.5
+          },
+          {
+            "frame": 181,
+            "points": 34,
+            "lease": 1.5
+          },
+          {
+            "frame": 241,
+            "points": 32,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 122,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "case": "below",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "case": "threshold",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "case": "sustained",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "case": "separated",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "case": "below",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 24,
+            "lease": null
+          },
+          {
+            "frame": 121,
+            "points": 22,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 481,
+            "points": 16,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "case": "threshold",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 241,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 303,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 481,
+            "points": 17,
+            "lease": null
+          }
+        ],
+        "requests": [
+          {
+            "frame": 61,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "case": "sustained",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 54,
+            "points": 40,
+            "lease": null
+          },
+          {
+            "frame": 55,
+            "points": 40,
+            "lease": 1.5
+          },
+          {
+            "frame": 78,
+            "points": 60,
+            "lease": 1.5
+          },
+          {
+            "frame": 102,
+            "points": 80,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 78,
+            "lease": 1.5
+          },
+          {
+            "frame": 126,
+            "points": 98,
+            "lease": 1.5
+          },
+          {
+            "frame": 150,
+            "points": 118,
+            "lease": 1.5
+          },
+          {
+            "frame": 174,
+            "points": 138,
+            "lease": 1.5
+          },
+          {
+            "frame": 198,
+            "points": 158,
+            "lease": 1.5
+          },
+          {
+            "frame": 222,
+            "points": 178,
+            "lease": 1.5
+          },
+          {
+            "frame": 241,
+            "points": 176,
+            "lease": 1.5
+          },
+          {
+            "frame": 246,
+            "points": 196,
+            "lease": 1.5
+          },
+          {
+            "frame": 270,
+            "points": 216,
+            "lease": 1.5
+          },
+          {
+            "frame": 294,
+            "points": 236,
+            "lease": 1.5
+          },
+          {
+            "frame": 318,
+            "points": 256,
+            "lease": 1.5
+          },
+          {
+            "frame": 342,
+            "points": 276,
+            "lease": 1.5
+          },
+          {
+            "frame": 361,
+            "points": 274,
+            "lease": 1.5
+          },
+          {
+            "frame": 366,
+            "points": 294,
+            "lease": 1.5
+          },
+          {
+            "frame": 390,
+            "points": 314,
+            "lease": 1.5
+          },
+          {
+            "frame": 414,
+            "points": 334,
+            "lease": 1.5
+          },
+          {
+            "frame": 438,
+            "points": 354,
+            "lease": 1.5
+          },
+          {
+            "frame": 462,
+            "points": 374,
+            "lease": 1.5
+          },
+          {
+            "frame": 481,
+            "points": 372,
+            "lease": 1.5
+          },
+          {
+            "frame": 486,
+            "points": 392,
+            "lease": 1.5
+          },
+          {
+            "frame": 510,
+            "points": 412,
+            "lease": 1.5
+          },
+          {
+            "frame": 534,
+            "points": 432,
+            "lease": 1.5
+          },
+          {
+            "frame": 558,
+            "points": 452,
+            "lease": 1.5
+          },
+          {
+            "frame": 582,
+            "points": 472,
+            "lease": 1.5
+          },
+          {
+            "frame": 601,
+            "points": 470,
+            "lease": 1.5
+          },
+          {
+            "frame": 606,
+            "points": 490,
+            "lease": 1.5
+          },
+          {
+            "frame": 630,
+            "points": 510,
+            "lease": 1.5
+          },
+          {
+            "frame": 654,
+            "points": 530,
+            "lease": 1.5
+          },
+          {
+            "frame": 678,
+            "points": 550,
+            "lease": 1.5
+          },
+          {
+            "frame": 702,
+            "points": 570,
+            "lease": 1.5
+          },
+          {
+            "frame": 721,
+            "points": 568,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 56,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          },
+          {
+            "frame": 656,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "case": "separated",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 121,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 240,
+            "points": 38,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 36,
+            "lease": 1.5
+          },
+          {
+            "frame": 361,
+            "points": 34,
+            "lease": 1.5
+          },
+          {
+            "frame": 481,
+            "points": 32,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 242,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "case": "below",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 24,
+            "lease": null
+          },
+          {
+            "frame": 121,
+            "points": 22,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 481,
+            "points": 16,
+            "lease": null
+          }
+        ],
+        "requests": []
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "case": "threshold",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 241,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 303,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 481,
+            "points": 17,
+            "lease": null
+          }
+        ],
+        "requests": [
+          {
+            "frame": 61,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "case": "sustained",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 54,
+            "points": 40,
+            "lease": null
+          },
+          {
+            "frame": 55,
+            "points": 40,
+            "lease": 1.5
+          },
+          {
+            "frame": 78,
+            "points": 60,
+            "lease": 1.5
+          },
+          {
+            "frame": 102,
+            "points": 80,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 78,
+            "lease": 1.5
+          },
+          {
+            "frame": 126,
+            "points": 98,
+            "lease": 1.5
+          },
+          {
+            "frame": 150,
+            "points": 118,
+            "lease": 1.5
+          },
+          {
+            "frame": 174,
+            "points": 138,
+            "lease": 1.5
+          },
+          {
+            "frame": 198,
+            "points": 158,
+            "lease": 1.5
+          },
+          {
+            "frame": 222,
+            "points": 178,
+            "lease": 1.5
+          },
+          {
+            "frame": 241,
+            "points": 176,
+            "lease": 1.5
+          },
+          {
+            "frame": 246,
+            "points": 196,
+            "lease": 1.5
+          },
+          {
+            "frame": 270,
+            "points": 216,
+            "lease": 1.5
+          },
+          {
+            "frame": 294,
+            "points": 236,
+            "lease": 1.5
+          },
+          {
+            "frame": 318,
+            "points": 256,
+            "lease": 1.5
+          },
+          {
+            "frame": 342,
+            "points": 276,
+            "lease": 1.5
+          },
+          {
+            "frame": 361,
+            "points": 274,
+            "lease": 1.5
+          },
+          {
+            "frame": 366,
+            "points": 294,
+            "lease": 1.5
+          },
+          {
+            "frame": 390,
+            "points": 314,
+            "lease": 1.5
+          },
+          {
+            "frame": 414,
+            "points": 334,
+            "lease": 1.5
+          },
+          {
+            "frame": 438,
+            "points": 354,
+            "lease": 1.5
+          },
+          {
+            "frame": 462,
+            "points": 374,
+            "lease": 1.5
+          },
+          {
+            "frame": 481,
+            "points": 372,
+            "lease": 1.5
+          },
+          {
+            "frame": 486,
+            "points": 392,
+            "lease": 1.5
+          },
+          {
+            "frame": 510,
+            "points": 412,
+            "lease": 1.5
+          },
+          {
+            "frame": 534,
+            "points": 432,
+            "lease": 1.5
+          },
+          {
+            "frame": 558,
+            "points": 452,
+            "lease": 1.5
+          },
+          {
+            "frame": 582,
+            "points": 472,
+            "lease": 1.5
+          },
+          {
+            "frame": 601,
+            "points": 470,
+            "lease": 1.5
+          },
+          {
+            "frame": 606,
+            "points": 490,
+            "lease": 1.5
+          },
+          {
+            "frame": 630,
+            "points": 510,
+            "lease": 1.5
+          },
+          {
+            "frame": 654,
+            "points": 530,
+            "lease": 1.5
+          },
+          {
+            "frame": 678,
+            "points": 550,
+            "lease": 1.5
+          },
+          {
+            "frame": 702,
+            "points": 570,
+            "lease": 1.5
+          },
+          {
+            "frame": 721,
+            "points": 568,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 56,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          },
+          {
+            "frame": 656,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "case": "separated",
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 20,
+            "lease": null
+          },
+          {
+            "frame": 121,
+            "points": 18,
+            "lease": null
+          },
+          {
+            "frame": 240,
+            "points": 38,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 36,
+            "lease": 1.5
+          },
+          {
+            "frame": 361,
+            "points": 34,
+            "lease": 1.5
+          },
+          {
+            "frame": 481,
+            "points": 32,
+            "lease": 1.5
+          }
+        ],
+        "requests": [
+          {
+            "frame": 242,
+            "behavior": 890000902,
+            "slot": 4294967295,
+            "payload": "5a00000002ff000000000000000080bf0101",
+            "args": [
+              16,
+              16,
+              268482305,
+              1079043840,
+              268482559
+            ]
+          }
+        ]
+      }
+    ],
+    "rearm": [
+      {
+        "fps": 30,
+        "gap": 1,
+        "frames": [
+          16
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 30,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 45,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 60,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 90,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 107,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 120,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 150,
+            "points": 17,
+            "lease": null
+          },
+          {
+            "frame": 180,
+            "points": 15,
+            "lease": null
+          },
+          {
+            "frame": 210,
+            "points": 13,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "gap": 2,
+        "frames": [
+          16
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 30,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 60,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 75,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 90,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 120,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 137,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 150,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 180,
+            "points": 17,
+            "lease": null
+          },
+          {
+            "frame": 210,
+            "points": 15,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "gap": 2.75,
+        "frames": [
+          16,
+          98
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 30,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 60,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 77,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 90,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 97,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 120,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 150,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 167,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 180,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 210,
+            "points": 17,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "gap": 3,
+        "frames": [
+          16,
+          106
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 30,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 60,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 77,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 90,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 105,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 120,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 150,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 167,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 180,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 210,
+            "points": 17,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "gap": 5,
+        "frames": [
+          16,
+          166
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 15,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 30,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 60,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 77,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 90,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 120,
+            "points": 17,
+            "lease": null
+          },
+          {
+            "frame": 150,
+            "points": 15,
+            "lease": null
+          },
+          {
+            "frame": 165,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 180,
+            "points": 23,
+            "lease": 1.466667
+          },
+          {
+            "frame": 210,
+            "points": 21,
+            "lease": 0.466667
+          },
+          {
+            "frame": 227,
+            "points": 21,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "gap": 1,
+        "frames": [
+          31
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 90,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 181,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 213,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 301,
+            "points": 17,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 15,
+            "lease": null
+          },
+          {
+            "frame": 421,
+            "points": 13,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "gap": 2,
+        "frames": [
+          31
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 121,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 150,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 181,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 241,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 273,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 301,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 17,
+            "lease": null
+          },
+          {
+            "frame": 421,
+            "points": 15,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "gap": 2.75,
+        "frames": [
+          31,
+          196
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 121,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 153,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 181,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 195,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 241,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 301,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 333,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 421,
+            "points": 17,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "gap": 3,
+        "frames": [
+          31,
+          211
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 121,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 153,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 181,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 210,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 241,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 301,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 333,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 421,
+            "points": 17,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "gap": 5,
+        "frames": [
+          31,
+          331
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 30,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 61,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 121,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 153,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 181,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 241,
+            "points": 17,
+            "lease": null
+          },
+          {
+            "frame": 301,
+            "points": 15,
+            "lease": null
+          },
+          {
+            "frame": 330,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 361,
+            "points": 23,
+            "lease": 1.483333
+          },
+          {
+            "frame": 421,
+            "points": 21,
+            "lease": 0.483334
+          },
+          {
+            "frame": 453,
+            "points": 21,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "gap": 1,
+        "frames": [
+          61
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 180,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 241,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 361,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 423,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 481,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 601,
+            "points": 17,
+            "lease": null
+          },
+          {
+            "frame": 721,
+            "points": 15,
+            "lease": null
+          },
+          {
+            "frame": 841,
+            "points": 13,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "gap": 2,
+        "frames": [
+          61
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 241,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 300,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 361,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 481,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 543,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 601,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 721,
+            "points": 17,
+            "lease": null
+          },
+          {
+            "frame": 841,
+            "points": 15,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "gap": 2.75,
+        "frames": [
+          61,
+          391
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 241,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 303,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 390,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 481,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 601,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 663,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 721,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 841,
+            "points": 17,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "gap": 3,
+        "frames": [
+          61,
+          421
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 241,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 303,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 420,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 481,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 601,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 663,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 721,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 841,
+            "points": 17,
+            "lease": null
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "gap": 5,
+        "frames": [
+          61,
+          661
+        ],
+        "changes": [
+          {
+            "frame": 0,
+            "points": 0,
+            "lease": null
+          },
+          {
+            "frame": 60,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 121,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 241,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 303,
+            "points": 21,
+            "lease": null
+          },
+          {
+            "frame": 361,
+            "points": 19,
+            "lease": null
+          },
+          {
+            "frame": 481,
+            "points": 17,
+            "lease": null
+          },
+          {
+            "frame": 601,
+            "points": 15,
+            "lease": null
+          },
+          {
+            "frame": 660,
+            "points": 25,
+            "lease": 1.5
+          },
+          {
+            "frame": 721,
+            "points": 23,
+            "lease": 1.491667
+          },
+          {
+            "frame": 841,
+            "points": 21,
+            "lease": 0.491668
+          },
+          {
+            "frame": 903,
+            "points": 21,
+            "lease": null
+          }
+        ]
+      }
+    ],
+    "queue": [
+      {
+        "request": {
+          "frame": 16,
+          "behavior": 890000902,
+          "slot": 4294967295,
+          "payload": "5a00000002ff000000000000000080bf0101",
+          "args": [
+            16,
+            16,
+            268482305,
+            1079043840,
+            268482559
+          ]
+        },
+        "bullet": 300003000,
+        "queued": {
+          "kind": 0,
+          "behavior": 890000902,
+          "magic": -1,
+          "bullet": -1,
+          "goods": -1,
+          "dummy": 90
+        }
+      }
+    ],
+    "shots": [
+      {
+        "bullet": 300003000,
+        "fps": 30,
+        "targets": 0,
+        "shots": 0,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 30,
+        "targets": 1,
+        "shots": 3,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 30,
+        "targets": 2,
+        "shots": 6,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 30,
+        "targets": 3,
+        "shots": 9,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 30,
+        "targets": 10,
+        "shots": 30,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 60,
+        "targets": 0,
+        "shots": 0,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 60,
+        "targets": 1,
+        "shots": 3,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 60,
+        "targets": 2,
+        "shots": 6,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 60,
+        "targets": 3,
+        "shots": 9,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 60,
+        "targets": 10,
+        "shots": 30,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 120,
+        "targets": 0,
+        "shots": 0,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 120,
+        "targets": 1,
+        "shots": 3,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 120,
+        "targets": 2,
+        "shots": 6,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 120,
+        "targets": 3,
+        "shots": 9,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003000,
+        "fps": 120,
+        "targets": 10,
+        "shots": 30,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.05
+        },
+        "child": 300003001
+      },
+      {
+        "bullet": 300003001,
+        "fps": 30,
+        "targets": 0,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 30,
+        "targets": 1,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 30,
+        "targets": 2,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 30,
+        "targets": 3,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 30,
+        "targets": 10,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 60,
+        "targets": 0,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 60,
+        "targets": 1,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 60,
+        "targets": 2,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 60,
+        "targets": 3,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 60,
+        "targets": 10,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 120,
+        "targets": 0,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 120,
+        "targets": 1,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 120,
+        "targets": 2,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 120,
+        "targets": 3,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      },
+      {
+        "bullet": 300003001,
+        "fps": 120,
+        "targets": 10,
+        "shots": 1,
+        "attack": {
+          "id": 2310736,
+          "radius": 0.1
+        },
+        "child": 4294967295
+      }
+    ],
+    "route": [
+      {
+        "targets": 1,
+        "route": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "targets": 2,
+        "route": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "targets": 3,
+        "route": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "targets": 10,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "relation": 0,
+        "same": false,
+        "allowed": false
+      },
+      {
+        "relation": 1,
+        "same": false,
+        "allowed": false
+      },
+      {
+        "relation": 2,
+        "same": false,
+        "allowed": false
+      },
+      {
+        "relation": 3,
+        "same": false,
+        "allowed": false
+      },
+      {
+        "relation": 4,
+        "same": false,
+        "allowed": false
+      },
+      {
+        "relation": 5,
+        "same": false,
+        "allowed": false
+      },
+      {
+        "relation": 6,
+        "same": false,
+        "allowed": true
+      },
+      {
+        "relation": 7,
+        "same": false,
+        "allowed": true
+      },
+      {
+        "relation": 8,
+        "same": false,
+        "allowed": true
+      },
+      {
+        "relation": 9,
+        "same": false,
+        "allowed": true
+      },
+      {
+        "relation": 1,
+        "same": true,
+        "allowed": false
+      }
+    ],
+    "scans": [
+      {
+        "fps": 30,
+        "candidates": [],
+        "chosen": [],
+        "defaultTarget": true,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 30,
+        "candidates": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "defaultTarget": false,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 30,
+        "candidates": [
+          [
+            [
+              9.9,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              10,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              10.001,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              11,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          0,
+          1
+        ],
+        "defaultTarget": false,
+        "shots": 6,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 30,
+        "candidates": [
+          [
+            [
+              7,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              5,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              4,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          2,
+          3,
+          4
+        ],
+        "defaultTarget": false,
+        "shots": 9,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 30,
+        "candidates": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              2,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            2
+          ]
+        ],
+        "chosen": [
+          1
+        ],
+        "defaultTarget": false,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 30,
+        "candidates": [
+          [
+            [
+              0,
+              0,
+              -7
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              4
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              3,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              -2,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              -1,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          4,
+          3,
+          2
+        ],
+        "defaultTarget": false,
+        "shots": 9,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 30,
+        "candidates": [
+          [
+            [
+              6,
+              8,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              6,
+              8.001,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              -10,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          0,
+          3
+        ],
+        "defaultTarget": false,
+        "shots": 6,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 30,
+        "candidates": [
+          [
+            [
+              0,
+              0,
+              -10
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              -10.001
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              9.95
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          2,
+          0
+        ],
+        "defaultTarget": false,
+        "shots": 6,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 30,
+        "candidates": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              2,
+              0,
+              0
+            ],
+            2
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            3
+          ],
+          [
+            [
+              4,
+              0,
+              0
+            ],
+            4
+          ],
+          [
+            [
+              5,
+              0,
+              0
+            ],
+            5
+          ]
+        ],
+        "chosen": [],
+        "defaultTarget": true,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 60,
+        "candidates": [],
+        "chosen": [],
+        "defaultTarget": true,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 60,
+        "candidates": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "defaultTarget": false,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 60,
+        "candidates": [
+          [
+            [
+              9.9,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              10,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              10.001,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              11,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          0,
+          1
+        ],
+        "defaultTarget": false,
+        "shots": 6,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 60,
+        "candidates": [
+          [
+            [
+              7,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              5,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              4,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          2,
+          3,
+          4
+        ],
+        "defaultTarget": false,
+        "shots": 9,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 60,
+        "candidates": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              2,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            2
+          ]
+        ],
+        "chosen": [
+          1
+        ],
+        "defaultTarget": false,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 60,
+        "candidates": [
+          [
+            [
+              0,
+              0,
+              -7
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              4
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              3,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              -2,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              -1,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          4,
+          3,
+          2
+        ],
+        "defaultTarget": false,
+        "shots": 9,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 60,
+        "candidates": [
+          [
+            [
+              6,
+              8,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              6,
+              8.001,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              -10,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          0,
+          3
+        ],
+        "defaultTarget": false,
+        "shots": 6,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 60,
+        "candidates": [
+          [
+            [
+              0,
+              0,
+              -10
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              -10.001
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              9.95
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          2,
+          0
+        ],
+        "defaultTarget": false,
+        "shots": 6,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 60,
+        "candidates": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              2,
+              0,
+              0
+            ],
+            2
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            3
+          ],
+          [
+            [
+              4,
+              0,
+              0
+            ],
+            4
+          ],
+          [
+            [
+              5,
+              0,
+              0
+            ],
+            5
+          ]
+        ],
+        "chosen": [],
+        "defaultTarget": true,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 120,
+        "candidates": [],
+        "chosen": [],
+        "defaultTarget": true,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 120,
+        "candidates": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          0
+        ],
+        "defaultTarget": false,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 120,
+        "candidates": [
+          [
+            [
+              9.9,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              10,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              10.001,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              11,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          0,
+          1
+        ],
+        "defaultTarget": false,
+        "shots": 6,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 120,
+        "candidates": [
+          [
+            [
+              7,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              5,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              4,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          2,
+          3,
+          4
+        ],
+        "defaultTarget": false,
+        "shots": 9,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 120,
+        "candidates": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              2,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            2
+          ]
+        ],
+        "chosen": [
+          1
+        ],
+        "defaultTarget": false,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 120,
+        "candidates": [
+          [
+            [
+              0,
+              0,
+              -7
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              4
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              3,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              -2,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              -1,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          4,
+          3,
+          2
+        ],
+        "defaultTarget": false,
+        "shots": 9,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 120,
+        "candidates": [
+          [
+            [
+              6,
+              8,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              6,
+              8.001,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              -10,
+              0,
+              0
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          0,
+          3
+        ],
+        "defaultTarget": false,
+        "shots": 6,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 120,
+        "candidates": [
+          [
+            [
+              0,
+              0,
+              -10
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              -10.001
+            ],
+            6
+          ],
+          [
+            [
+              0,
+              0,
+              9.95
+            ],
+            6
+          ]
+        ],
+        "chosen": [
+          2,
+          0
+        ],
+        "defaultTarget": false,
+        "shots": 6,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      },
+      {
+        "fps": 120,
+        "candidates": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              2,
+              0,
+              0
+            ],
+            2
+          ],
+          [
+            [
+              3,
+              0,
+              0
+            ],
+            3
+          ],
+          [
+            [
+              4,
+              0,
+              0
+            ],
+            4
+          ],
+          [
+            [
+              5,
+              0,
+              0
+            ],
+            5
+          ]
+        ],
+        "chosen": [],
+        "defaultTarget": true,
+        "shots": 3,
+        "settings": [
+          3,
+          10.0,
+          360.0,
+          360.0,
+          360.0,
+          360.0
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Combat marker arrival, actor identity, scene population, viability flags and actor transforms are supplied.",
+    "Complete scene scheduling, homing movement, parent-to-child creation, damage and multiplayer are outside the replay."
+  ]
+}

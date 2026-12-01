@@ -1594,6 +1594,21 @@ describe("MMV effect details", () => {
     }]);
   });
 
+  it("shows the Twin Princes combo threshold and shots per target", () => {
+    expect(research.twinPrincesEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-twin-princes-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    const detail = effectDetail(9040603)!;
+    expect(detail.stacking).toBe("不可叠加");
+    expect(detail.blocks).toMatchObject([{
+      source: 1092460, branches: [1092461], restrictions: ["孪生王子大剑"], duration: null, interval: null,
+      values: [["连击门槛", "25 点"], ["搜敌半径", "10 米"], ["每轮每个选中目标", "3 枚"], ["伤害类型", "圣属性"]],
+    }]);
+    expect(detail.notes.join(" ")).toContain("优先选取最近的 3 个敌人，无目标时仍发射 3 枚");
+    expect(detail.notes.join(" ")).toContain("每秒减少 2 点");
+    expect(detail.notes.join(" ")).toContain("约每 5 秒发射一轮");
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(
