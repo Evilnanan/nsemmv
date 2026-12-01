@@ -65,6 +65,17 @@ test("dictionary works without a save, preserves distinct variants and exposes n
   await expect(detail).toContainText("+30");
   await expect(detail.locator(".effect-detail-rules dd")).toHaveText("可叠加");
   await backToList(page, isMobile);
+  await search.fill("8330920");
+  await page.locator('[data-effect-id="8330920"]').click();
+  await expect(detail).toContainText("-30%");
+  await expect(detail).toContainText("减伤窗口结束后仍保留约 0.5 秒");
+  await backToList(page, isMobile);
+  await search.fill("8330700");
+  await page.locator('[data-effect-id="8330700"]').click();
+  await expect(detail).toContainText("需可附魔的右手武器");
+  await expect(detail).toContainText("此效果持续 45 秒");
+  await expect(detail).toContainText("失乡骑士");
+  await backToList(page, isMobile);
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");

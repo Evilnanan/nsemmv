@@ -10,7 +10,7 @@
     "withMechanicsOnly": 41,
     "nativeStacking": 644,
     "catalog": 2266,
-    "catalogWithDetails": 2120
+    "catalogWithDetails": 2124
   },
   "effects": {
     "0": {
@@ -22971,15 +22971,19 @@
       "states": [
         2087
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8330700,
+        8330701,
+        8330702
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "dragon-enchant"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "祷告与动作的完整绑定、其他武器附魔优先级、换装、碰撞和最终受击写入／联机；攻击源倍率与目标原生受击调用段已串接验证"
       ],
       "gameplayVerified": false
     },
@@ -22992,15 +22996,19 @@
       "states": [
         2208
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8330900,
+        8330901,
+        8330902
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不同等级可叠加",
+      "evidence": [
+        "cast-defense"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "其他法术动作的减伤窗口、完整施法／中断调度、最终受击写入、装备重建与联机交互"
       ],
       "gameplayVerified": false
     },
@@ -23013,15 +23021,19 @@
       "states": [
         2241
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8330910,
+        8330911,
+        8330912
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不同等级可叠加",
+      "evidence": [
+        "cast-defense"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "其他法术动作的减伤窗口、完整施法／中断调度、最终受击写入、装备重建与联机交互"
       ],
       "gameplayVerified": false
     },
@@ -23034,15 +23046,19 @@
       "states": [
         2242
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8330920,
+        8330921,
+        8330922
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不同等级可叠加",
+      "evidence": [
+        "cast-defense"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "其他法术动作的减伤窗口、完整施法／中断调度、最终受击写入、装备重建与联机交互"
       ],
       "gameplayVerified": false
     },
@@ -50674,6 +50690,8 @@
   "hitStaminaEvidenceSha256": "f2ffa9b2aad8988e1813ce7514dae76e23dd58c7a3935364f0402991a5d82839",
   "spellDurationEvidenceSha256": "0eea16eafbc637286486d6c6f90a9fe75cf8ea679c008697dfad0d66f03fcdcf",
   "castDexterityEvidenceSha256": "513bbdd004c384a38be95eba35a5207b15d91112669f38c749a6e2f278ac90dc",
+  "castDefenseEvidenceSha256": "2eea11e930176ac8f889e119d8e50b28ad3e948b69bfbf4afff9e078c3936062",
+  "dragonEnchantEvidenceSha256": "17e2912bd6a78e8141e1ccbaeb1cdb216101420f4ede73b48401ae83d6782fd3",
   "ironeyeObservationEvidenceSha256": "76ea8db28b1958f0abd23f65df6a7840d494f842f3bd4d4327a52d4c4f6420e2",
   "revenantFpGrowthEvidenceSha256": "49667596bfb0371a8b8cf87d1f3d98a928223091b121bcdf39d8a0e251b50855",
   "mixedMagicLightningEvidenceSha256": "cf5a34d6aa123d18318a6f9995a681f86d543f9b418fc48820c4915b57425f76",

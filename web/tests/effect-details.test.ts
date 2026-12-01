@@ -1433,6 +1433,39 @@ describe("MMV effect details", () => {
     expect(cases.map(row => row.outcomes[0].early)).toEqual([false, false, true, true, true]);
   });
 
+  it("shows the three cast defense tiers and the linger after the cast window", () => {
+    expect(research.castDefenseEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-cast-defense-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    for (const [id, rate] of [[8330900, "-18%"], [8330910, "-24%"], [8330920, "-30%"]] as const) {
+      const detail = effectDetail(id)!;
+      expect(detail.stacking).toBe("不同等级可叠加");
+      expect(detail.stackingDetail).toContain("承伤倍率相乘");
+      expect(detail.blocks).toMatchObject([{
+        phase: "咏唱时", values: [["承伤倍率", rate]], duration: null, interval: null,
+      }]);
+      expect(detail.notes).toContain("咏唱动作的减伤窗口结束后仍保留约 0.5 秒。");
+    }
+  });
+
+  it("shows the Dragon Communion enchant's eligible hand, target bonuses, and refresh", () => {
+    expect(research.dragonEnchantEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-dragon-enchant-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    const detail = effectDetail(8330700)!;
+    expect(detail.stacking).toBe("不可叠加");
+    expect(detail.stackingDetail).toContain("再次施放刷新持续时间");
+    expect(detail.blocks).toMatchObject([{
+      phase: "施放龙飨祷告后", duration: 45, interval: null,
+      restrictions: ["需可附魔的右手武器"],
+      values: [
+        ["物理攻击倍率", "+10%"],
+        ["对古龙等目标的特攻倍率", "+20%"],
+        ["对飞龙、失乡骑士等目标的特攻倍率", "+30%"],
+      ],
+    }]);
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(

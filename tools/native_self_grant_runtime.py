@@ -55,3 +55,19 @@ class SelfGrantActor(Ailment):
 
     def grant(self, effect):
         self.invoke(0x3c7fd0, [OBJ + 0x6000, effect, 1])
+
+
+class AnimationSelfGrantActor(SelfGrantActor):
+    def hook(self, u, address, size, user):
+        pc = address - BASE
+        if pc in (0x3ced90, 0x4d1b20):
+            self.stubs.add('3CED90 / 4D1B20 explicit animation owner and neutral owner predicate')
+            return_from_hook(u, OBJ + 0xd800 if pc == 0x3ced90 else 0)
+        else:
+            super().hook(u, address, size, user)
+
+    def dispatch_animation(self, context, time):
+        self.q(OBJ + 0xd018, OBJ + 0x6000)
+        self.u.mem_write(context + 0x14, struct.pack('<f', time))
+        self.u.mem_write(context + 0x18, b'\1')
+        self.invoke(0x410ca0, [OBJ + 0xd000, context])

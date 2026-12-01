@@ -29,13 +29,17 @@ class NativeTae:
             self.animations[id]=ptr
         self.bank=u.mem_read(base+0x30,1)[0]
 
-    def select(self, animation, event_type):
+    def select(self, animation, event_type, *, effect_id=None):
         c=self.runtime;ctx=OBJ+0xd100;c.u.mem_write(ctx,bytes(0x40))
         for _ in range(10000):
             if not c.invoke(0x27d0400,[self.animations[animation],ctx]):break
             typ=struct.unpack('<I',c.u.mem_read(ctx,4))[0]
             if typ==event_type:
+                if effect_id is not None:
+                    payload, = struct.unpack('<Q', c.u.mem_read(ctx + 8, 8))
+                    if struct.unpack('<i', c.u.mem_read(payload, 4))[0] != effect_id:
+                        continue
                 version=struct.unpack('<H',c.u.mem_read(ctx+0x1a,2))[0]
                 assert version==self.bank
                 return ctx
-        raise AssertionError((animation,event_type,'missing native event'))
+        raise AssertionError((animation,event_type,effect_id,'missing native event'))
