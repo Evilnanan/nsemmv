@@ -1479,6 +1479,19 @@ describe("MMV effect details", () => {
     }
   });
 
+  it("shows the three passive target-priority reductions as additive points", () => {
+    expect(research.reducedPriorityEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-reduced-priority-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    for (const [id, value] of [[8520000, "-300"], [8520001, "-450"], [8520002, "-600"]] as const) {
+      const detail = effectDetail(id)!;
+      expect(detail.stacking).toBe("可叠加");
+      expect(detail.blocks).toMatchObject([{
+        values: [["受敌人攻击优先度", value]], duration: null, interval: null,
+      }]);
+    }
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(

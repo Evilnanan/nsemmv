@@ -12,6 +12,7 @@ from native_animation_runtime import NativeTae
 from effect_behavior_graph import BehaviorGraph
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('exe','extracted','animations','script','behavior','output'):p.add_argument(name,type=Path)
+p.add_argument('--reduced-priority', action='store_true', help='Verify passive reductions and their interaction with guard boosts')
 a=p.parse_args();x=Inputs(a.exe,a.extracted)
 graph=BehaviorGraph(a.behavior);animations=json.loads(a.animations.read_text())
 tracks={t['ID']:t for b in animations['bundles'] for t in b['taes'] if t['ID'] in(2000,2015)}
@@ -124,6 +125,75 @@ def record(key,c=None,**row):
  if c:stubs.update(c.stubs)
 def priority(c):
  c.invoke(0x505b40,[OBJ]);return struct.unpack('<f',(c.u.reg_read(UC_X86_REG_XMM0)&0xffffffff).to_bytes(4,'little'))[0]
+
+
+def reduced_priority():
+    raw_attach = a.extracted.with_suffix('.AttachEffectParam.param').read_bytes()
+    assert sha(raw_attach) == 'ae8128ed510a532d0fa7cb56fa9c86e4a44c9d815dd4ee01c05821d5f50a9827'
+    attach_rows = Inputs.table(raw_attach, 0x44)
+    families = {}
+    for root, delta in ((8520000, -300), (8520001, -450), (8520002, -600)):
+        row = x.spells[str(root)]
+        attach = x.x['tables']['AttachEffectParam'][str(root)]
+        assert attach['passiveSpEffectId_1'] == struct.unpack_from('<i', attach_rows[root], 0xc)[0] == root
+        assert all(attach[k] == -1 for k in ('passiveSpEffectId_2', 'passiveSpEffectId_3', 'permanentSpEffectId', 'exclusivityId'))
+        assert (row['spCategory'], row['effectEndurance'], row['stateInfo']) == (10, -1, 0)
+        assert row['targetPriority'] == struct.unpack_from('<f', x.rows[root], 0xf8)[0] == delta
+        families[root] = dict(root=root, priority=delta)
+
+    cases = dict(score=[], removal=[], guardMix=[])
+    for baseline, counts in itertools.product((0, 100, 299, 300, 500, 1234.5), itertools.product((0, 1, 3), repeat=3)):
+        actor = Score(baseline)
+        for root, count in zip(families, counts):
+            for _ in range(count):
+                actor.grant(root)
+        pump(actor)
+        expected = sum(count * family['priority'] for count, family in zip(counts, families.values()))
+        value, score = priority(actor), actor.score()
+        assert (value, score) == (expected, baseline + expected)
+        cases['score'].append(dict(baseline=baseline, counts=counts, priority=value, score=score))
+
+    for root, count in itertools.product(families, (1, 3)):
+        actor = Score(100)
+        for _ in range(count):
+            actor.grant(root)
+        pump(actor)
+        before = actor.score()
+        for _ in range(count):
+            actor.invoke(0x504e80, [OBJ, root])
+        pump(actor)
+        after = actor.score()
+        assert before == 100 + families[root]['priority'] * count and after == 100
+        cases['removal'].append(dict(root=root, count=count, before=before, after=after))
+
+    guard = ((7030700, 7030701, 450), (7033300, 7033301, 600))
+    for root, (guard_root, marker, positive), count in itertools.product(families, guard, (1, 3)):
+        actor = Score(100)
+        actor.grant(guard_root)
+        for _ in range(count):
+            actor.grant(root)
+        pump(actor)
+        reduced = actor.score()
+        actor.event(marker)
+        for _ in range(30):
+            step(actor, 60)
+        mixed = actor.score()
+        assert reduced == 100 + families[root]['priority'] * count and mixed == reduced + positive
+        cases['guardMix'].append(dict(root=root, guard=guard_root, count=count, reduced=reduced, mixed=mixed))
+
+    output = dict(schema=1, exeSha256=sha(x.raw), regulationSha256=x.x['hashes']['regulation.bin'], paramSha256=sha(x.param),
+                  attachParamSha256=sha(raw_attach), families=families, checks=cases, gameplayVerified=False,
+                  native=dict(sum='505B40', accessor='2DE580 → 4249F0 → 42C120 → 505B40', score='2EFB50'),
+                  stubs=sorted(actor.stubs | {'Unrelated score terms are explicit. Target eligibility and full AI decisions are outside this probe.',
+                                              'Guard controls dispatch the established Type 67 seed via the original animation handler.'}))
+    a.output.write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
+    print('PASS', {k: len(v) for k, v in cases.items()}, 'target-priority checks', flush=True)
+
+
+if a.reduced_priority:
+    reduced_priority()
+    raise SystemExit
+
 prefix="""
 TRUE=1;FALSE=0;HERO_TANK=2;GUARD_STYLE_HIGHGUARD=5;GUARD_STYLE_DEFAULT=0
 HAND_LEFT=1;HAND_RIGHT=0;HAND_LEFT_BOTH=2;HAND_RIGHT_BOTH=3

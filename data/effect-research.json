@@ -10,7 +10,7 @@
     "withMechanicsOnly": 41,
     "nativeStacking": 644,
     "catalog": 2266,
-    "catalogWithDetails": 2128
+    "catalogWithDetails": 2131
   },
   "effects": {
     "0": {
@@ -23958,14 +23958,17 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8520000
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "reduced-priority"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "敌人实际比较候选目标的优先级和重选时机、隐蔽或多人状态的准入；原生评分加数已验证"
       ],
       "gameplayVerified": false
     },
@@ -23978,14 +23981,17 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8520001
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "reduced-priority"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "敌人实际比较候选目标的优先级和重选时机、隐蔽或多人状态的准入；原生评分加数已验证"
       ],
       "gameplayVerified": false
     },
@@ -23998,14 +24004,17 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8520002
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "reduced-priority"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "敌人实际比较候选目标的优先级和重选时机、隐蔽或多人状态的准入；原生评分加数已验证"
       ],
       "gameplayVerified": false
     },
@@ -50760,6 +50769,7 @@
   "equippedExclusivityEvidenceSha256": "2cc903d277f1d6efd13520ed8997ea2aa53f334cb93e8c6bbd1aeb84564544cf",
   "startingReplacementsEvidenceSha256": "66156f38b1dfe12e47c9aada170c65b169339205ff5805605cb15477f8a8444f",
   "guardAggroEvidenceSha256": "1ab6656ebb398f34b9f1c0bb83df1f11c3ba10815233b7f23a76e0945bd41c96",
+  "reducedPriorityEvidenceSha256": "7bc47e6836416528fe49e2abbf785821daa694f076126e3cc315f2af29e96f46",
   "itemSharingEvidenceSha256": "e1ee0004eed2d27ef7698811e28e05519355eeeab92de63a8c10faf74a3739a5",
   "scholarTetherEvidenceSha256": "4705a18e06a2e69dad83ea4925e87fa20985d41ada779f1a3cca004d98be5bc4",
   "ironeyeUltimateEvidenceSha256": "be400ec05685c121b7c63b74c4a36d53c0f231bc710c17c9da38bf7901b911a2",

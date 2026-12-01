@@ -584,6 +584,22 @@ if not args.extract_only:
 if not args.extract_only:
     assert {k: len(v) for k, v in guard_aggro['checks'].items()} == dict(script=64, graph=6, dispatch=117, qualification=12, timer=12, score=24)
 guard_aggro_families = {str(id): f for f in guard_aggro['families'] for id in f['effects']}
+reduced_priority_path = ROOT / 'data/effect-reduced-priority-evidence.json'
+reduced_priority = json.loads(reduced_priority_path.read_text())
+reduced_priority_families = reduced_priority['families']
+if not args.extract_only:
+    assert reduced_priority['schema'] == 1 and reduced_priority['regulationSha256'] == catalog['regulationSha256']
+    assert reduced_priority['exeSha256'] == evidence['exeSha256'] and not reduced_priority['gameplayVerified']
+    assert reduced_priority['paramSha256'] == evidence['paramSha256']
+    assert reduced_priority['attachParamSha256'] == 'ae8128ed510a532d0fa7cb56fa9c86e4a44c9d815dd4ee01c05821d5f50a9827'
+    assert {int(id): f['priority'] for id, f in reduced_priority_families.items()} == {8520000: -300, 8520001: -450, 8520002: -600}
+    assert {key: len(rows) for key, rows in reduced_priority['checks'].items()} == dict(score=162, removal=6, guardMix=12)
+    for row in reduced_priority['checks']['score']:
+        delta = sum(f['priority'] * n for n, f in zip(row['counts'], reduced_priority_families.values()))
+        assert (row['priority'], row['score']) == (delta, row['baseline'] + delta)
+    guard_priority = {f['root']: f['priority'] for f in guard_aggro['families']}
+    for row in reduced_priority['checks']['guardMix']:
+        assert row['mixed'] == row['reduced'] + guard_priority[row['guard']]
 guard_poise_path = ROOT / 'data/effect-guard-poise-evidence.json'
 guard_poise = json.loads(guard_poise_path.read_text())
 if not args.extract_only:
@@ -1595,6 +1611,8 @@ if args.extract:
     source['spells'][dragon_leaf].update({k: round(spells[dragon_leaf][k], 6) for k in ('weakDmgRateC', 'weakDmgRateD')})
     for id in shot_distance_families:
         source['spells'][id]['bowDistRate'] = spells[id]['bowDistRate']
+    for id in reduced_priority_families:
+        source['spells'][id]['targetPriority'] = spells[id]['targetPriority']
     for family in target_ailment['families']:
         root = str(family['root'])
         source['spells'][root]['enemyStateInfoTrigger'] = spells[root]['enemyStateInfoTrigger']
@@ -1822,6 +1840,7 @@ STACKING_RULES = {
     'equipped-exclusive': ('不可叠加', '相同词条只生效一次', ['equipped-exclusivity']),
     'starting-replacement': ('不可叠加', '相同词条重复无效', ['starting-replacements']),
     'guard-aggro': ('不可叠加', '同类重复装备不增加优先度；再次触发刷新时长', ['guard-aggro']),
+    'reduced-priority': ('可叠加', '相同和不同版本的优先度变化相加', ['reduced-priority']),
     'item-sharing': ('不可叠加', '重复装备不增加共享范围或效果', ['item-sharing']),
     'ironeye-ultimate': ('不可叠加', '重复装备不增加累积或伤害', ['ironeye-ultimate']),
     'revenant-ghostflame': ('不可叠加', '重复装备不增加爆炸次数或冻伤累积', ['revenant-ghostflame']),
@@ -2986,6 +3005,17 @@ for id, effect in source['effects'].items():
                        duration=family['duration'], interval=None)]
         notes.append('防御与守护者能力的吸引效果可相加，优先度合计 +1050。')
         rule = 'guard-aggro'
+    if family := reduced_priority_families.get(id):
+        root = family['root']
+        assert effect['roots'] == {'passiveSpEffectId_1': root} and effect['runtimeExclusive'] == -1
+        row = source['spells'][str(root)]
+        assert (row['spCategory'], row['effectEndurance'], row['targetPriority']) == (10, -1, family['priority'])
+        blocks = [dict(source=root, phase='装备时', linked=False,
+                       values=[['受敌人攻击优先度', signed(family['priority'])]], restrictions=[], scope=[],
+                       duration=None, interval=None)]
+        notes.append('可与防御吸引敌人的优先度修正相抵。')
+        info = None
+        rule = 'reduced-priority'
     if int(id) in item_sharing['effects']:
         assert list(effect['roots'].values()) == item_sharing['roots']
         assert source['spells']['7050102']['changeMpRate'] == -30 and source['spells']['708503']['changeMpRate'] == -40
@@ -3771,6 +3801,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('完整装备更新与其他角色效果汇入、属性到资源上限的曲线和限幅、特殊遗物 2070、攻击实例构造及最终伤害、卸下／重载／联机时序')
     if rules[id] == 'guard-aggro':
         questions.append('完整防御动作调度、松开防御与受击中断的刷新时序、其他选敌因素与最终目标选择、多人／死亡／重载时序')
+    if id in reduced_priority_families:
+        questions.append('敌人实际比较候选目标的优先级和重选时机、隐蔽或多人状态的准入；原生评分加数已验证')
     if rules[id] == 'item-sharing':
         questions.append('完整消耗动作与范围碰撞／队伍关系、学者熟练度增长、正在发作的异常清理、不同食物类别的覆盖与持续时间修正、最终恢复上限、多来源同帧使用与多人／死亡／重载时序')
     if rules[id] == 'duchess-dagger':
@@ -3958,6 +3990,7 @@ research['criticalAttackEvidenceSha256'] = hashlib.sha256(critical_attack_path.r
 research['equippedExclusivityEvidenceSha256'] = hashlib.sha256(equipped_exclusivity_path.read_bytes()).hexdigest()
 research['startingReplacementsEvidenceSha256'] = hashlib.sha256(starting_replacements_path.read_bytes()).hexdigest()
 research['guardAggroEvidenceSha256'] = hashlib.sha256(guard_aggro_path.read_bytes()).hexdigest()
+research['reducedPriorityEvidenceSha256'] = hashlib.sha256(reduced_priority_path.read_bytes()).hexdigest()
 research['itemSharingEvidenceSha256'] = hashlib.sha256(item_sharing_path.read_bytes()).hexdigest()
 research['scholarTetherEvidenceSha256'] = hashlib.sha256(scholar_tether_path.read_bytes()).hexdigest()
 research['ironeyeUltimateEvidenceSha256'] = hashlib.sha256(ironeye_ultimate_path.read_bytes()).hexdigest()
