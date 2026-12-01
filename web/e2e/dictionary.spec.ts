@@ -47,6 +47,12 @@ test("dictionary works without a save, preserves distinct variants and exposes n
   await page.locator('[data-effect-id="7040202"]').click();
   await expect(detail.locator(".effect-detail-rules dd")).toHaveText("可叠加");
   await backToList(page, isMobile);
+  await search.fill("14000");
+  await page.locator('[data-effect-id="14000"]').click();
+  await expect(detail).toContainText("重演伤害比例");
+  await expect(detail).toContainText("40%");
+  await expect(detail.locator(".effect-detail-rules dd")).toHaveText("不可叠加");
+  await backToList(page, isMobile);
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");

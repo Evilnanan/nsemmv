@@ -803,6 +803,32 @@ if not args.extract_only:
     assert team_runes['effect'] == team_runes['root'] == 7110000
     assert math.isclose(team_runes['multiplier'], 1.035, rel_tol=1e-7)
     assert {k: len(v) for k, v in team_runes['checks'].items()} == dict(local=49, shared=6, rebuild=72, disabled=4, fixed=12)
+catalog_alias_path = ROOT / 'data/effect-catalog-alias-evidence.json'
+catalog_alias_evidence = json.loads(catalog_alias_path.read_text())
+catalog_aliases = {str(row['alias']): row for row in catalog_alias_evidence['comparisons']}
+if not args.extract_only:
+    assert catalog_alias_evidence['schema'] == 1 and catalog_alias_evidence['regulationSha256'] == catalog['regulationSha256']
+    assert catalog_alias_evidence['exeSha256'] == evidence['exeSha256'] and not catalog_alias_evidence['gameplayVerified']
+    assert catalog_alias_evidence['paramSha256'] == evidence['paramSha256']
+    assert catalog_alias_evidence['paramHashes'] == team_runes['paramHashes']
+    assert {int(alias): row['reference'] for alias, row in catalog_aliases.items()} == {
+        14000: 7010700, 14001: 7031800, 14002: 7012200, 16000: 7031200, 16001: 7110000, 8850050: 8850051,
+    }
+    assert all(row['comparisons'] == 132 for row in catalog_aliases.values())
+    rebuild_by_alias = {alias: [] for alias in catalog_aliases}
+    for row in catalog_alias_evidence['rebuild']:
+        rebuild_by_alias[str(row['alias'])].append(row)
+    for alias, matching in rebuild_by_alias.items():
+        comparison = catalog_aliases[alias]
+        assert len(matching) == 54
+        for row in matching:
+            expected_grants = sum(len(relic) for owner, equipped in enumerate(row['parties'], 1)
+                                  if comparison['shared'] or owner == row['recipient'] for relic in equipped)
+            expected_copies = expected_grants if comparison['root'] in (7110000, 8850050) else int(expected_grants > 0)
+            assert row['reference'] == comparison['reference']
+            assert row['grants'] == [comparison['root']] * expected_grants
+            assert row['installed'] == [comparison['root']] * expected_copies
+        assert any(len(row['grants']) > 1 for row in matching)
 revenant_allies_path = ROOT / 'data/effect-revenant-allies-evidence.json'
 revenant_allies = json.loads(revenant_allies_path.read_text())
 if not args.extract_only:
@@ -3331,6 +3357,14 @@ for id, effect in source['effects'].items():
     stacking, stacking_detail, _ = STACKING_RULES[rule]
     rules[id] = rule
     result[id] = dict(info=info, blocks=blocks, stacking=stacking, stackingDetail=stacking_detail, notes=notes)
+for alias, comparison in catalog_aliases.items():
+    reference = str(comparison['reference'])
+    for id in (alias, reference):
+        assert source['effects'][id]['roots'] == {'passiveSpEffectId_1': comparison['root']}
+        assert source['effects'][id]['runtimeExclusive'] == -1
+    assert result[reference]['blocks'] and rules[reference] != 'unknown'
+    result[alias] = {**result[reference], 'info': result[alias]['info']}
+    rules[alias] = rules[reference]
 output = dict(schema=2, regulationSha256=source['hashes']['regulation.bin'], effects=result)
 out = ROOT / 'web/src/data/effect-details.json'
 out.write_text(json.dumps(output, ensure_ascii=False, separators=(',', ':')) + '\n')
@@ -3341,6 +3375,8 @@ for id in sorted(source['effects'], key=int):
     missing_roots = [sp for sp in effect['roots'].values() if str(sp) not in source['spells']]
     states = sorted({int(source['spells'][str(sp)]['stateInfo']) for sp in effect['roots'].values() if str(sp) in source['spells']})
     refs = STACKING_RULES[rules[id]][2].copy()
+    if id in catalog_aliases:
+        refs.append('catalog-aliases')
     if int(id) in revenant_alias['effects']:
         refs.append('revenant-alias')
     questions = []
@@ -3661,6 +3697,7 @@ research['mixedMagicEvidenceSha256'] = hashlib.sha256(mixed_magic_path.read_byte
 research['revenantSelfEvidenceSha256'] = hashlib.sha256(revenant_self_path.read_bytes()).hexdigest()
 research['randomEnchantEvidenceSha256'] = hashlib.sha256(random_enchant_path.read_bytes()).hexdigest()
 research['teamRunesEvidenceSha256'] = hashlib.sha256(team_runes_path.read_bytes()).hexdigest()
+research['catalogAliasEvidenceSha256'] = hashlib.sha256(catalog_alias_path.read_bytes()).hexdigest()
 research['revenantAlliesEvidenceSha256'] = hashlib.sha256(revenant_allies_path.read_bytes()).hexdigest()
 research['lowHpTeamRecoveryEvidenceSha256'] = hashlib.sha256(low_hp_team_path.read_bytes()).hexdigest()
 research['teamKillHealEvidenceSha256'] = hashlib.sha256(team_kill_heal_path.read_bytes()).hexdigest()

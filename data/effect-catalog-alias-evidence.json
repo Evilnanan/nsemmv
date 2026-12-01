@@ -1,0 +1,7287 @@
+{
+  "schema": 1,
+  "exeSha256": "9545e8732919bb6a63904cb73223641b3c4f9a67869be5722612acca413e8b3a",
+  "regulationSha256": "f7c39ad0cad7653530df4c119b96c9b09abc0d38dccf32dd649275a160bf0342",
+  "paramSha256": "07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176",
+  "paramHashes": {
+    "AttachEffectParam": "ae8128ed510a532d0fa7cb56fa9c86e4a44c9d815dd4ee01c05821d5f50a9827",
+    "EquipParamAntique": "abc2930b67cfb79c71a0672654cdd9cd4adf45437791743c95a7cbd531886269"
+  },
+  "comparisons": [
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "root": 7010700,
+      "comparisons": 132,
+      "applicableHeroes": [
+        0,
+        4
+      ],
+      "differences": [
+        "compatibilityId"
+      ],
+      "bytesChanged": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "shared": false
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "root": 9200002,
+      "comparisons": 132,
+      "applicableHeroes": [
+        0,
+        4
+      ],
+      "differences": [
+        "compatibilityId"
+      ],
+      "bytesChanged": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "shared": false
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "root": 7012200,
+      "comparisons": 132,
+      "applicableHeroes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "differences": [
+        "compatibilityId",
+        "overrideBaseEffectId",
+        "overrideEffectId"
+      ],
+      "bytesChanged": [
+        24,
+        26,
+        27,
+        44,
+        52
+      ],
+      "shared": false
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "root": 7031200,
+      "comparisons": 132,
+      "applicableHeroes": [
+        0,
+        6
+      ],
+      "differences": [
+        "compatibilityId"
+      ],
+      "bytesChanged": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "shared": false
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "root": 7110000,
+      "comparisons": 132,
+      "applicableHeroes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "differences": [
+        "compatibilityId",
+        "overrideBaseEffectId",
+        "overrideEffectId"
+      ],
+      "bytesChanged": [
+        24,
+        25,
+        26,
+        27,
+        44,
+        52
+      ],
+      "shared": true
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "root": 8850050,
+      "comparisons": 132,
+      "applicableHeroes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "differences": [
+        "attachFilterParamId",
+        "attachTextId",
+        "displayedModifierValue",
+        "displayPercentageSymbol",
+        "isNumericEffect",
+        "isStrongestEffect",
+        "overrideBaseEffectId",
+        "overrideEffectId"
+      ],
+      "bytesChanged": [
+        28,
+        32,
+        36,
+        44,
+        45,
+        46,
+        48,
+        52,
+        53,
+        56,
+        57,
+        58,
+        59
+      ],
+      "shared": false
+    }
+  ],
+  "rebuild": [
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700,
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700,
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7010700
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700,
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000,
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700,
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ],
+        [
+          [
+            14000
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7010700
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000,
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ],
+        [
+          [
+            14000
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7010700
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000,
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ],
+        [
+          [
+            14000
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700,
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700,
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7010700
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700,
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000,
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7010700,
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ],
+        [
+          [
+            14000
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7010700
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000,
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ],
+        [
+          [
+            14000
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000
+          ],
+          [
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7010700
+          ],
+          [
+            14000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000,
+            7010700
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ],
+        [
+          [
+            14000
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14000,
+      "reference": 7010700,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            14000
+          ]
+        ],
+        [
+          [
+            7010700
+          ]
+        ]
+      ],
+      "grants": [
+        7010700
+      ],
+      "installed": [
+        7010700
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002,
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002,
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7031800
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002,
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001,
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002,
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ],
+        [
+          [
+            14001
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7031800
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001,
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ],
+        [
+          [
+            14001
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7031800
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001,
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ],
+        [
+          [
+            14001
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002,
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002,
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7031800
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002,
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001,
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        9200002,
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ],
+        [
+          [
+            14001
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7031800
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001,
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ],
+        [
+          [
+            14001
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001
+          ],
+          [
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7031800
+          ],
+          [
+            14001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001,
+            7031800
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ],
+        [
+          [
+            14001
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14001,
+      "reference": 7031800,
+      "hero": 4,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            14001
+          ]
+        ],
+        [
+          [
+            7031800
+          ]
+        ]
+      ],
+      "grants": [
+        9200002
+      ],
+      "installed": [
+        9200002
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200,
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200,
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7012200
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200,
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002,
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200,
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ],
+        [
+          [
+            14002
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7012200
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002,
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ],
+        [
+          [
+            14002
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7012200
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002,
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ],
+        [
+          [
+            14002
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200,
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200,
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7012200
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200,
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002,
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7012200,
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ],
+        [
+          [
+            14002
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7012200
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002,
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ],
+        [
+          [
+            14002
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002
+          ],
+          [
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7012200
+          ],
+          [
+            14002
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002,
+            7012200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ],
+        [
+          [
+            14002
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 14002,
+      "reference": 7012200,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            14002
+          ]
+        ],
+        [
+          [
+            7012200
+          ]
+        ]
+      ],
+      "grants": [
+        7012200
+      ],
+      "installed": [
+        7012200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200,
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200,
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7031200
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200,
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000,
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200,
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ],
+        [
+          [
+            16000
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7031200
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000,
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ],
+        [
+          [
+            16000
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7031200
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000,
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ],
+        [
+          [
+            16000
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200,
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200,
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7031200
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200,
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000,
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7031200,
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ],
+        [
+          [
+            16000
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7031200
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000,
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ],
+        [
+          [
+            16000
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000
+          ],
+          [
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7031200
+          ],
+          [
+            16000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000,
+            7031200
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": []
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ],
+        [
+          [
+            16000
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16000,
+      "reference": 7031200,
+      "hero": 6,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            16000
+          ]
+        ],
+        [
+          [
+            7031200
+          ]
+        ]
+      ],
+      "grants": [
+        7031200
+      ],
+      "installed": [
+        7031200
+      ]
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "runeRate": 1.0,
+      "scaledRuneAward": 1000
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7110000
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001,
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ],
+        [
+          [
+            16001
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.1087177991867065,
+      "scaledRuneAward": 1108
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "runeRate": 1.0,
+      "scaledRuneAward": 1000
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7110000
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001,
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ],
+        [
+          [
+            16001
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.1087177991867065,
+      "scaledRuneAward": 1108
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "runeRate": 1.0,
+      "scaledRuneAward": 1000
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7110000
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001,
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ],
+        [
+          [
+            16001
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.1087177991867065,
+      "scaledRuneAward": 1108
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "runeRate": 1.0,
+      "scaledRuneAward": 1000
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            7110000
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001,
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ],
+        [
+          [
+            16001
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.1087177991867065,
+      "scaledRuneAward": 1108
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "runeRate": 1.0,
+      "scaledRuneAward": 1000
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            7110000
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001,
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ],
+        [
+          [
+            16001
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.1087177991867065,
+      "scaledRuneAward": 1108
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "runeRate": 1.0,
+      "scaledRuneAward": 1000
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000
+      ],
+      "installed": [
+        7110000
+      ],
+      "runeRate": 1.034999966621399,
+      "scaledRuneAward": 1035
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001
+          ],
+          [
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            7110000
+          ],
+          [
+            16001
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001,
+            7110000
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ],
+        [
+          [
+            16001
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.1087177991867065,
+      "scaledRuneAward": 1108
+    },
+    {
+      "alias": 16001,
+      "reference": 7110000,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            16001
+          ]
+        ],
+        [
+          [
+            7110000
+          ]
+        ]
+      ],
+      "grants": [
+        7110000,
+        7110000
+      ],
+      "installed": [
+        7110000,
+        7110000
+      ],
+      "runeRate": 1.0712249279022217,
+      "scaledRuneAward": 1071
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050,
+        8850050
+      ],
+      "installed": [
+        8850050,
+        8850050
+      ],
+      "maxHp": 1254.4000244140625
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050,
+        8850050
+      ],
+      "installed": [
+        8850050,
+        8850050
+      ],
+      "maxHp": 1254.4000244140625
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850051
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050,
+        8850050
+      ],
+      "installed": [
+        8850050,
+        8850050
+      ],
+      "maxHp": 1254.4000244140625
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050,
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050,
+        8850050
+      ],
+      "installed": [
+        8850050,
+        8850050
+      ],
+      "maxHp": 1254.4000244140625
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ],
+        [
+          [
+            8850050
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850051
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050,
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ],
+        [
+          [
+            8850050
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850051
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050,
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ],
+        [
+          [
+            8850050
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 0,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050,
+        8850050
+      ],
+      "installed": [
+        8850050,
+        8850050
+      ],
+      "maxHp": 1254.4000244140625
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050,
+        8850050
+      ],
+      "installed": [
+        8850050,
+        8850050
+      ],
+      "maxHp": 1254.4000244140625
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850051
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050,
+        8850050
+      ],
+      "installed": [
+        8850050,
+        8850050
+      ],
+      "maxHp": 1254.4000244140625
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050,
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [
+        8850050,
+        8850050
+      ],
+      "installed": [
+        8850050,
+        8850050
+      ],
+      "maxHp": 1254.4000244140625
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ],
+        [
+          [
+            8850050
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 1,
+      "parties": [
+        [],
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ]
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850051
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050,
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ],
+        [
+          [
+            8850050
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 2,
+      "parties": [
+        [],
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050
+          ],
+          [
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850051
+          ],
+          [
+            8850050
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050,
+            8850051
+          ]
+        ],
+        [],
+        []
+      ],
+      "grants": [],
+      "installed": [],
+      "maxHp": 1000.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ],
+        [
+          [
+            8850050
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    },
+    {
+      "alias": 8850050,
+      "reference": 8850051,
+      "hero": 1,
+      "recipient": 3,
+      "parties": [
+        [],
+        [
+          [
+            8850050
+          ]
+        ],
+        [
+          [
+            8850051
+          ]
+        ]
+      ],
+      "grants": [
+        8850050
+      ],
+      "installed": [
+        8850050
+      ],
+      "maxHp": 1120.0
+    }
+  ],
+  "stubs": [
+    "1DD930 vector allocation and 2081B0 bit-vector allocation are fixtures; native list selection/copy/removal execute.",
+    "2098C0 records final rune write requests; purse caps and persistence do not execute.",
+    "214E8D0 isolated 0x88-byte allocation; native constructor and insertion",
+    "3C7FD0 grant recorder; queue delivered on next simulation frame",
+    "69E570/6A1570 resolve actual allocated instance handles; E6C4D0/E6E430 return pinned parameter rows.",
+    "6C1E60/6C1CF0 handle copies, 6C1C80/69FA70/69FAF0 reference lifetime sinks; native manager handle replacement executes.",
+    "EA17E0 actual SpEffect PARAM lookup",
+    "Explicit local player, grant mode 7 and no peer; notification transport/timestamp sinks are fixtures.",
+    "Recipient virtual +238 is false; old party handles remain allocated while supplied equipped handle lists change.",
+    "Temporary relic inventory/free ring and balanced three-owner tree are explicit inputs; original instance construction and owner comparison execute.",
+    "owner vtable +148 false; allocator +68 free recorder"
+  ],
+  "gameplayVerified": false,
+  "native": {
+    "selection": "4FEA30",
+    "export": "4FF520",
+    "rebuild": "4FF1B0 → 50EAC0",
+    "runes": "508510 / 668300",
+    "maxHp": "6C9150"
+  }
+}

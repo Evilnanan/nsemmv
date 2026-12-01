@@ -1,4 +1,4 @@
-"""Verify shared rune relic construction, party ownership, native rebuild and rune awards.
+"""Verify shared rune bonuses or compare catalog aliases with the native relic manager.
 
 Original native instructions execute with explicit inventory/party, allocator and
 transport fixtures. This is not a live gameplay or multiplayer observation.
@@ -8,6 +8,7 @@ from pathlib import Path
 from native_effect_runtime import *
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('exe','extracted','output'):p.add_argument(name,type=Path)
+p.add_argument('--catalog-aliases', action='store_true', help='Compare directory variants and mixed equip cases')
 a=p.parse_args();x=Inputs(a.exe,a.extracted)
 raw=a.extracted.with_suffix('.AttachEffectParam.param').read_bytes();rows=Inputs.table(raw,0x44)
 anti_raw=a.extracted.with_suffix('.EquipParamAntique.param').read_bytes();anti=Inputs.table(anti_raw,0x30)
@@ -189,12 +190,17 @@ class Connected(Construct):
    p=self.vectors[v];self.q(v+8,p);self.q(v+0x10,p+4);self.q(v+0x18,p+0x400);u.mem_write(p,item);ret();return
   super().hook(u,address,size,user)
  def setup(self,counts,mixed=True):
-  for i,count in enumerate(counts):
+  effect_ids = [7110000, 311100 if mixed else -1, -1, 6840000 if mixed else -1, -1, -1]
+  self.setup_equipped([[effect_ids] * count for count in counts])
+ def setup_equipped(self, parties):
+  for i,equipped in enumerate(parties):
    key=OBJ+0x64f00;self.u.mem_write(key,struct.pack('<I',i+1))
    for j in range(6):
     self.invoke(0x6c0c10,[PAY+j*72])
-    if j<count:
-     self.u.mem_write(PAY+j*72,struct.pack('<II3i',0x80000000|2000100,1,7110000,311100 if mixed else -1,-1));self.u.mem_write(PAY+j*72+0x30,struct.pack('<3i',6840000 if mixed else -1,-1,-1))
+    if j<len(equipped):
+     effect_ids = equipped[j]
+     self.u.mem_write(PAY+j*72,struct.pack('<II3i',0x80000000|2000100,1,*effect_ids[:3]))
+     self.u.mem_write(PAY+j*72+0x30,struct.pack('<3i',*effect_ids[3:]))
    self.invoke(0x1dd0e0,[self.tree,key,PAY])
  def collect(self):
   chosen=self.select();out=OBJ+0xc000;self.q(out,OBJ+0x7000);self.invoke(0x4feeb0,[MAN,out]);start,end=struct.unpack('<QQ',self.u.mem_read(out+8,16));v=list(struct.unpack('<'+'i'*((end-start)//4),self.u.mem_read(start,end-start))) if start else []
@@ -253,6 +259,108 @@ class Rebuild(Connected):
   for node,handles,count in zip(self.party_nodes,self.saved,counts):
    self.u.mem_write(node+0x1e0,struct.pack('<6I',*(handles[:count]+[0]*(6-count))))
  def save_handles(self):self.saved=[list(struct.unpack('<6I',self.u.mem_read(node+0x1e0,24))) for node in self.party_nodes]
+
+
+def run_catalog_alias_checks():
+    pairs = (
+        (14000, 7010700, 7010700, 4),
+        (14001, 7031800, 9200002, 4),
+        (14002, 7012200, 7012200, 1),
+        (16000, 7031200, 7031200, 6),
+        (16001, 7110000, 7110000, 1),
+        (8850050, 8850051, 8850050, 1),
+    )
+    attach = x.x['tables']['AttachEffectParam']
+    runtime_fields = ('passiveSpEffectId_1', 'passiveSpEffectId_2', 'passiveSpEffectId_3',
+                      'permanentSpEffectId', 'isPersistentEffect', 'exclusivityId')
+    comparisons, rebuild_cases, fixtures = [], [], set()
+    for alias, reference, root_id, hero_id in pairs:
+        left, right = attach[str(alias)], attach[str(reference)]
+        assert all(left[k] == right[k] for k in runtime_fields)
+        assert left['passiveSpEffectId_1'] == root_id
+        assert left['passiveSpEffectId_2'] == left['passiveSpEffectId_3'] == left['exclusivityId'] == -1
+        assert all(left[k] == right[k] for k in left if k.startswith('allow'))
+        differences = [k for k in left if left[k] != right[k]]
+        bytes_changed = [i for i, (l, r) in enumerate(zip(rows[alias], rows[reference])) if l != r]
+        applicable_heroes = set()
+        checked = 0
+        for hero, remote, slot in itertools.product(range(11), (False, True), range(6)):
+            results = []
+            for effect in (alias, reference):
+                relic = [-1] * 6
+                relic[slot] = effect
+                c = Export([relic], remote)
+                c.hero = hero
+                selected = c.select()
+                exported = c.export(slot)
+                results.append((selected, exported))
+            assert results[0] == results[1], (alias, hero, remote, slot, results)
+            if selected:
+                applicable_heroes.add(hero)
+            checked += 1
+        shareable = bool(x.rows[root_id][0x352] & 0x20)
+        assert hero_id in applicable_heroes and shareable == (root_id == 7110000)
+        comparisons.append(dict(alias=alias, reference=reference, root=root_id,
+                                comparisons=checked, applicableHeroes=sorted(applicable_heroes),
+                                differences=differences, bytesChanged=bytes_changed, shared=shareable))
+
+        # Each owner has a list of relics, and each relic a tuple of effect IDs.
+        cases = (
+            ((), (), ()),
+            (((alias,),), (), ()),
+            (((reference,),), (), ()),
+            (((alias,), (alias,)), (), ()),
+            (((alias,), (reference,)), (), ()),
+            (((reference,), (alias,)), (), ()),
+            (((alias, reference),), (), ()),
+            (((alias,),), ((reference,),), ((alias,),)),
+            ((), ((alias,),), ((reference,),)),
+        )
+        for hero, recipient, parties in itertools.product((0, hero_id), (1, 2, 3), cases):
+            c = Rebuild()
+            c.hero = hero
+            c.u.mem_write(OBJ+0x68108, struct.pack('<I', recipient))
+            c.setup_equipped([[list(relic) + [-1] * (6 - len(relic)) for relic in equipped]
+                              for equipped in parties])
+            result = c.rebuild()
+            grant_count = sum(len(relic) for owner, equipped in enumerate(parties, 1)
+                              if shareable or owner == recipient for relic in equipped)
+            copies = grant_count if root_id in (7110000, 8850050) else int(grant_count > 0)
+            installed = [node['id'] for node in result['nodes']]
+            assert result['grants'] == [root_id] * grant_count
+            assert installed == [root_id] * copies
+            values = {}
+            if root_id == 7110000:
+                rate = c.rate()
+                assert rate == expected(installed)
+                award = c.award(1000, 1)
+                assert award == [int(f32(1000 * rate))]
+                values.update(runeRate=rate, scaledRuneAward=award[0])
+            if root_id == 8850050:
+                c.invoke(0x6c9150, [1000, OBJ])
+                bits = c.u.reg_read(UC_X86_REG_XMM0) & 0xffffffff
+                maximum, = struct.unpack('<f', bits.to_bytes(4, 'little'))
+                multiplier = 1.
+                for _ in range(copies):
+                    multiplier = f32(multiplier * x.spells[str(root_id)]['maxHpRate'])
+                assert maximum == f32(1000 * multiplier)
+                values['maxHp'] = maximum
+            rebuild_cases.append(dict(alias=alias, reference=reference, hero=hero, recipient=recipient,
+                                      parties=parties, grants=result['grants'], installed=installed, **values))
+            fixtures.update(c.stubs)
+        print('PASS catalog alias', alias, reference, flush=True)
+    print('PASS', sum(row['comparisons'] for row in comparisons), 'selection/export comparisons and',
+          len(rebuild_cases), 'mixed equipment cases', flush=True)
+    return dict(schema=1, exeSha256=sha(x.raw), regulationSha256=x.x['hashes']['regulation.bin'],
+                paramSha256=sha(x.param), paramHashes=hashes, comparisons=comparisons,
+                rebuild=rebuild_cases, stubs=sorted(fixtures), gameplayVerified=False,
+                native=dict(selection='4FEA30', export='4FF520', rebuild='4FF1B0 → 50EAC0',
+                            runes='508510 / 668300', maxHp='6C9150'))
+
+
+if a.catalog_aliases:
+    a.output.write_text(json.dumps(run_catalog_alias_checks(), ensure_ascii=False, indent=2) + '\n')
+    raise SystemExit(0)
 
 checks={k:[] for k in ('local','shared','rebuild','disabled','fixed')};stubs=set()
 def record(key,c,**row):checks[key].append(row);stubs.update(c.stubs)

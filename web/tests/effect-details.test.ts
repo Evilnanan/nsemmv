@@ -9,6 +9,7 @@ import revenantSelf from "../../data/effect-revenant-self-evidence.json";
 import randomEnchant from "../../data/effect-random-enchant-evidence.json";
 import ironeyeObservation from "../../data/effect-ironeye-observation-evidence.json";
 import teamRunes from "../../data/effect-team-runes-evidence.json";
+import catalogAliasEvidence from "../../data/effect-catalog-alias-evidence.json";
 import revenantAllies from "../../data/effect-revenant-allies-evidence.json";
 import lowHpTeamRecovery from "../../data/effect-low-hp-team-recovery-evidence.json";
 import teamKillHeal from "../../data/effect-team-kill-heal-evidence.json";
@@ -1370,6 +1371,22 @@ describe("MMV effect details", () => {
       }] : []);
       expect(row.raw).toBeCloseTo(row.present && row.copies ? .01 : 0, 6);
     }
+  });
+
+  it("reuses verified mechanics for distinct catalog entries with the same runtime root", () => {
+    expect(research.catalogAliasEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-catalog-alias-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    for (const { alias, reference, root } of catalogAliasEvidence.comparisons) {
+      const aliasDetail = effectDetail(alias)!;
+      const referenceDetail = effectDetail(reference)!;
+      expect(aliasDetail.blocks).toEqual(referenceDetail.blocks);
+      expect(aliasDetail.notes).toEqual(referenceDetail.notes);
+      expect(aliasDetail.stacking).toBe(root === 7110000 || root === 8850050 ? "可叠加" : "不可叠加");
+      expect(aliasDetail.stackingDetail).toBe(referenceDetail.stackingDetail);
+    }
+    expect(effectDetail(8850050)!.info).toBe("能提升血量的上限");
+    expect(effectDetail(8850051)!.info).toBe("能更大幅提升血量的上限");
   });
 
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {

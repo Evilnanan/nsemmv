@@ -10,7 +10,7 @@
     "withMechanicsOnly": 41,
     "nativeStacking": 644,
     "catalog": 2266,
-    "catalogWithDetails": 2110
+    "catalogWithDetails": 2112
   },
   "effects": {
     "0": {
@@ -367,15 +367,18 @@
       "states": [
         2018
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        7010701
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "duchess-dagger",
+        "catalog-aliases"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "完整武器／动作选择、攻击载荷构造与碰撞、多目标命中的同帧触发及重演队列去重、历史记录时间筛选、最终伤害／削韧修正与多人／死亡／重载时序"
       ],
       "gameplayVerified": false
     },
@@ -388,14 +391,18 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        7031803
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "duchess-stealth",
+        "catalog-aliases"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "完整致命一击选择与敌人变体、攻击动作及完整受击路径是否额外移除、隐匿外观和视觉／听觉修正在最终 AI 判定中的单位及适用范围、待机／死亡／重载和多人同步"
       ],
       "gameplayVerified": false
     },
@@ -412,17 +419,16 @@
         7012201
       ],
       "values": "decoded-fields",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
       "evidence": [
+        "low-hp-team-recovery",
+        "catalog-aliases",
         "bullet-links",
         "hpConditions"
       ],
       "openQuestions": [
-        "范围命中、多人来源叠加及再次发放时序",
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "关联分支的实际触发顺序、重复通知与刷新行为",
+        "实际范围碰撞／边界距离、最终 HP 写入与上限以及恢复后血量自动跨阈值的完整循环、DLL／装备重建／死亡／重载／多人；已验证整数 HP 条件、退出与重新进入低血量、周期发射、同类去重和跨来源刷新、首个恢复时机／50 秒寿命／恢复节奏及持续回血组合。最后一次恢复受更新边界影响，不承诺固定总次数",
         "低血量状态切换与其他触发链的时序交互"
       ],
       "gameplayVerified": false
@@ -527,17 +533,16 @@
         7031202
       ],
       "values": "decoded-fields",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
       "evidence": [
+        "revenant-allies",
+        "catalog-aliases",
         "action-triggers",
         "bullet-links"
       ],
       "openQuestions": [
-        "范围命中、多人来源叠加及再次发放时序",
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "关联分支的实际触发顺序、重复通知与刷新行为"
+        "完整空间碰撞、家人实例接收、动作中断、DLL 改写、装备重建及联机；内部攻击类型 5 的实际用途"
       ],
       "gameplayVerified": false
     },
@@ -554,12 +559,14 @@
         7110000
       ],
       "values": "decoded-fields",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "team-runes",
+        "catalog-aliases"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "stateInfo 分派、触发资格、次数、目标及隐藏效果链"
+        "实际网络投递与角色／队伍状态切换、本地单人管理器与团队管理器的完整调度、各场景奖励入口的倍率开关、卢恩上限、DLL、死亡和重载；已验证原生来源比较、临时实例创建、共享筛选、装备重建／卸下及倍率和取整，队伍数据及更新后的装备句柄为显式输入"
       ],
       "gameplayVerified": false
     },
@@ -26824,11 +26831,14 @@
         8850050
       ],
       "values": "decoded-fields",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "passive-resource",
+        "catalog-aliases"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限"
+        "最终角色资源上限／取整、装备或移除时的当前资源同步、倒地／重载交互"
       ],
       "gameplayVerified": false
     },
@@ -50656,6 +50666,7 @@
   "revenantSelfEvidenceSha256": "8d3972cba72a92a1a9bb6b17f6258f89a0f06b5229264fdbef4cbc45d3e7f007",
   "randomEnchantEvidenceSha256": "0560f213518a4aa1aee44d7f7f9406a23bda64aa6f65b0519bfdf3f9b1adff39",
   "teamRunesEvidenceSha256": "9bb009d5b5271b0a601040eb5ecc4fd176e5e1fd57192db731a6e12c849828be",
+  "catalogAliasEvidenceSha256": "79b502f1ffa2ffba5fb81835fd190468f57dc17f0503ecc43e09015006e34f81",
   "revenantAlliesEvidenceSha256": "344db794634e1498f2694e3ecbf0d556140d02cba5af17fdff0cc015948de87d",
   "lowHpTeamRecoveryEvidenceSha256": "2b0cee4396e41b8bc773878ccea410fa1b097c1321a2f4b26e1308b95477bdcc",
   "teamKillHealEvidenceSha256": "a9aa235a64ba027af6297aee1558d337d94dc71daf2608d0e141505d9716fc18",
