@@ -10,7 +10,7 @@
     "withMechanicsOnly": 41,
     "nativeStacking": 644,
     "catalog": 2266,
-    "catalogWithDetails": 2131
+    "catalogWithDetails": 2135
   },
   "effects": {
     "0": {
@@ -26035,14 +26035,17 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8770000
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "damage-taken-curses"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "黑夜雨各阶段的效果投递、其他形状的雨区判定、实机资源写入与联机同步"
       ],
       "gameplayVerified": false
     },
@@ -26055,14 +26058,17 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8770050
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "damage-taken-curses"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "黑夜雨各阶段的效果投递、其他形状的雨区判定、实机资源写入与联机同步"
       ],
       "gameplayVerified": false
     },
@@ -26724,14 +26730,17 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8830000
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "damage-taken-curses"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "黑夜雨各阶段的效果投递、其他形状的雨区判定、实机资源写入与联机同步"
       ],
       "gameplayVerified": false
     },
@@ -26744,14 +26753,17 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8830050
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "damage-taken-curses"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "黑夜雨各阶段的效果投递、其他形状的雨区判定、实机资源写入与联机同步"
       ],
       "gameplayVerified": false
     },
@@ -50696,6 +50708,7 @@
   "treasureMapEvidenceSha256": "d0cba9d55b98af48672ba62f96772c17ec5ec6c86257548d9803f28638258234",
   "passiveResourceEvidenceSha256": "ef21e3f8d9ab183409d68ac60f8899cda37032ff335f6927651841d25e8458e8",
   "damageAilmentEvidenceSha256": "a6b1151ea883cf7756c46289028b876b19dd9696bff6a4ba86dac56e69909878",
+  "damageTakenCursesEvidenceSha256": "2458159db8bd6164a2e25461b09dad7c7316e3642701f5dbac44d64626aaae84",
   "spellFamilyEvidenceSha256": "e9da1228240724bfc76ccc9ec262359d3a4588604ac50066d9d58a215765aaa0",
   "handPoiseEvidenceSha256": "c25d95cc78c53189cd96b80ad6d3bdee7f5576de17577f90e7846547ab7e3ed2",
   "guardStaminaEvidenceSha256": "1bfd7c2ff7d456a15ae19e118c24e6f2590fb6eb4753773939a32dcd09b789c5",

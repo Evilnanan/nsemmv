@@ -1492,6 +1492,25 @@ describe("MMV effect details", () => {
     }
   });
 
+  it("distinguishes rain and ailment damage from buildup and FP loss", () => {
+    expect(research.damageTakenCursesEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-damage-taken-curses-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    const cases = [
+      [8770000, "黑夜雨伤害", "×2"], [8770050, "黑夜雨伤害", "×2.5"],
+      [8830000, "异常扣血", "×1.25"], [8830050, "异常扣血", "×1.35"],
+    ] as const;
+    for (const [id, label, rate] of cases) {
+      const detail = effectDetail(id)!;
+      expect(detail.stacking).toBe("可叠加");
+      expect(detail.stackingDetail).toContain("伤害倍率相乘");
+      expect(detail.blocks).toMatchObject([{
+        values: [[label, rate]], duration: null, interval: null,
+      }]);
+    }
+    expect(effectDetail(8830000)!.notes.join()).toContain("异常累积及催眠、发狂的专注值损失不变");
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(

@@ -362,6 +362,27 @@ if not args.extract_only:
     assert damage_ailment['paramSha256'] == evidence['paramSha256'] and damage_ailment['capacityFixture'] == 10000
 if not args.extract_only:
     assert {k: len(v) for k, v in damage_ailment['checks'].items()} == dict(trigger=224, window=63, continuous=21, mixed=1)
+damage_taken_curses_path = ROOT / 'data/effect-damage-taken-curses-evidence.json'
+damage_taken_curses = json.loads(damage_taken_curses_path.read_text())
+damage_taken_curse_families = damage_taken_curses['families']
+if not args.extract_only:
+    assert damage_taken_curses['schema'] == 1 and damage_taken_curses['regulationSha256'] == catalog['regulationSha256']
+    assert damage_taken_curses['exeSha256'] == evidence['exeSha256'] and not damage_taken_curses['gameplayVerified']
+    assert damage_taken_curses['paramSha256'] == evidence['paramSha256']
+    assert damage_taken_curses['attachParamSha256'] == passive_resource['attachParamSha256']
+    assert {int(id): (f['rate'], f['channel']) for id, f in damage_taken_curse_families.items()} == {
+        8770000: (2, 'rain'), 8770050: (2.5, 'rain'), 8830000: (1.25, 'ailment'), 8830050: (1.35, 'ailment'),
+    }
+    assert {k: len(v) for k, v in damage_taken_curses['checks'].items()} == dict(resource=3645, region=96, buildup=162)
+    neutral = {(damage, maximum): (hp, fp)
+               for counts, damage, maximum, _, hp, fp in damage_taken_curses['checks']['resource'] if not any(counts)}
+    for counts, damage, maximum, rate, hp, fp in damage_taken_curses['checks']['resource']:
+        channel = 'rain' if damage_taken_curses['damageRows'][str(damage)]['stateInfo'] == 631 else 'ailment'
+        expected = math.prod(f['rate'] ** n for f, n in zip(damage_taken_curse_families.values(), counts) if f['channel'] == channel)
+        assert math.isclose(rate, expected, rel_tol=4e-7)
+        base_hp, base_fp = neutral[damage, maximum]
+        assert fp == base_fp and (hp == base_hp if rate == 1 or base_hp == 0 else hp < base_hp)
+    assert all(row['remaining'] == row['current'] - row['incoming'] for row in damage_taken_curses['checks']['buildup'])
 spell_family_path = ROOT / 'data/effect-spell-family-evidence.json'
 spell_family = json.loads(spell_family_path.read_text())
 if not args.extract_only:
@@ -1613,6 +1634,9 @@ if args.extract:
         source['spells'][id]['bowDistRate'] = spells[id]['bowDistRate']
     for id in reduced_priority_families:
         source['spells'][id]['targetPriority'] = spells[id]['targetPriority']
+    for id in damage_taken_curse_families:
+        fields = ('rainDamageCorrection', *damage_taken_curses['ailmentFields'])
+        source['spells'][id].update({field: round(spells[id][field], 6) for field in fields})
     for family in target_ailment['families']:
         root = str(family['root'])
         source['spells'][root]['enemyStateInfoTrigger'] = spells[root]['enemyStateInfoTrigger']
@@ -1886,6 +1910,7 @@ STACKING_RULES = {
     'low-health-ailment': ('可叠加', '重复装备时累积量相加；不增加发作后的掉血或延长持续时间', ['low-health-ailments']),
     'flask-curse-damage': ('可叠加', '同类和不同版本的承伤倍率相乘', ['flask-curses']),
     'flask-curse-madness': ('可叠加', '重复装备时累积量相加', ['flask-curses']),
+    'damage-taken-curse': ('可叠加', '同类和不同版本的伤害倍率相乘', ['damage-taken-curses']),
     'attack-stamina': ('可叠加', '同类和不同版本的攻击耗精倍率相乘', ['attack-stamina']),
     'team-runes': ('可叠加', '本人和队友的多份效果按乘法叠加；可与其他卢恩倍率相乘', ['team-runes']),
     'rune-rate': ('可叠加', '同类和不同版本的卢恩倍率相乘', ['rune-rate']),
@@ -2527,6 +2552,24 @@ for id, effect in source['effects'].items():
         if 7040500 in family['roots'] or 7040501 in family['roots']:
             notes.append('也适用于蜷曲火焰。')
         rule = 'thrown-consumables'
+    if family := damage_taken_curse_families.get(id):
+        root, rate = family['root'], family['rate']
+        assert effect['roots'] == {'passiveSpEffectId_1': root} and effect['runtimeExclusive'] == -1
+        row = source['spells'][str(root)]
+        assert (row['spCategory'], row['stateInfo'], row['effectEndurance']) == (10, 0, -1)
+        rain = family['channel'] == 'rain'
+        assert row['rainDamageCorrection'] == (rate if rain else 1)
+        assert all(row[field] == (100 if rain else round(rate * 100)) for field in damage_taken_curses['ailmentFields'])
+        label = '黑夜雨伤害' if rain else '异常扣血'
+        phase = '受到黑夜雨伤害时' if rain else '异常发作后'
+        blocks = [dict(source=root, phase=phase, linked=False, values=[[label, '×' + num(rate)]],
+                       restrictions=[], scope=[], duration=None, interval=None)]
+        if rain:
+            notes.append('每次扣血的固定部分和按血量上限计算的部分都乘以该倍率。')
+        else:
+            notes.append('中毒、猩红腐败、出血、冻伤和发狂造成的扣血都会增加。异常累积及催眠、发狂的专注值损失不变。')
+        info = None
+        rule = 'damage-taken-curse'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -3672,6 +3715,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('完整喝瓶动作、最终当前 HP 上限与治疗修正、共享治疗及多人交互')
     if rules[id] == 'damage-ailment':
         questions.append('达到发作阈值后的同帧多份累积、已发作／免疫状态与自然退条、抵抗成长、完整受损入口和排除位来源、死亡／重载及多人交互')
+    if rules[id] == 'damage-taken-curse':
+        questions.append('黑夜雨各阶段的效果投递、其他形状的雨区判定、实机资源写入与联机同步')
     if rules[id] in ('periodic-hp-recovery', 'periodic-hp-loss'):
         questions.append('最终当前 HP 写入与治疗修正、满血／濒死时恢复和消耗的顺序、受损触发及死亡／重载／多人交互')
     if rules[id] == 'hand-poise':
@@ -3917,6 +3962,7 @@ research['undertakerResetEvidenceSha256'] = hashlib.sha256(undertaker_reset_path
 research['treasureMapEvidenceSha256'] = hashlib.sha256(treasure_map_path.read_bytes()).hexdigest()
 research['passiveResourceEvidenceSha256'] = hashlib.sha256(passive_resource_path.read_bytes()).hexdigest()
 research['damageAilmentEvidenceSha256'] = hashlib.sha256(damage_ailment_path.read_bytes()).hexdigest()
+research['damageTakenCursesEvidenceSha256'] = hashlib.sha256(damage_taken_curses_path.read_bytes()).hexdigest()
 research['spellFamilyEvidenceSha256'] = hashlib.sha256(spell_family_path.read_bytes()).hexdigest()
 research['handPoiseEvidenceSha256'] = hashlib.sha256(hand_poise_path.read_bytes()).hexdigest()
 research['guardStaminaEvidenceSha256'] = hashlib.sha256(guard_stamina_path.read_bytes()).hexdigest()
