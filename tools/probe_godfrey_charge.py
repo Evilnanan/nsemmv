@@ -51,18 +51,18 @@ class EquippedActor(AnimationSelfGrantActor):
         self.qualify()
         self.update(0)
 
-    def ready(self):
-        return bool(self.invoke(0x508e20, [OBJ, STATE]) & 255)
+    def ready(self, state=STATE):
+        return bool(self.invoke(0x508e20, [OBJ, state]) & 255)
 
-    def charged_events(self, animation):
-        for clip, pointer in animation.animations.items():
+    def charged_events(self, animation, effect_id=SEED):
+        for clip, pointer in animation.animation_entries:
             self.u.mem_write(CONTEXT, bytes(0x40))
             while self.invoke(0x27d0400, [pointer, CONTEXT]):
                 kind, = struct.unpack('<I', self.u.mem_read(CONTEXT, 4))
                 if kind != 66:
                     continue
                 payload, = struct.unpack('<Q', self.u.mem_read(CONTEXT + 8, 8))
-                if struct.unpack('<i', self.u.mem_read(payload, 4))[0] != SEED:
+                if struct.unpack('<i', self.u.mem_read(payload, 4))[0] != effect_id:
                     continue
                 timing, = struct.unpack('<Q', self.u.mem_read(CONTEXT + 0x20, 8))
                 start, end = struct.unpack('<f4xf', self.u.mem_read(timing, 12))

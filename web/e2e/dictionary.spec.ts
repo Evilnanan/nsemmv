@@ -99,6 +99,13 @@ test("dictionary works without a save, preserves distinct variants and exposes n
   await expect(detail).toContainText("触发周期 0.1 秒");
   await expect(detail.locator(".effect-detail-rules dd")).toHaveText("可叠加");
   await backToList(page, isMobile);
+  await search.fill("黄金律法的庇佑");
+  await page.locator('[data-effect-id="9031700"]').click();
+  await expect(detail).toContainText("自身与附近队友");
+  await expect(detail).toContainText("对死诞者的特攻倍率");
+  await expect(detail).toContainText("×2");
+  await expect(detail).toContainText("与黄金树立誓、振奋香相互覆盖");
+  await backToList(page, isMobile);
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");

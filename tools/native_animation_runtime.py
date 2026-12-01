@@ -8,7 +8,7 @@ import struct
 from native_effect_runtime import OBJ, sha
 
 class NativeTae:
-    def __init__(self, runtime, raw, expected_sha, base=0x11000000):
+    def __init__(self, runtime, raw, expected_sha, base=0x11000000, *, allow_duplicate_ids=False):
         assert sha(raw)==expected_sha and raw[:4]==b'TAE '
         assert struct.unpack_from('<I',raw,8)[0]==0x1000d
         self.runtime=runtime;self.base=base
@@ -23,10 +23,12 @@ class NativeTae:
         group=struct.unpack('<Q',u.mem_read(base+0x20,8))[0]
         self.id,count,entries=struct.unpack('<IIQ',u.mem_read(group,16))
         self.animations={}
+        self.animation_entries=[]
         for index in range(count):
             id,ptr=struct.unpack('<QQ',u.mem_read(entries+index*16,16))
-            assert base<=ptr<base+len(raw) and id not in self.animations
-            self.animations[id]=ptr
+            assert base<=ptr<base+len(raw) and (allow_duplicate_ids or id not in self.animations)
+            self.animation_entries.append((id,ptr))
+            self.animations.setdefault(id,ptr)
         self.bank=u.mem_read(base+0x30,1)[0]
 
     def select(self, animation, event_type, *, effect_id=None):

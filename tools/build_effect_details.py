@@ -1409,6 +1409,17 @@ if not args.extract_only:
     assert {k: len(v) for k, v in godfrey_charge['checks'].items()} == dict(slots=42, windows=176, duration=18)
     for row in godfrey_charge['checks']['windows']:
         assert row['attackRates'] == [godfrey_charge['rate'] if row['life'] else 1] * 5
+shared_order_path = ROOT / 'data/effect-shared-order-evidence.json'
+shared_order = json.loads(shared_order_path.read_text())
+if not args.extract_only:
+    assert shared_order['schema'] == 1 and not shared_order['gameplayVerified']
+    assert shared_order['regulationSha256'] == catalog['regulationSha256']
+    assert shared_order['exeSha256'] == evidence['exeSha256'] and shared_order['paramSha256'] == evidence['paramSha256']
+    assert all(digest == (godfrey_charge['paramHashes'] | nearby_poison['paramHashes'] | dragon_enchant['paramHashes'])[name]
+               for name, digest in shared_order['paramHashes'].items())
+    assert {k: len(v) for k, v in shared_order['checks'].items()} == dict(cast=72, queue=7, filter=44, attack=78, overlap=16, duration=24)
+    assert shared_order['projectiles']['804000000']['targetMask'] == 4
+    assert shared_order['projectiles']['804000003']['targetMask'] == 2
 duchess_stealth_path = ROOT / 'data/effect-duchess-stealth-evidence.json'
 duchess_stealth = json.loads(duchess_stealth_path.read_text())
 if not args.extract_only:
@@ -1548,6 +1559,7 @@ if args.extract:
     needed.update(branch[1] for branch in weapon_bloodflame['branches'].values())
     needed.add(weapon_bloodflame['payload'])
     needed.add(godfrey_charge['seed'])
+    needed.update((shared_order['seed'], shared_order['buff']))
     for id in catalog['effects']:
         a = attaches[id]
         roots = {field: int(a[field]) for field in ROOTS if a[field] > 0}
@@ -1696,6 +1708,8 @@ if args.extract:
                           for id in sorted(needed) if str(id) in spells})
     dragon_leaf = str(dragon_enchant['leaf'])
     source['spells'][dragon_leaf].update({k: round(spells[dragon_leaf][k], 6) for k in ('weakDmgRateC', 'weakDmgRateD')})
+    law = str(shared_order['buff'])
+    source['spells'][law]['weakDmgRateB'] = round(spells[law]['weakDmgRateB'], 6)
     for id in shot_distance_families:
         source['spells'][id]['bowDistRate'] = spells[id]['bowDistRate']
     for id in reduced_priority_families:
@@ -1971,6 +1985,7 @@ STACKING_RULES = {
     'weapon-ailment-refresh': ('不可叠加', '同一增攻只生效一份，再次触发刷新持续时间', ['weapon-ailments']),
     'weapon-ailment-layers': ('可叠加', '每次出血增攻各自计时，倍率相乘。再发动战技刷新血焰', ['weapon-ailments']),
     'godfrey-charge': ('不可叠加', '再次使出蓄力重攻击刷新持续时间', ['godfrey-charge']),
+    'shared-order': ('不可叠加', '重复施加会刷新。与黄金树立誓、振奋香相互覆盖，后施加的生效', ['shared-order']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2729,6 +2744,18 @@ for id, effect in source['effects'].items():
                        restrictions=['葛孚雷的王斧'], scope=[], duration=godfrey_charge['duration'], interval=None)]
         info = None
         rule = 'godfrey-charge'
+    if int(id) == shared_order['attach']:
+        assert effect['roots'] == {'passiveSpEffectId_1': shared_order['root']}
+        buff, leaf = (source['spells'][str(shared_order[key])] for key in ('buff', 'leaf'))
+        assert buff['cycleOccurrenceSpEffectId'] == shared_order['leaf']
+        assert buff['effectEndurance'] == shared_order['duration'] and buff['weakDmgRateB'] == shared_order['weakRate']
+        assert all(leaf[f'{channel}AttackRate'] == shared_order['attackRate'] for channel in ('physics', 'magic', 'fire', 'thunder', 'dark'))
+        blocks = [dict(source=shared_order['buff'], branches=[shared_order['leaf']], phase='蓄力重攻击时 · 共享圣律', linked=False,
+                       values=[['攻击倍率', '+' + num((shared_order['attackRate'] - 1) * 100) + '%'],
+                               ['对死诞者的特攻倍率', '×' + num(shared_order['weakRate'])]],
+                       restrictions=['黄金律法大剑', '自身与附近队友'], scope=[], duration=shared_order['duration'], interval=None)]
+        info = None
+        rule = 'shared-order'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -3967,6 +3994,8 @@ for id in sorted(source['effects'], key=int):
             questions.append('可同时活跃的层数上限、实际战技调度、火属性的最终信仰补正、换手时附魔的移除')
     if rules[id] == 'godfrey-charge':
         questions.append('各动作进入与命中相对时序、完整武器卸下及联机。原生持握位置切换后已取得的增攻继续计时')
+    if rules[id] == 'shared-order':
+        questions.append('场景碰撞、队友接收的距离边界、实际伤害写入与联机。已验证两个弹体的阵营筛选、套用与覆盖')
     if rules[id] == 'nearby-rot-recovery':
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他腐败来源与动作中断、当前 HP 最终写入／上限、DLL／完整装备重建／卸下／死亡／重载／多人；已验证原生发作、条件清理与再发作、范围通知的显式接收、恢复量取整／组合及持续时间刷新')
     if rules[id] == 'nearby-ailment-attack':
@@ -4222,6 +4251,7 @@ research['frostStealthEvidenceSha256'] = hashlib.sha256(frost_stealth_path.read_
 research['friedeFrostEvidenceSha256'] = hashlib.sha256(friede_frost_path.read_bytes()).hexdigest()
 research['weaponAilmentsEvidenceSha256'] = hashlib.sha256(weapon_ailments_path.read_bytes()).hexdigest()
 research['godfreyChargeEvidenceSha256'] = hashlib.sha256(godfrey_charge_path.read_bytes()).hexdigest()
+research['sharedOrderEvidenceSha256'] = hashlib.sha256(shared_order_path.read_bytes()).hexdigest()
 research['duchessStealthEvidenceSha256'] = hashlib.sha256(duchess_stealth_path.read_bytes()).hexdigest()
 research['undertakerContactEvidenceSha256'] = hashlib.sha256(undertaker_contact_path.read_bytes()).hexdigest()
 research['guardianUltimateEvidenceSha256'] = hashlib.sha256(guardian_ultimate_path.read_bytes()).hexdigest()

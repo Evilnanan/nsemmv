@@ -1580,6 +1580,20 @@ describe("MMV effect details", () => {
     }]);
   });
 
+  it("shows Shared Order's two attack modifiers and buff replacement rule", () => {
+    expect(research.sharedOrderEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-shared-order-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    const detail = effectDetail(9031700)!;
+    expect(detail.stacking).toBe("不可叠加");
+    expect(detail.stackingDetail).toContain("与黄金树立誓、振奋香相互覆盖，后施加的生效");
+    expect(detail.blocks).toMatchObject([{
+      source: 1878, branches: [1879], phase: "蓄力重攻击时 · 共享圣律",
+      restrictions: ["黄金律法大剑", "自身与附近队友"], duration: 20, interval: null,
+      values: [["攻击倍率", "+15%"], ["对死诞者的特攻倍率", "×2"]],
+    }]);
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(
