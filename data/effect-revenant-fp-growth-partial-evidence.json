@@ -15,6 +15,9 @@
   "native": {
     "revivalCandidate": "3930F0",
     "revivalProbability": "507AA0",
+    "queueInsert": "47F740 → 3904C0",
+    "queueCompletion": "390F30",
+    "queueExpiry": "3912D0 → 391401",
     "counterReference": "E6E3D0",
     "counterMode": "E6E300",
     "counter": "501F00",
@@ -30446,6 +30449,1520 @@
         ],
         "grants": []
       }
+    ],
+    "queueCompletion": [
+      {
+        "copies": 0,
+        "completed": 0,
+        "active": false,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49217,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 0,
+        "completed": 0,
+        "active": true,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49217,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 0,
+        "completed": 1,
+        "active": false,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49216,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 0,
+        "completed": 1,
+        "active": true,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49216,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "completed": 0,
+        "active": false,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49217,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "completed": 0,
+        "active": true,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49217,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "completed": 1,
+        "active": false,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49216,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "completed": 1,
+        "active": true,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49216,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "completed": 0,
+        "active": false,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49217,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "completed": 0,
+        "active": true,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49217,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "completed": 1,
+        "active": false,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49216,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "completed": 1,
+        "active": true,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "remaining": [
+          [
+            20000,
+            49216,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      }
+    ],
+    "queueExpiry": [
+      {
+        "copies": 0,
+        "fps": 30,
+        "initialAccept": false,
+        "expiryFrame": 300,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 0,
+        "fps": 30,
+        "initialAccept": true,
+        "expiryFrame": 300,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 0,
+        "fps": 60,
+        "initialAccept": false,
+        "expiryFrame": 600,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 0,
+        "fps": 60,
+        "initialAccept": true,
+        "expiryFrame": 600,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 0,
+        "fps": 120,
+        "initialAccept": false,
+        "expiryFrame": 1201,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 0,
+        "fps": 120,
+        "initialAccept": true,
+        "expiryFrame": 1201,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          },
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "fps": 30,
+        "initialAccept": false,
+        "expiryFrame": 300,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "fps": 30,
+        "initialAccept": true,
+        "expiryFrame": 300,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "fps": 60,
+        "initialAccept": false,
+        "expiryFrame": 600,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "fps": 60,
+        "initialAccept": true,
+        "expiryFrame": 600,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "fps": 120,
+        "initialAccept": false,
+        "expiryFrame": 1201,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 1,
+        "fps": 120,
+        "initialAccept": true,
+        "expiryFrame": 1201,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "fps": 30,
+        "initialAccept": false,
+        "expiryFrame": 300,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "fps": 30,
+        "initialAccept": true,
+        "expiryFrame": 300,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "fps": 60,
+        "initialAccept": false,
+        "expiryFrame": 600,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "fps": 60,
+        "initialAccept": true,
+        "expiryFrame": 600,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "fps": 120,
+        "initialAccept": false,
+        "expiryFrame": 1201,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "copies": 3,
+        "fps": 120,
+        "initialAccept": true,
+        "expiryFrame": 1201,
+        "pending": [
+          [
+            20000,
+            49216,
+            10.0
+          ],
+          [
+            20000,
+            49217,
+            10.0
+          ]
+        ],
+        "afterRetry": [
+          [
+            20000,
+            49218,
+            10.0
+          ]
+        ],
+        "fp": 1047.8734130859375,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500503,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          },
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      }
     ]
   },
   "stubs": [
@@ -30465,6 +31982,7 @@
     "F56200 explicit random draw; native probability comparison, not RNG distribution",
     "F61390 isolated allocator owner",
     "NPC eligibility suite supplies pinned full NPC rows; basic guard suite supplies explicit flag bytes",
+    "Queue suites supply three actor identities, preallocated storage, callback arrival and lookup, and notification sinks; native registration, completion and expiration execute",
     "actor virtuals +10 player, +590 type 0, +118/+120 false; default +150 false (Revive overrides); explicit local identity and mode",
     "explicit actor positions; native squared-distance comparison against actual PlayerCommon row",
     "explicit local actor virtual +150 predicate for revival candidate tests",

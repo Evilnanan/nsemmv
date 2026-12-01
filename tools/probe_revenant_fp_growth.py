@@ -6,6 +6,7 @@ family summons, restoration and gameplay remain outside the verified paths.
 import argparse,json,struct,math,itertools
 from pathlib import Path
 from native_effect_runtime import *
+from native_self_grant_runtime import return_from_hook
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('exe','extracted','output'):p.add_argument(name,type=Path)
 p.add_argument('--npc', type=Path, required=True)
@@ -134,10 +135,67 @@ class Revive(Activation):
   elif pc==0x519ef0:
    self.stubs.add('519EF0 explicit acceptance of revival request; no world spawning');self.requests+=1;ret(self.accept)
   else:super().hook(u,address,size,user)
- def attempt(self):
-  self.endpoint=None;self.invoke(0x3930f0,[OBJ+0x36000,OBJ+0x30000]);self.qualify();self.update(0)
+ def attempt(self, actor=OBJ+0x30000):
+  self.endpoint=None;self.invoke(0x3930f0,[OBJ+0x36000,actor]);self.qualify();self.update(0)
 
-checks={key:[] for key in ('growth','actorGuard','rootPresence','retention','counter','revival','revivalGuards','revivalRepeat','npcEligibility','capacity')};stubs=set()
+
+class QueuedRevive(Revive):
+    def __init__(self, copies):
+        super().__init__(copies)
+        self.u.mem_write(OBJ + 0x34000, npcs[10110000])
+        self.state, self.vector = OBJ + 0x37000, OBJ + 0x37400
+        self.q(OBJ + 0xe010, self.state)
+        for index in range(6):
+            self.u.mem_write(self.state + 0x58 + index * 0x50, b'\2')
+        self.q(self.state + 0x18, self.vector)
+        self.q(self.state + 0x20, self.vector)
+        self.q(self.state + 0x28, self.vector + 120)
+        target = bytes(self.u.mem_read(OBJ + 0x30000, 0x350))
+        self.actors = [OBJ + 0x30000 + index * 0x500 for index in range(3)]
+        self.handles = [(20000, 0xc040 + index) for index in range(3)]
+        for actor, handle in zip(self.actors, self.handles):
+            self.u.mem_write(actor, target)
+            self.u.mem_write(actor + 0x78, struct.pack('<II', *handle))
+
+    def hook(self, u, address, size, user):
+        pc = address - BASE
+        if pc in (0x282970, 0x47f740):
+            # Use the original handle accessor and vector insertion.
+            return
+        if pc == 0x519140:
+            return_from_hook(u, OBJ + 0x6000)
+        elif pc == 0x391401:
+            u.reg_write(UC_X86_REG_RIP, STOP)
+        elif pc == 0x3936b8:
+            # Observe rejection and execute the remainder of this branch.
+            self.endpoint = hex(pc)
+        elif pc == 0x3937ae and self.endpoint == '0x3936b8':
+            u.reg_write(UC_X86_REG_RIP, STOP)
+        elif pc == 0x66c6f0:
+            result = u.reg_read(UC_X86_REG_RDX)
+            u.mem_write(result, b'\1')
+            return_from_hook(u, result)
+        elif pc == 0xdf2580:
+            return_from_hook(u)
+        else:
+            super().hook(u, address, size, user)
+
+    def queued(self):
+        end = struct.unpack('<Q', self.u.mem_read(self.state + 0x20, 8))[0]
+        return [struct.unpack('<IIf', self.u.mem_read(entry, 12))
+                for entry in range(self.vector, end, 12)]
+
+    def fill_and_check_limit(self):
+        for actor in self.actors[:2]:
+            self.attempt(actor)
+            assert (self.endpoint == '0x393619') == bool(self.accept)
+        self.attempt(self.actors[2])
+        assert self.endpoint == '0x3937ae' and self.draws == self.requests == 2
+        assert self.queued() == [(*handle, 10.) for handle in self.handles[:2]]
+        return self.queued()
+
+
+checks={key:[] for key in ('growth','actorGuard','rootPresence','retention','counter','revival','revivalGuards','revivalRepeat','npcEligibility','capacity','queueCompletion','queueExpiry')};stubs=set()
 def record(key,c,**row):
  checks[key].append(dict(**row,fp=c.fp(),nodes=c.nodes(),grants=list(c.grants)))
  stubs.update(c.stubs)
@@ -267,13 +325,47 @@ for slots, queued, handles in itertools.product((0, 1, 2, 6), (0, 1, 2), (0, 1, 
     verify(c, int(has_room))
     record('capacity', c, slots=slots, queued=queued, handles=handles, draws=c.draws, activated=has_room)
 
+for copies, completed, active in itertools.product((0, 1, 3), (0, 1), (False, True)):
+    c = QueuedRevive(copies)
+    pending = c.fill_and_check_limit()
+    c.invoke(0x390f30, [c.state, c.actors[completed], int(active)])
+    c.qualify()
+    c.update(0)
+    verify(c, 2 * int(bool(copies)))
+    remaining = [(*c.handles[1 - completed], 10.)]
+    assert c.queued() == remaining
+    c.attempt(c.actors[2])
+    assert c.endpoint == '0x393619' and c.draws == c.requests == 3
+    assert c.queued() == remaining + [(*c.handles[2], 10.)]
+    verify(c, 3 * int(bool(copies)))
+    record('queueCompletion', c, copies=copies, completed=completed, active=active,
+           pending=pending, remaining=remaining, afterRetry=c.queued())
+
+for copies, fps, initially_accepted in itertools.product((0, 1, 3), (30, 60, 120), (False, True)):
+    c = QueuedRevive(copies)
+    c.accept = int(initially_accepted)
+    pending = c.fill_and_check_limit()
+    verify(c, 2 * int(initially_accepted and bool(copies)))
+    for frame in range(1, fps * 11):
+        c.invoke(0x3912d0, [c.state], {UC_X86_REG_XMM1: 1 / fps})
+        if not c.queued():
+            break
+    assert not c.queued() and abs(frame / fps - 10) < 1.01 / fps
+    c.accept = 1
+    c.attempt(c.actors[2])
+    assert c.endpoint == '0x393619' and c.draws == c.requests == 3
+    verify(c, (2 * int(initially_accepted) + 1) * int(bool(copies)))
+    record('queueExpiry', c, copies=copies, fps=fps, initialAccept=initially_accepted,
+           expiryFrame=frame, pending=pending, afterRetry=c.queued())
+
 tier_rates = [inputs.spells[str(id)]['maxMpRate'] for id in range(seed, 7500531)]
 out=dict(schema=1,status='partial',effect=6500500,gameplayVerified=False,
  inputs=dict(exeSha256=sha(inputs.raw),regulationSha256=inputs.x['hashes']['regulation.bin'],spEffectSha256=sha(inputs.param),attachEffectSha256=sha(attachraw),playerCommonSha256=sha(commonraw),npcParamSha256=sha(npc_raw),buddyParamSha256=sha(buddy_raw)),
- native=dict(revivalCandidate='3930F0',revivalProbability='507AA0',counterReference='E6E3D0',counterMode='E6E300',counter='501F00',actorActivation='3C7F10',componentDispatch='4B3370',componentActivation='4CC320',effectLookup='507910',grant='3C7FD0',growth='3DB410',fpCap='6C91F0'),
+ native=dict(revivalCandidate='3930F0',revivalProbability='507AA0',queueInsert='47F740 → 3904C0',queueCompletion='390F30',queueExpiry='3912D0 → 391401',counterReference='E6E3D0',counterMode='E6E300',counter='501F00',actorActivation='3C7F10',componentDispatch='4B3370',componentActivation='4CC320',effectLookup='507910',grant='3C7FD0',growth='3DB410',fpCap='6C91F0'),
  tierRates=tier_rates, familyNpcIds=family_npcs, checks=checks,stubs=sorted(stubs | {
  'NPC eligibility suite supplies pinned full NPC rows; basic guard suite supplies explicit flag bytes',
  'Capacity suite supplies explicit slot statuses and container extents; native counts and eligibility execute',
+ 'Queue suites supply three actor identities, preallocated storage, callback arrival and lookup, and notification sinks; native registration, completion and expiration execute',
  }),openQuestions=[
  'Complete normal-family summon event ownership and spawn lifecycle; family NPC rows fail the passive enemy revival gate',
  'Actual equipment initialization/restore and starting growth tier; raw +40 and +27 are proven counter reference/mode, not a grant in inspected consumers',

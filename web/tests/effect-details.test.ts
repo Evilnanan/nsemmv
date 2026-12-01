@@ -130,6 +130,7 @@ describe("MMV effect details", () => {
       { phase: "被动成功复生敌人时", values: [["专注值上限", "最高 +50%（30 层）"]], duration: null },
     ]);
     expect(detail.notes.join()).toContain("前 20 层每层约增加 1.596 个百分点，之后每层约增加 1.809 个百分点");
+    expect(detail.notes.join()).toContain("未清除的请求约 10 秒后释放名额");
     expect(detail.stacking).toBe("待确认");
     const checks = revenantFpGrowth.checks.npcEligibility;
     expect(checks).toHaveLength(96);
@@ -138,6 +139,11 @@ describe("MMV effect details", () => {
     const repeated = checks.find(row => row.npc === activated.npc && row.activated && row.copies === 3)!;
     expect(activated.fp).toBeCloseTo(1015.9578, 3);
     expect(repeated.fp).toBe(activated.fp);
+    expect(revenantFpGrowth.checks.queueExpiry.filter(row => !row.initialAccept)).toHaveLength(9);
+    for (const row of revenantFpGrowth.checks.queueExpiry) {
+      expect(Math.abs(row.expiryFrame / row.fps - 10)).toBeLessThanOrEqual(1.01 / row.fps);
+      expect(row.grants.filter(grant => grant.id === 7500501)).toHaveLength(row.copies ? (row.initialAccept ? 3 : 1) : 0);
+    }
     expect(research.revenantFpGrowthEvidenceSha256).toBe(createHash("sha256").update(
       readFileSync(new URL("../../data/effect-revenant-fp-growth-partial-evidence.json", import.meta.url)),
     ).digest("hex"));

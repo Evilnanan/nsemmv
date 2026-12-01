@@ -688,10 +688,14 @@ if not args.extract_only:
     assert revenant_fp_growth['effect'] == 6500500 and len(revenant_fp_growth['tierRates']) == 30
     assert {k: len(v) for k, v in revenant_fp_growth['checks'].items()} == dict(
         growth=144, actorGuard=20, rootPresence=3, retention=10, counter=127, revival=120,
-        revivalGuards=15, revivalRepeat=9, npcEligibility=96, capacity=36)
+        revivalGuards=15, revivalRepeat=9, npcEligibility=96, capacity=36, queueCompletion=12, queueExpiry=18)
     npc_checks = revenant_fp_growth['checks']['npcEligibility']
     assert any(r['activated'] and r['copies'] and r['fp'] > 1000 for r in npc_checks)
     assert all(not r['eligible'] and not r['activated'] for r in npc_checks if r['family'])
+    assert all(len(r['pending']) == 2 and len(r['remaining']) == 1 and len(r['afterRetry']) == 2
+               for r in revenant_fp_growth['checks']['queueCompletion'])
+    assert all(abs(r['expiryFrame'] / r['fps'] - 10) <= 1.01 / r['fps']
+               for r in revenant_fp_growth['checks']['queueExpiry'])
 observation_path = ROOT / 'data/effect-ironeye-observation-evidence.json'
 observation = json.loads(observation_path.read_text())
 if not args.extract_only:
@@ -3216,6 +3220,7 @@ for id, effect in source['effects'].items():
                        scope=[], restrictions=[], duration=None, interval=None)]
         notes.append(f'每次增加 1 层。前 20 层每层约增加 {fp_early} 个百分点，之后每层约增加 {fp_late} 个百分点。')
         notes.append('重复装备不会让同一次复生增加多层。')
+        notes.append('复生名额占满 2 个时不会发起新请求，未清除的请求约 10 秒后释放名额。')
         rule = 'revenant-fp-growth'
     if id in ('7280100', '7280101'):
         assert effect['roots'] == {'passiveSpEffectId_1': 7280100}
