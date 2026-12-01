@@ -1528,6 +1528,20 @@ describe("MMV effect details", () => {
     expect(effectDetail(9570000)!.stacking).toBe("待确认");
   });
 
+  it("shows Friede's verified frost attack boost and refresh without a separate frost claim", () => {
+    expect(research.friedeFrostEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-friede-frost-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    const detail = effectDetail(9040602)!;
+    expect(detail.info).toBeNull();
+    expect(detail.stacking).toBe("不可叠加");
+    expect(detail.stackingDetail).toContain("刷新持续时间");
+    expect(detail.blocks).toMatchObject([{
+      source: 8981911, phase: "自身或附近敌人陷入冻伤时", duration: 30, interval: null,
+      restrictions: ["芙莉德大镰刀"], values: [["攻击倍率", "+30%"]],
+    }]);
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(

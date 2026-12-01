@@ -85,6 +85,13 @@ test("dictionary works without a save, preserves distinct variants and exposes n
   await expect(detail).toContainText("+50%");
   await expect(detail.locator(".effect-detail-rules dd")).toHaveText("可叠加");
   await backToList(page, isMobile);
+  await search.fill("绘画余烬的庇佑");
+  await page.locator('[data-effect-id="9040602"]').click();
+  await expect(detail).toContainText("芙莉德大镰刀");
+  await expect(detail).toContainText("+30%");
+  await expect(detail).toContainText("此效果持续 30 秒");
+  await expect(detail.locator(".effect-detail-rules dd")).toHaveText("不可叠加");
+  await backToList(page, isMobile);
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");

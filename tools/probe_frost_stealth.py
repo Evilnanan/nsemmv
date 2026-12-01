@@ -7,9 +7,11 @@ import argparse,itertools,json,math,struct
 from pathlib import Path
 from native_effect_runtime import BASE,OBJ,STOP,Chain,Inputs,sha
 from native_ailment_runtime import Ailment
+from probe_friede_frost import probe_friede_frost
 from unicorn.x86_const import *
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('exe','extracted','output'):p.add_argument(name,type=Path)
+p.add_argument('--friede', nargs=3, type=Path, metavar=('ASSETS', 'REINFORCE', 'OUTPUT'))
 a=p.parse_args();x=Inputs(a.exe,a.extracted)
 attacks=Inputs.table(a.extracted.with_suffix('.AtkParam_Pc.param').read_bytes(),0x1d0)
 bullets=Inputs.table(a.extracted.with_suffix('.Bullet.param').read_bytes(),0x100)
@@ -206,3 +208,5 @@ output=dict(schema=1,exeSha256=sha(x.raw),regulationSha256=x.x['hashes']['regula
  'source variants use explicit status correction 1 to compare their notification cycles, not a claim about the ghostflame attack inheriting these rows; availability and alternate paths remain unverified'}),gameplayVerified=False)
 a.output.write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n')
 print('PASS', {k:len(v) for k,v in checks.items()}, 'nearby-frost concealment cases')
+if a.friede:
+ probe_friede_frost(x, *a.friede, Hit, Onset)

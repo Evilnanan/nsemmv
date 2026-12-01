@@ -1367,6 +1367,20 @@ if not args.extract_only:
     assert frost_stealth['paramSha256'] == evidence['paramSha256']
 if not args.extract_only:
     assert {k: len(v) for k, v in frost_stealth['checks'].items()} == dict(onset=12, projectile=3, recipients=33, lifetime=18, repeat=16, sourceVariants=6)
+friede_frost_path = ROOT / 'data/effect-friede-frost-evidence.json'
+friede_frost = json.loads(friede_frost_path.read_text())
+if not args.extract_only:
+    assert friede_frost['schema'] == 1 and friede_frost['regulationSha256'] == catalog['regulationSha256']
+    assert friede_frost['exeSha256'] == evidence['exeSha256'] and not friede_frost['gameplayVerified']
+    assert friede_frost['paramSha256'] == evidence['paramSha256']
+    assert friede_frost['paramHashes']['EquipParamWeapon'] == weapon_variants['paramHashes']['EquipParamWeapon']
+    assert friede_frost['paramHashes']['ReinforceParamWeapon'] == nearby_poison['reinforceSha256']
+    assert friede_frost['marker'] == frost_stealth['marker']
+    assert {k: len(v) for k, v in friede_frost['checks'].items()} == dict(assembly=18, hit=6, recipients=33, lifecycle=18)
+    for row in friede_frost['checks']['recipients']:
+        assert len(row['rates']) == 13 and all(len(channels) == 5 for channels in row['rates'])
+        assert all(rate == (friede_frost['rate'] if row['active'] and kind != 5 else 1)
+                   for kind, channels in enumerate(row['rates']) for rate in channels)
 duchess_stealth_path = ROOT / 'data/effect-duchess-stealth-evidence.json'
 duchess_stealth = json.loads(duchess_stealth_path.read_text())
 if not args.extract_only:
@@ -1501,7 +1515,7 @@ if args.extract:
     attaches = raw['tables']['AttachEffectParam']
     spells = raw['tables']['SpEffectParam']
     effects = {}
-    needed = {31, 320, 99008}
+    needed = {31, 320, 99008, friede_frost['root'], friede_frost['leaf']}
     for id in catalog['effects']:
         a = attaches[id]
         roots = {field: int(a[field]) for field in ROOTS if a[field] > 0}
@@ -1921,6 +1935,7 @@ STACKING_RULES = {
     'shot-distance-repeat': ('可叠加', '同一版本和不同版本的距离修正均可相加', ['shot-distance']),
     'shot-distance-single': ('不可叠加', '同一版本只生效一份，可与其他版本的距离修正相加', ['shot-distance']),
     'weapon-variant': ('待确认', '', ['weapon-variants']),
+    'friede-frost': ('不可叠加', '冻伤增攻只生效一份，再次触发刷新持续时间', ['friede-frost', 'frost-stealth']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2619,6 +2634,17 @@ for id, effect in source['effects'].items():
                        restrictions=[], scope=[], duration=None, interval=None)]
         info = None
         rule = 'weapon-variant'
+    if int(id) == friede_frost['effect']:
+        assert not effect['roots']
+        root, leaf = (source['spells'][str(friede_frost[key])] for key in ('root', 'leaf'))
+        assert root['cycleOccurrenceSpEffectId'] == friede_frost['leaf']
+        assert leaf['effectEndurance'] == friede_frost['duration']
+        assert all(leaf[f'{channel}AttackRate'] == friede_frost['rate'] for channel in ('physics', 'magic', 'fire', 'thunder', 'dark'))
+        blocks = [dict(source=friede_frost['leaf'], phase='自身或附近敌人陷入冻伤时', linked=False,
+                       values=[['攻击倍率', '+' + num((friede_frost['rate'] - 1) * 100) + '%']],
+                       restrictions=['芙莉德大镰刀'], scope=[], duration=friede_frost['duration'], interval=None)]
+        info = None
+        rule = 'friede-frost'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -3849,6 +3875,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('完整发狂到受创动作调度、全部跳过／中断分支及 HKS／Havok VM、最终 FP 写入／上限、DLL／装备完整清理重建／死亡／重载／多人；已验证原始发狂脚本的六组显式输入、行为图与 TAE 绑定、原生事件发放、同版去重与不同版本／持续回蓝组合、首次恢复及 25 秒周期／刷新、移除根后的条件停用')
     if rules[id] == 'nearby-poison-attack':
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他异常来源与动作中断、武器取得／升级流程、DLL／完整装备重建／卸下／死亡／重载／多人；已验证中毒和腐败两种通知均触发同一增益、重复去重、20 秒寿命及刷新、条件清理与再发作、武器强化效果收集')
+    if rules[id] == 'friede-frost':
+        questions.append('中文版提及的可叠加冻伤分支的来源和可达性、持握切换与卸下后的时序、完整碰撞及联机。不可叠加分类只指已验证的增攻')
     if rules[id] == 'nearby-rot-recovery':
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他腐败来源与动作中断、当前 HP 最终写入／上限、DLL／完整装备重建／卸下／死亡／重载／多人；已验证原生发作、条件清理与再发作、范围通知的显式接收、恢复量取整／组合及持续时间刷新')
     if rules[id] == 'nearby-ailment-attack':
@@ -4101,6 +4129,7 @@ research['rallyRecoveryEvidenceSha256'] = hashlib.sha256(rally_path.read_bytes()
 research['attackNullifyEvidenceSha256'] = hashlib.sha256(attack_nullify_path.read_bytes()).hexdigest()
 research['ailmentGrowthEvidenceSha256'] = hashlib.sha256(ailment_growth_path.read_bytes()).hexdigest()
 research['frostStealthEvidenceSha256'] = hashlib.sha256(frost_stealth_path.read_bytes()).hexdigest()
+research['friedeFrostEvidenceSha256'] = hashlib.sha256(friede_frost_path.read_bytes()).hexdigest()
 research['duchessStealthEvidenceSha256'] = hashlib.sha256(duchess_stealth_path.read_bytes()).hexdigest()
 research['undertakerContactEvidenceSha256'] = hashlib.sha256(undertaker_contact_path.read_bytes()).hexdigest()
 research['guardianUltimateEvidenceSha256'] = hashlib.sha256(guardian_ultimate_path.read_bytes()).hexdigest()

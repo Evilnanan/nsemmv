@@ -10,7 +10,7 @@
     "withMechanicsOnly": 41,
     "nativeStacking": 644,
     "catalog": 2266,
-    "catalogWithDetails": 2145
+    "catalogWithDetails": 2146
   },
   "effects": {
     "0": {
@@ -28701,14 +28701,18 @@
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8981911
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "friede-frost",
+        "frost-stealth"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "中文版提及的可叠加冻伤分支的来源和可达性、持握切换与卸下后的时序、完整碰撞及联机。不可叠加分类只指已验证的增攻"
       ],
       "gameplayVerified": false
     },
@@ -50834,6 +50838,7 @@
   "attackNullifyEvidenceSha256": "2ef6c255936d47107776f985223a638152228cd6a538231e3f4dc561056226a2",
   "ailmentGrowthEvidenceSha256": "d42cc7d8390dcee5822fe5dfa37882141b81313ed07162a529f25f0ea50a543e",
   "frostStealthEvidenceSha256": "b3dddf200bd0085788054b87a9fba4e13dcf8db6d574224318112ac9c6fc4707",
+  "friedeFrostEvidenceSha256": "e6db9a8c8793842d5a355f2d4317519af247cbbdcfe3e3820886cbee5cb04799",
   "duchessStealthEvidenceSha256": "1bacf7b86e05ea11a7eea71b4acf1a2f4e9eede181de9067079a3aec8e6430c3",
   "undertakerContactEvidenceSha256": "41b3426c06a935731345a6273092c00e00b3c8dc05e8b4ac8fa98fd13e65d2b4",
   "guardianUltimateEvidenceSha256": "0aa635b470e79e39e70d10ba7925ac8ae864d89aeb5c9e17cc848b0e15185e0a",
