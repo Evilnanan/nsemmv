@@ -1542,6 +1542,31 @@ describe("MMV effect details", () => {
     }]);
   });
 
+  it("distinguishes weapon ailment boosts from the separate bloodflame enchantment", () => {
+    expect(research.weaponAilmentsEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-weapon-ailments-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    const spear = effectDetail(9170100)!;
+    expect(spear.stacking).toBe("不可叠加");
+    expect(spear.blocks).toMatchObject([{
+      restrictions: ["蒙格温圣矛"], values: [["攻击倍率", "+30%"]], duration: 20,
+    }]);
+    const bud = effectDetail(9130310)!;
+    expect(bud.stacking).toBe("不可叠加");
+    expect(bud.blocks).toMatchObject([{
+      restrictions: ["花蕾刀"], duration: 30,
+      values: [["物理、魔力、火、雷攻击倍率", "+20%"], ["圣属性攻击倍率", "+5%"]],
+    }]);
+    const lamina = effectDetail(9040900)!;
+    expect(lamina.stacking).toBe("可叠加");
+    expect(lamina.stackingDetail).toContain("各自计时，倍率相乘");
+    expect(lamina.blocks).toMatchObject([
+      { restrictions: ["黑曜薄刀"], values: [["攻击倍率", "+15%"]], duration: 30, interval: null },
+      { phase: "发动战技后", values: [["火属性攻击力基值", "+18"]], duration: 60, interval: null },
+      { phase: "血焰命中后", values: [["出血累积", "+2 点／次"]], duration: 2, interval: 0.1 },
+    ]);
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(

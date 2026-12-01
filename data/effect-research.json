@@ -10,7 +10,7 @@
     "withMechanicsOnly": 41,
     "nativeStacking": 644,
     "catalog": 2266,
-    "catalogWithDetails": 2146
+    "catalogWithDetails": 2149
   },
   "effects": {
     "0": {
@@ -28886,15 +28886,23 @@
         0,
         467
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8981907,
+        8981013,
+        8981014,
+        1632001,
+        1632002
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "可叠加",
+      "evidence": [
+        "weapon-ailments"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
         "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "完整装备切换、场景碰撞及联机。已验证武器本体的装配与常规异常发作通知",
+        "可同时活跃的层数上限、实际战技调度、火属性的最终信仰补正、换手时附魔的移除"
       ],
       "gameplayVerified": false
     },
@@ -29146,15 +29154,18 @@
       "states": [
         152
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8981931
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "weapon-ailments"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
         "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "完整装备切换、场景碰撞及联机。已验证武器本体的装配与常规异常发作通知"
       ],
       "gameplayVerified": false
     },
@@ -29330,15 +29341,18 @@
       "states": [
         467
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8981903
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "weapon-ailments"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
         "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "完整装备切换、场景碰撞及联机。已验证武器本体的装配与常规异常发作通知"
       ],
       "gameplayVerified": false
     },
@@ -50839,6 +50853,7 @@
   "ailmentGrowthEvidenceSha256": "d42cc7d8390dcee5822fe5dfa37882141b81313ed07162a529f25f0ea50a543e",
   "frostStealthEvidenceSha256": "b3dddf200bd0085788054b87a9fba4e13dcf8db6d574224318112ac9c6fc4707",
   "friedeFrostEvidenceSha256": "e6db9a8c8793842d5a355f2d4317519af247cbbdcfe3e3820886cbee5cb04799",
+  "weaponAilmentsEvidenceSha256": "d4db3acc11e1b9ca2a45f8d9c568febda6e8900f05ad95b9f7d6b65bce77411c",
   "duchessStealthEvidenceSha256": "1bacf7b86e05ea11a7eea71b4acf1a2f4e9eede181de9067079a3aec8e6430c3",
   "undertakerContactEvidenceSha256": "41b3426c06a935731345a6273092c00e00b3c8dc05e8b4ac8fa98fd13e65d2b4",
   "guardianUltimateEvidenceSha256": "0aa635b470e79e39e70d10ba7925ac8ae864d89aeb5c9e17cc848b0e15185e0a",

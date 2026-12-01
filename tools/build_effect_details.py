@@ -1381,6 +1381,23 @@ if not args.extract_only:
         assert len(row['rates']) == 13 and all(len(channels) == 5 for channels in row['rates'])
         assert all(rate == (friede_frost['rate'] if row['active'] and kind != 5 else 1)
                    for kind, channels in enumerate(row['rates']) for rate in channels)
+weapon_ailments_path = ROOT / 'data/effect-weapon-ailments-evidence.json'
+weapon_ailments = json.loads(weapon_ailments_path.read_text())
+weapon_ailment_families = weapon_ailments['families']
+weapon_bloodflame = weapon_ailments['bloodflame']
+if not args.extract_only:
+    assert weapon_ailments['schema'] == 1 and not weapon_ailments['gameplayVerified']
+    assert weapon_ailments['regulationSha256'] == catalog['regulationSha256']
+    assert weapon_ailments['exeSha256'] == evidence['exeSha256'] and weapon_ailments['paramSha256'] == evidence['paramSha256']
+    assert weapon_ailments['paramHashes']['EquipParamWeapon'] == weapon_variants['paramHashes']['EquipParamWeapon']
+    assert weapon_ailments['paramHashes']['ReinforceParamWeapon'] == nearby_poison['reinforceSha256']
+    assert weapon_ailments['paramHashes']['AtkParam_Pc'] == hit_stamina['atkParamSha256']
+    assert weapon_ailments['paramHashes']['BehaviorParam_PC'] == nearby_poison['paramHashes']['BehaviorParam_PC']
+    assert weapon_ailments['paramHashes']['Bullet'] == spell_duration['bulletParamSha256']
+    assert set(weapon_ailment_families) == {'9170100', '9130310', '9040900'}
+    assert {k: len(v) for k, v in weapon_ailments['checks'].items()} == dict(
+        assembly=18, onset=12, recipients=99, mixed=27, lifecycle=10, art=12, outgoing=8, lease=8, pulses=9)
+    assert all(len(row['packets']) == 13 for row in weapon_ailments['checks']['outgoing'])
 duchess_stealth_path = ROOT / 'data/effect-duchess-stealth-evidence.json'
 duchess_stealth = json.loads(duchess_stealth_path.read_text())
 if not args.extract_only:
@@ -1516,6 +1533,9 @@ if args.extract:
     spells = raw['tables']['SpEffectParam']
     effects = {}
     needed = {31, 320, 99008, friede_frost['root'], friede_frost['leaf']}
+    needed.update(f['root'] for f in weapon_ailment_families.values())
+    needed.update(branch[1] for branch in weapon_bloodflame['branches'].values())
+    needed.add(weapon_bloodflame['payload'])
     for id in catalog['effects']:
         a = attaches[id]
         roots = {field: int(a[field]) for field in ROOTS if a[field] > 0}
@@ -1936,6 +1956,8 @@ STACKING_RULES = {
     'shot-distance-single': ('不可叠加', '同一版本只生效一份，可与其他版本的距离修正相加', ['shot-distance']),
     'weapon-variant': ('待确认', '', ['weapon-variants']),
     'friede-frost': ('不可叠加', '冻伤增攻只生效一份，再次触发刷新持续时间', ['friede-frost', 'frost-stealth']),
+    'weapon-ailment-refresh': ('不可叠加', '同一增攻只生效一份，再次触发刷新持续时间', ['weapon-ailments']),
+    'weapon-ailment-layers': ('可叠加', '每次出血增攻各自计时，倍率相乘。再发动战技刷新血焰', ['weapon-ailments']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2645,6 +2667,44 @@ for id, effect in source['effects'].items():
                        restrictions=['芙莉德大镰刀'], scope=[], duration=friede_frost['duration'], interval=None)]
         info = None
         rule = 'friede-frost'
+    if family := weapon_ailment_families.get(id):
+        assert weapon_ailments['weaponNameSha256'] == source['hashes']['msg/zhocn/item_dlc01.msgbnd.dcx']
+        root, leaf = (source['spells'][str(family[key])] for key in ('root', 'leaf'))
+        assert root['cycleOccurrenceSpEffectId'] == family['leaf'] and leaf['effectEndurance'] == family['duration']
+        attack_rates = [leaf[f'{channel}AttackRate'] for channel in ('physics', 'magic', 'fire', 'thunder', 'dark')]
+        assert attack_rates == family['attackRates']
+        phase = '自身或附近敌人发生出血时' if family['marker'] == 501 else '自身或附近敌人陷入猩红腐败时'
+        bonuses = ['+' + num((rate - 1) * 100) + '%' for rate in attack_rates]
+        if len(set(attack_rates)) == 1:
+            values = [['攻击倍率', bonuses[0]]]
+        else:
+            assert len(set(attack_rates[:4])) == 1
+            values = [['物理、魔力、火、雷攻击倍率', bonuses[0]], ['圣属性攻击倍率', bonuses[4]]]
+        blocks = [dict(source=family['leaf'], phase=phase, linked=False, values=values,
+                       restrictions=[family['name']], scope=[], duration=family['duration'], interval=None)]
+        info = None
+        rule = 'weapon-ailment-refresh'
+        if family['layers']:
+            assert family['weapon'] == weapon_bloodflame['weapon']
+            right, left = (weapon_bloodflame['branches'][hand][2] for hand in ('1', '2'))
+            for hand_effect in (right, left):
+                enchant = source['spells'][str(hand_effect)]
+                assert enchant['fireAttackPower'] == weapon_bloodflame['fire']
+                assert enchant['effectEndurance'] == weapon_bloodflame['enchantDuration']
+            pulse = source['spells'][str(weapon_bloodflame['pulse'])]
+            payload = source['spells'][str(weapon_bloodflame['payload'])]
+            assert pulse['bloodAttackPower'] == weapon_bloodflame['buildup']
+            assert payload['effectEndurance'] == weapon_bloodflame['buildupDuration']
+            assert payload['motionInterval'] == weapon_bloodflame['buildupInterval']
+            blocks.extend([
+                dict(source=right, branches=[left], phase='发动战技后', linked=False,
+                     values=[['火属性攻击力基值', '+' + str(weapon_bloodflame['fire'])]],
+                     restrictions=['血焰附魔可延长'], scope=[], duration=weapon_bloodflame['enchantDuration'], interval=None),
+                dict(source=weapon_bloodflame['payload'], branches=[weapon_bloodflame['pulse']], phase='血焰命中后', linked=False,
+                     values=[['出血累积', '+' + str(weapon_bloodflame['buildup']) + ' 点／次']],
+                     restrictions=[], scope=[], duration=weapon_bloodflame['buildupDuration'], interval=weapon_bloodflame['buildupInterval']),
+            ])
+            rule = 'weapon-ailment-layers'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -3877,6 +3937,10 @@ for id in sorted(source['effects'], key=int):
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他异常来源与动作中断、武器取得／升级流程、DLL／完整装备重建／卸下／死亡／重载／多人；已验证中毒和腐败两种通知均触发同一增益、重复去重、20 秒寿命及刷新、条件清理与再发作、武器强化效果收集')
     if rules[id] == 'friede-frost':
         questions.append('中文版提及的可叠加冻伤分支的来源和可达性、持握切换与卸下后的时序、完整碰撞及联机。不可叠加分类只指已验证的增攻')
+    if id in weapon_ailment_families:
+        questions.append('完整装备切换、场景碰撞及联机。已验证武器本体的装配与常规异常发作通知')
+        if weapon_ailment_families[id]['layers']:
+            questions.append('可同时活跃的层数上限、实际战技调度、火属性的最终信仰补正、换手时附魔的移除')
     if rules[id] == 'nearby-rot-recovery':
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他腐败来源与动作中断、当前 HP 最终写入／上限、DLL／完整装备重建／卸下／死亡／重载／多人；已验证原生发作、条件清理与再发作、范围通知的显式接收、恢复量取整／组合及持续时间刷新')
     if rules[id] == 'nearby-ailment-attack':
@@ -4130,6 +4194,7 @@ research['attackNullifyEvidenceSha256'] = hashlib.sha256(attack_nullify_path.rea
 research['ailmentGrowthEvidenceSha256'] = hashlib.sha256(ailment_growth_path.read_bytes()).hexdigest()
 research['frostStealthEvidenceSha256'] = hashlib.sha256(frost_stealth_path.read_bytes()).hexdigest()
 research['friedeFrostEvidenceSha256'] = hashlib.sha256(friede_frost_path.read_bytes()).hexdigest()
+research['weaponAilmentsEvidenceSha256'] = hashlib.sha256(weapon_ailments_path.read_bytes()).hexdigest()
 research['duchessStealthEvidenceSha256'] = hashlib.sha256(duchess_stealth_path.read_bytes()).hexdigest()
 research['undertakerContactEvidenceSha256'] = hashlib.sha256(undertaker_contact_path.read_bytes()).hexdigest()
 research['guardianUltimateEvidenceSha256'] = hashlib.sha256(guardian_ultimate_path.read_bytes()).hexdigest()

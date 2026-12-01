@@ -92,6 +92,13 @@ test("dictionary works without a save, preserves distinct variants and exposes n
   await expect(detail).toContainText("此效果持续 30 秒");
   await expect(detail.locator(".effect-detail-rules dd")).toHaveText("不可叠加");
   await backToList(page, isMobile);
+  await search.fill("纯血骑士的庇佑");
+  await page.locator('[data-effect-id="9040900"]').click();
+  await expect(detail).toContainText("黑曜薄刀");
+  await expect(detail).toContainText("血焰命中后");
+  await expect(detail).toContainText("触发周期 0.1 秒");
+  await expect(detail.locator(".effect-detail-rules dd")).toHaveText("可叠加");
+  await backToList(page, isMobile);
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");
