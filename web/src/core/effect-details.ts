@@ -5,6 +5,7 @@ export interface EffectDetail {
   info: string | null;
   blocks: {
     source: number;
+    sourceKind?: "weapon";
     branches?: number[];
     phase: string;
     linked: boolean;

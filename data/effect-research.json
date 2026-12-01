@@ -10,7 +10,7 @@
     "withMechanicsOnly": 41,
     "nativeStacking": 644,
     "catalog": 2266,
-    "catalogWithDetails": 2135
+    "catalogWithDetails": 2145
   },
   "effects": {
     "0": {
@@ -29484,160 +29484,200 @@
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7210000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9520000": {
       "name": "被铭刻的",
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7220000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9530000": {
       "name": "被精校的",
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7230000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9540000": {
       "name": "精致的",
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7240000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9550000": {
       "name": "硬化的",
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7250000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9560000": {
       "name": "磨损的",
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7260000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9570000": {
       "name": "附魔的",
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7270000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9580000": {
       "name": "被磨砺的",
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7280000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9590000": {
       "name": "抛光的",
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7290000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9600000": {
       "name": "被加固的",
       "obtainable": false,
       "roots": {},
       "states": [],
-      "detailSources": [],
-      "values": "unresolved",
+      "detailSources": [
+        7300000
+      ],
+      "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
-      "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+      "evidence": [
+        "weapon-variants"
       ],
-      "gameplayVerified": false
+      "openQuestions": [
+        "完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据"
+      ],
+      "gameplayVerified": false,
+      "detailSourceKind": "weapon"
     },
     "9600001": {
       "name": "低质的庇佑",
@@ -50723,6 +50763,7 @@
   "castDefenseEvidenceSha256": "2eea11e930176ac8f889e119d8e50b28ad3e948b69bfbf4afff9e078c3936062",
   "dragonEnchantEvidenceSha256": "17e2912bd6a78e8141e1ccbaeb1cdb216101420f4ede73b48401ae83d6782fd3",
   "shotDistanceEvidenceSha256": "e21f13e5a64a4cc2226fa9efe163ecfa7eaa0a7224d5a62934df5920d618cd80",
+  "weaponVariantsEvidenceSha256": "99472acd31726bd846f8956a48a0b950e67389ab48cf8e0a8d67b448e9324923",
   "ironeyeObservationEvidenceSha256": "76ea8db28b1958f0abd23f65df6a7840d494f842f3bd4d4327a52d4c4f6420e2",
   "revenantFpGrowthEvidenceSha256": "49667596bfb0371a8b8cf87d1f3d98a928223091b121bcdf39d8a0e251b50855",
   "mixedMagicLightningEvidenceSha256": "cf5a34d6aa123d18318a6f9995a681f86d543f9b418fc48820c4915b57425f76",

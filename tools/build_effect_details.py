@@ -814,6 +814,26 @@ if not args.extract_only:
     for row in shot_distance['checks']['distance']:
         multiplier = 1 + (bonuses[tuple(row['counts'])] + row['weaponPoints']) / 100 if row['weapon'] > 0 else 1
         assert math.isclose(row['distance'], row['base'] * multiplier, abs_tol=1e-5)
+weapon_variants_path = ROOT / 'data/effect-weapon-variants-evidence.json'
+weapon_variants = json.loads(weapon_variants_path.read_text())
+weapon_variant_families = weapon_variants['families']
+if not args.extract_only:
+    assert weapon_variants['schema'] == 1 and weapon_variants['regulationSha256'] == catalog['regulationSha256']
+    assert weapon_variants['exeSha256'] == evidence['exeSha256'] and not weapon_variants['gameplayVerified']
+    assert weapon_variants['paramHashes']['AttachEffectParam'] == spell_duration['attachParamSha256']
+    assert weapon_variants['paramHashes']['EquipParamWeapon'] == dragon_enchant['paramHashes']['EquipParamWeapon']
+    assert set(map(int, weapon_variant_families)) == set(range(9510000, 9610000, 10000))
+    assert len(weapon_variants['checks']['labels']) == 10 and weapon_variants['checks']['controls'] == 2
+    for row in weapon_variants['checks']['labels']:
+        assert not row['passive'] and not row['hit']
+        assert row['weapon'] == weapon_variant_families[str(row['attach'])]['weapon']
+    variants = [row for f in weapon_variant_families.values() for row in f['spawnRows']]
+    assert len(variants) == 26 and len({v['id'] for v in variants}) == 26
+    assert sum(len(v['dropSources']) for v in variants) == 80
+    for row in variants:
+        assert row['level'] == 2 and row['dropSources']
+        assert all(source[3] > 0 for source in row['dropSources'])
+        assert all(str(group) in weapon_variants['pools']['effects'] for group in row['passiveGroups'] if group != -1)
 revenant_fp_growth_path = ROOT / 'data/effect-revenant-fp-growth-partial-evidence.json'
 revenant_fp_growth = json.loads(revenant_fp_growth_path.read_text())
 if not args.extract_only:
@@ -1900,6 +1920,7 @@ STACKING_RULES = {
     'dragon-enchant': ('不可叠加', '重复装备只生效一份，再次施放刷新持续时间', ['dragon-enchant']),
     'shot-distance-repeat': ('可叠加', '同一版本和不同版本的距离修正均可相加', ['shot-distance']),
     'shot-distance-single': ('不可叠加', '同一版本只生效一份，可与其他版本的距离修正相加', ['shot-distance']),
+    'weapon-variant': ('待确认', '', ['weapon-variants']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2570,6 +2591,34 @@ for id, effect in source['effects'].items():
             notes.append('中毒、猩红腐败、出血、冻伤和发狂造成的扣血都会增加。异常累积及催眠、发狂的专注值损失不变。')
         info = None
         rule = 'damage-taken-curse'
+    if family := weapon_variant_families.get(id):
+        assert not effect['roots']
+        assert weapon_variants['weaponNameSha256'] == source['hashes']['msg/zhocn/item_dlc01.msgbnd.dcx']
+        candidates = weapon_variants['pools']
+        rows = family['spawnRows']
+        values = [['对应武器', family['name']]]
+        first_groups = {str(row['passiveGroups'][0]) for row in rows}
+        first_sizes = sorted((len(candidates['effects'][group]) for group in first_groups), reverse=True)
+        if len(first_sizes) == 1:
+            values.append(['首条被动候选', str(first_sizes[0]) + ' 种'])
+        else:
+            assert first_sizes == [4, 1, 1, 1]
+            values.append(['首条被动候选', '4 种随机，或 3 种固定构型'])
+            notes.append('固定构型分别附加中毒特攻、冻伤特攻或周围出血时提升攻击力。')
+        spell_groups = {tuple(row['magicGroups']) for row in rows}
+        if spell_groups != {(-1, -1)}:
+            groups, = spell_groups
+            values.append(['第一／第二法术池', '／'.join(str(len(candidates['spells'][str(g)])) for g in groups) + ' 种'])
+        stat_labels = {'attackBasePhysics': '基础物理攻击力', 'attackBaseMagic': '基础魔力属性攻击力',
+                       'attackBaseDark': '基础圣属性攻击力', 'correctStrength': '力量补正系数',
+                       'correctAgility': '灵巧补正系数', 'correctMagic': '智力补正系数',
+                       'correctFaith': '信仰补正系数', 'reviveDamage': '复活伤害基值'}
+        for field, (base, changed) in family['statChanges'].items():
+            values.append([stat_labels[field], num(base) + ' → ' + num(changed)])
+        blocks = [dict(source=family['weapon'], sourceKind='weapon', phase='武器生成', linked=False, values=values,
+                       restrictions=[], scope=[], duration=None, interval=None)]
+        info = None
+        rule = 'weapon-variant'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -3848,6 +3897,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('完整防御动作调度、松开防御与受击中断的刷新时序、其他选敌因素与最终目标选择、多人／死亡／重载时序')
     if id in reduced_priority_families:
         questions.append('敌人实际比较候选目标的优先级和重选时机、隐蔽或多人状态的准入；原生评分加数已验证')
+    if id in weapon_variant_families:
+        questions.append('完整掉落投递、武器定制抽取和附加效果的逐槽叠加；现已验证武器附加项读取、对应定制组和基础数据')
     if rules[id] == 'item-sharing':
         questions.append('完整消耗动作与范围碰撞／队伍关系、学者熟练度增长、正在发作的异常清理、不同食物类别的覆盖与持续时间修正、最终恢复上限、多来源同帧使用与多人／死亡／重载时序')
     if rules[id] == 'duchess-dagger':
@@ -3934,6 +3985,8 @@ for id in sorted(source['effects'], key=int):
                       stacking='native-analysis' if detail['stacking'] != '待确认' else 'unresolved',
                       stackingCategory=detail['stacking'],
                       evidence=refs, openQuestions=questions, gameplayVerified=False)
+    if id in weapon_variant_families:
+        ledger[id]['detailSourceKind'] = 'weapon'
 coverage = dict(obtainable=len(obtainable), withDetails=sum(bool(result[e]['blocks']) for e in obtainable),
                 withNumericFields=sum(ledger[e]['values'] == 'decoded-fields' for e in obtainable),
                 withMechanicsOnly=sum(ledger[e]['values'] == 'decoded-mechanism' for e in obtainable),
@@ -3977,6 +4030,7 @@ research['castDexterityEvidenceSha256'] = hashlib.sha256(cast_dexterity_path.rea
 research['castDefenseEvidenceSha256'] = hashlib.sha256(cast_defense_path.read_bytes()).hexdigest()
 research['dragonEnchantEvidenceSha256'] = hashlib.sha256(dragon_enchant_path.read_bytes()).hexdigest()
 research['shotDistanceEvidenceSha256'] = hashlib.sha256(shot_distance_path.read_bytes()).hexdigest()
+research['weaponVariantsEvidenceSha256'] = hashlib.sha256(weapon_variants_path.read_bytes()).hexdigest()
 research['ironeyeObservationEvidenceSha256'] = hashlib.sha256(observation_path.read_bytes()).hexdigest()
 research['revenantFpGrowthEvidenceSha256'] = hashlib.sha256(revenant_fp_growth_path.read_bytes()).hexdigest()
 research['mixedMagicLightningEvidenceSha256'] = hashlib.sha256(mixed_lightning_path.read_bytes()).hexdigest()

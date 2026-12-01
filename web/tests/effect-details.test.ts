@@ -12,6 +12,7 @@ import teamRunes from "../../data/effect-team-runes-evidence.json";
 import catalogAliasEvidence from "../../data/effect-catalog-alias-evidence.json";
 import guardBoons from "../../data/effect-guard-boons-evidence.json";
 import castDexterity from "../../data/effect-cast-dexterity-evidence.json";
+import weaponVariants from "../../data/effect-weapon-variants-evidence.json";
 import revenantAllies from "../../data/effect-revenant-allies-evidence.json";
 import lowHpTeamRecovery from "../../data/effect-low-hp-team-recovery-evidence.json";
 import teamKillHeal from "../../data/effect-team-kill-heal-evidence.json";
@@ -1509,6 +1510,22 @@ describe("MMV effect details", () => {
       }]);
     }
     expect(effectDetail(8830000)!.notes.join()).toContain("异常累积及催眠、发狂的专注值损失不变");
+  });
+
+  it("shows weapon variants with the fields measured on their corresponding weapon", () => {
+    expect(research.weaponVariantsEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-weapon-variants-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    expect(effectDetail(9510000)!.blocks[0].values).toEqual([
+      ["对应武器", "追踪者的磨砺大剑"], ["首条被动候选", "7 种"],
+    ]);
+    expect(effectDetail(9560000)!.blocks[0].values).toContainEqual(["复活伤害基值", "20 → 10"]);
+    expect(effectDetail(9570000)!.blocks[0].values).toEqual([
+      ["对应武器", "隐士的附魔手杖"], ["首条被动候选", "7 种"], ["第一／第二法术池", "27／26 种"],
+      ["智力补正系数", "100 → 50"], ["信仰补正系数", "0 → 50"],
+    ]);
+    expect(effectDetail(9590000)!.blocks[0].values).toContainEqual(["首条被动候选", "4 种随机，或 3 种固定构型"]);
+    expect(effectDetail(9570000)!.stacking).toBe("待确认");
   });
 
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
@@ -3962,7 +3979,12 @@ describe("MMV effect details", () => {
       );
       expect(JSON.stringify(detail)).not.toContain("反馈");
       for (const block of detail.blocks) {
-        expect(spells[String(block.source)]).toBeDefined();
+        if (block.sourceKind === "weapon") {
+          const key = String(id) as keyof typeof weaponVariants.families;
+          expect(block.source).toBe(weaponVariants.families[key]?.weapon);
+        } else {
+          expect(spells[String(block.source)]).toBeDefined();
+        }
         for (const branch of block.branches ?? [])
           expect(spells[String(branch)]).toBeDefined();
         expect(
