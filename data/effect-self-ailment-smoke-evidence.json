@@ -1,0 +1,962 @@
+{
+  "schema": 1,
+  "gameplayVerified": false,
+  "regulationSha256": "f7c39ad0cad7653530df4c119b96c9b09abc0d38dccf32dd649275a160bf0342",
+  "exeSha256": "9545e8732919bb6a63904cb73223641b3c4f9a67869be5722612acca413e8b3a",
+  "paramSha256": "07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176",
+  "paramHashes": {
+    "AttachEffectParam": "ae8128ed510a532d0fa7cb56fa9c86e4a44c9d815dd4ee01c05821d5f50a9827",
+    "AtkParam_Pc": "1ec1893420053cbfb06e3efb269ade4ba9d6a617d1d3dbb370e837847be05676",
+    "BehaviorParam_PC": "f8fa3fd27cb98d45a3e24c69d71d8751df9202e6e379dc34fd77d4ef2e1240bb",
+    "Bullet": "ddce4888040a061cf982a237e8f6e3ddce5f2162a238865a072f75d27b5e9d44",
+    "EquipParamWeapon": "28adf74850c88ca0b4bb01f355c4f1f8e1b662a56d77894ae74d591b72c1a0ea"
+  },
+  "effects": {
+    "8690000": {
+      "root": 8690000,
+      "state": 2,
+      "emitter": 8690003,
+      "parent": 12037000,
+      "duration": 5.0,
+      "interval": 0.5,
+      "impactBuildup": 200,
+      "pulseBuildup": 10
+    },
+    "8690200": {
+      "root": 8690200,
+      "state": 5,
+      "emitter": 8690203,
+      "parent": 12067000,
+      "duration": 6.0,
+      "interval": 0.6,
+      "impactBuildup": 300,
+      "pulseBuildup": 40
+    },
+    "8690300": {
+      "root": 8690300,
+      "state": 260,
+      "emitter": 8690303,
+      "parent": 12036000,
+      "duration": 6.0,
+      "interval": 0.6,
+      "impactBuildup": 300,
+      "pulseBuildup": 40
+    }
+  },
+  "checks": {
+    "onset": [
+      {
+        "root": 8690000,
+        "copies": 0,
+        "stages": [
+          {
+            "remaining": 60,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 30,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": []
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": []
+          }
+        ]
+      },
+      {
+        "root": 8690000,
+        "copies": 1,
+        "stages": [
+          {
+            "remaining": 60,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 30,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": [
+              27
+            ]
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": [
+              27
+            ]
+          }
+        ]
+      },
+      {
+        "root": 8690000,
+        "copies": 3,
+        "stages": [
+          {
+            "remaining": 60,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 30,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": [
+              27
+            ]
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": [
+              27
+            ]
+          }
+        ]
+      },
+      {
+        "root": 8690200,
+        "copies": 0,
+        "stages": [
+          {
+            "remaining": 100,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 50,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 150,
+            "active": true,
+            "frames": []
+          },
+          {
+            "remaining": 150,
+            "active": true,
+            "frames": []
+          }
+        ]
+      },
+      {
+        "root": 8690200,
+        "copies": 1,
+        "stages": [
+          {
+            "remaining": 100,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 50,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 150,
+            "active": true,
+            "frames": [
+              27
+            ]
+          },
+          {
+            "remaining": 150,
+            "active": true,
+            "frames": [
+              27
+            ]
+          }
+        ]
+      },
+      {
+        "root": 8690200,
+        "copies": 3,
+        "stages": [
+          {
+            "remaining": 100,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 50,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 150,
+            "active": true,
+            "frames": [
+              27
+            ]
+          },
+          {
+            "remaining": 150,
+            "active": true,
+            "frames": [
+              27
+            ]
+          }
+        ]
+      },
+      {
+        "root": 8690300,
+        "copies": 0,
+        "stages": [
+          {
+            "remaining": 60,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 30,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": []
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": []
+          }
+        ]
+      },
+      {
+        "root": 8690300,
+        "copies": 1,
+        "stages": [
+          {
+            "remaining": 60,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 30,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": [
+              27
+            ]
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": [
+              27
+            ]
+          }
+        ]
+      },
+      {
+        "root": 8690300,
+        "copies": 3,
+        "stages": [
+          {
+            "remaining": 60,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 30,
+            "active": false,
+            "frames": []
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": [
+              27
+            ]
+          },
+          {
+            "remaining": 90,
+            "active": true,
+            "frames": [
+              27
+            ]
+          }
+        ]
+      }
+    ],
+    "rearm": [
+      {
+        "root": 8690000,
+        "fps": 30,
+        "copies": 0,
+        "frames": []
+      },
+      {
+        "root": 8690000,
+        "fps": 30,
+        "copies": 1,
+        "frames": [
+          32,
+          93
+        ]
+      },
+      {
+        "root": 8690000,
+        "fps": 30,
+        "copies": 3,
+        "frames": [
+          32,
+          93
+        ]
+      },
+      {
+        "root": 8690000,
+        "fps": 60,
+        "copies": 0,
+        "frames": []
+      },
+      {
+        "root": 8690000,
+        "fps": 60,
+        "copies": 1,
+        "frames": [
+          62,
+          184
+        ]
+      },
+      {
+        "root": 8690000,
+        "fps": 60,
+        "copies": 3,
+        "frames": [
+          62,
+          184
+        ]
+      },
+      {
+        "root": 8690000,
+        "fps": 120,
+        "copies": 0,
+        "frames": []
+      },
+      {
+        "root": 8690000,
+        "fps": 120,
+        "copies": 1,
+        "frames": [
+          122,
+          364
+        ]
+      },
+      {
+        "root": 8690000,
+        "fps": 120,
+        "copies": 3,
+        "frames": [
+          122,
+          364
+        ]
+      },
+      {
+        "root": 8690200,
+        "fps": 30,
+        "copies": 0,
+        "frames": []
+      },
+      {
+        "root": 8690200,
+        "fps": 30,
+        "copies": 1,
+        "frames": [
+          32,
+          93
+        ]
+      },
+      {
+        "root": 8690200,
+        "fps": 30,
+        "copies": 3,
+        "frames": [
+          32,
+          93
+        ]
+      },
+      {
+        "root": 8690200,
+        "fps": 60,
+        "copies": 0,
+        "frames": []
+      },
+      {
+        "root": 8690200,
+        "fps": 60,
+        "copies": 1,
+        "frames": [
+          62,
+          184
+        ]
+      },
+      {
+        "root": 8690200,
+        "fps": 60,
+        "copies": 3,
+        "frames": [
+          62,
+          184
+        ]
+      },
+      {
+        "root": 8690200,
+        "fps": 120,
+        "copies": 0,
+        "frames": []
+      },
+      {
+        "root": 8690200,
+        "fps": 120,
+        "copies": 1,
+        "frames": [
+          122,
+          364
+        ]
+      },
+      {
+        "root": 8690200,
+        "fps": 120,
+        "copies": 3,
+        "frames": [
+          122,
+          364
+        ]
+      },
+      {
+        "root": 8690300,
+        "fps": 30,
+        "copies": 0,
+        "frames": []
+      },
+      {
+        "root": 8690300,
+        "fps": 30,
+        "copies": 1,
+        "frames": [
+          32,
+          93
+        ]
+      },
+      {
+        "root": 8690300,
+        "fps": 30,
+        "copies": 3,
+        "frames": [
+          32,
+          93
+        ]
+      },
+      {
+        "root": 8690300,
+        "fps": 60,
+        "copies": 0,
+        "frames": []
+      },
+      {
+        "root": 8690300,
+        "fps": 60,
+        "copies": 1,
+        "frames": [
+          62,
+          184
+        ]
+      },
+      {
+        "root": 8690300,
+        "fps": 60,
+        "copies": 3,
+        "frames": [
+          62,
+          184
+        ]
+      },
+      {
+        "root": 8690300,
+        "fps": 120,
+        "copies": 0,
+        "frames": []
+      },
+      {
+        "root": 8690300,
+        "fps": 120,
+        "copies": 1,
+        "frames": [
+          122,
+          364
+        ]
+      },
+      {
+        "root": 8690300,
+        "fps": 120,
+        "copies": 3,
+        "frames": [
+          122,
+          364
+        ]
+      }
+    ],
+    "queues": [
+      {
+        "root": 8690000,
+        "behavior": 869000000,
+        "bullet": 12037000,
+        "dummy": 900
+      },
+      {
+        "root": 8690200,
+        "behavior": 869020000,
+        "bullet": 12067000,
+        "dummy": 900
+      },
+      {
+        "root": 8690300,
+        "behavior": 869030000,
+        "bullet": 12036000,
+        "dummy": 900
+      }
+    ],
+    "projectiles": [
+      {
+        "root": 8690000,
+        "bullet": 12037000,
+        "hitChild": 12037001,
+        "life": 4.0,
+        "attack": 12037000,
+        "initialRadius": 0.08,
+        "endRadius": 0.08
+      },
+      {
+        "root": 8690000,
+        "bullet": 12037001,
+        "hitChild": 12037002,
+        "life": 0.07,
+        "attack": 12037001,
+        "initialRadius": 1.6,
+        "endRadius": 4.0
+      },
+      {
+        "root": 8690000,
+        "bullet": 12037002,
+        "hitChild": null,
+        "life": 5.0,
+        "attack": 1,
+        "initialRadius": 0.6,
+        "endRadius": 4.0
+      },
+      {
+        "root": 8690000,
+        "bullet": 12037003,
+        "hitChild": null,
+        "life": 0.2,
+        "attack": 12037002,
+        "initialRadius": 3.2,
+        "endRadius": 4.0
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067000,
+        "hitChild": 12067001,
+        "life": 4.0,
+        "attack": 12067000,
+        "initialRadius": 0.08,
+        "endRadius": 0.08
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067001,
+        "hitChild": 12067002,
+        "life": 0.07,
+        "attack": 12067001,
+        "initialRadius": 2.0,
+        "endRadius": 2.0
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067002,
+        "hitChild": null,
+        "life": 6.0,
+        "attack": 12067002,
+        "initialRadius": 0.6,
+        "endRadius": 4.0
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067003,
+        "hitChild": null,
+        "life": 0.1,
+        "attack": 12067003,
+        "initialRadius": 3.2,
+        "endRadius": 4.0
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036000,
+        "hitChild": 12036001,
+        "life": 4.0,
+        "attack": 12036000,
+        "initialRadius": 0.08,
+        "endRadius": 0.08
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036001,
+        "hitChild": 12036002,
+        "life": 0.1,
+        "attack": 12036001,
+        "initialRadius": 1.6,
+        "endRadius": 3.2
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036002,
+        "hitChild": null,
+        "life": 6.0,
+        "attack": 12036002,
+        "initialRadius": 0.6,
+        "endRadius": 4.0
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036003,
+        "hitChild": null,
+        "life": 0.1,
+        "attack": 12036003,
+        "initialRadius": 3.2,
+        "endRadius": 4.0
+      }
+    ],
+    "clocks": [
+      {
+        "root": 8690000,
+        "fps": 30,
+        "duration": 5.0,
+        "interval": 0.5,
+        "frames": [
+          16,
+          31,
+          46,
+          61,
+          76,
+          91,
+          106,
+          121,
+          136
+        ]
+      },
+      {
+        "root": 8690000,
+        "fps": 60,
+        "duration": 5.0,
+        "interval": 0.5,
+        "frames": [
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210,
+          240,
+          270,
+          300
+        ]
+      },
+      {
+        "root": 8690000,
+        "fps": 120,
+        "duration": 5.0,
+        "interval": 0.5,
+        "frames": [
+          61,
+          121,
+          181,
+          241,
+          301,
+          361,
+          421,
+          481,
+          541
+        ]
+      },
+      {
+        "root": 8690200,
+        "fps": 30,
+        "duration": 6.0,
+        "interval": 0.6,
+        "frames": [
+          18,
+          36,
+          54,
+          72,
+          90,
+          108,
+          126,
+          144,
+          162,
+          180
+        ]
+      },
+      {
+        "root": 8690200,
+        "fps": 60,
+        "duration": 6.0,
+        "interval": 0.6,
+        "frames": [
+          36,
+          72,
+          108,
+          144,
+          180,
+          216,
+          252,
+          288,
+          324,
+          360
+        ]
+      },
+      {
+        "root": 8690200,
+        "fps": 120,
+        "duration": 6.0,
+        "interval": 0.6,
+        "frames": [
+          73,
+          145,
+          217,
+          289,
+          361,
+          433,
+          505,
+          577,
+          649
+        ]
+      },
+      {
+        "root": 8690300,
+        "fps": 30,
+        "duration": 6.0,
+        "interval": 0.6,
+        "frames": [
+          18,
+          36,
+          54,
+          72,
+          90,
+          108,
+          126,
+          144,
+          162,
+          180
+        ]
+      },
+      {
+        "root": 8690300,
+        "fps": 60,
+        "duration": 6.0,
+        "interval": 0.6,
+        "frames": [
+          36,
+          72,
+          108,
+          144,
+          180,
+          216,
+          252,
+          288,
+          324,
+          360
+        ]
+      },
+      {
+        "root": 8690300,
+        "fps": 120,
+        "duration": 6.0,
+        "interval": 0.6,
+        "frames": [
+          73,
+          145,
+          217,
+          289,
+          361,
+          433,
+          505,
+          577,
+          649
+        ]
+      }
+    ],
+    "hits": [
+      {
+        "root": 8690000,
+        "bullet": 12037001,
+        "attack": 12037001,
+        "effect": 8690001,
+        "relation": "enemy",
+        "buildup": 200
+      },
+      {
+        "root": 8690000,
+        "bullet": 12037001,
+        "attack": 12037001,
+        "effect": 8690001,
+        "relation": "ally",
+        "buildup": 0
+      },
+      {
+        "root": 8690000,
+        "bullet": 12037001,
+        "attack": 12037001,
+        "effect": 8690001,
+        "relation": "self",
+        "buildup": 0
+      },
+      {
+        "root": 8690000,
+        "bullet": 12037003,
+        "attack": 12037002,
+        "effect": 8690002,
+        "relation": "enemy",
+        "buildup": 10
+      },
+      {
+        "root": 8690000,
+        "bullet": 12037003,
+        "attack": 12037002,
+        "effect": 8690002,
+        "relation": "ally",
+        "buildup": 0
+      },
+      {
+        "root": 8690000,
+        "bullet": 12037003,
+        "attack": 12037002,
+        "effect": 8690002,
+        "relation": "self",
+        "buildup": 0
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067001,
+        "attack": 12067001,
+        "effect": 8690201,
+        "relation": "enemy",
+        "buildup": 300
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067001,
+        "attack": 12067001,
+        "effect": 8690201,
+        "relation": "ally",
+        "buildup": 0
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067001,
+        "attack": 12067001,
+        "effect": 8690201,
+        "relation": "self",
+        "buildup": 0
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067003,
+        "attack": 12067003,
+        "effect": 8690202,
+        "relation": "enemy",
+        "buildup": 40
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067003,
+        "attack": 12067003,
+        "effect": 8690202,
+        "relation": "ally",
+        "buildup": 0
+      },
+      {
+        "root": 8690200,
+        "bullet": 12067003,
+        "attack": 12067003,
+        "effect": 8690202,
+        "relation": "self",
+        "buildup": 0
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036001,
+        "attack": 12036001,
+        "effect": 8690301,
+        "relation": "enemy",
+        "buildup": 300
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036001,
+        "attack": 12036001,
+        "effect": 8690301,
+        "relation": "ally",
+        "buildup": 0
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036001,
+        "attack": 12036001,
+        "effect": 8690301,
+        "relation": "self",
+        "buildup": 0
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036003,
+        "attack": 12036003,
+        "effect": 8690302,
+        "relation": "enemy",
+        "buildup": 40
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036003,
+        "attack": 12036003,
+        "effect": 8690302,
+        "relation": "ally",
+        "buildup": 0
+      },
+      {
+        "root": 8690300,
+        "bullet": 12036003,
+        "attack": 12036003,
+        "effect": 8690302,
+        "relation": "self",
+        "buildup": 0
+      }
+    ]
+  }
+}

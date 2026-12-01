@@ -1645,6 +1645,25 @@ describe("MMV effect details", () => {
     }
   });
 
+  it("shows separate burst and lingering buildup for self-ailment clouds", () => {
+    expect(research.selfAilmentSmokeEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-self-ailment-smoke-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    for (const [id, ailment, burst, pulse, duration, interval] of [
+      [8690000, "中毒", "200 点", "10 点", 5, 0.5],
+      [8690200, "猩红腐败", "300 点", "40 点", 6, 0.6],
+      [8690300, "冻伤", "300 点", "40 点", 6, 0.6],
+    ] as const) {
+      const detail = effectDetail(id)!;
+      expect(detail.stacking).toBe("不可叠加");
+      expect(detail.blocks).toMatchObject([
+        { source: id + 1, phase: `自身陷入${ailment}时 · 发射烟雾弹`,
+          values: [["爆发时对敌人累积", burst]], duration: null, interval: null },
+        { source: id + 2, phase: "残留烟雾", values: [["每次对敌人累积", pulse]], duration, interval },
+      ]);
+    }
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(

@@ -134,6 +134,15 @@ test("dictionary works without a save, preserves distinct variants and exposes n
     await expect(detail).toContainText(value);
     await backToList(page, isMobile);
   }
+  await search.fill("8690200");
+  await page.locator('[data-effect-id="8690200"]').click();
+  await expect(detail).toContainText("自身陷入猩红腐败时");
+  await expect(detail).toContainText("300 点");
+  await expect(detail).toContainText("40 点");
+  await expect(detail).toContainText("6 秒");
+  await expect(detail).toContainText("0.6 秒");
+  await expect(detail).toContainText("不可叠加");
+  await backToList(page, isMobile);
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");

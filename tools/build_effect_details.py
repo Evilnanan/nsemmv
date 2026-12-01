@@ -1463,6 +1463,22 @@ if not args.extract_only:
     assert wave_projectiles[4196]['emitted'] == 0
     wave_radii = {row['elapsed']: row['radius'] for row in charged_waves['checks']['radii'] if row['bullet'] == 4195}
     assert wave_radii[.06] == wave_radii[.2]
+self_ailment_smoke_path = ROOT / 'data/effect-self-ailment-smoke-evidence.json'
+self_ailment_smoke = json.loads(self_ailment_smoke_path.read_text())
+self_ailment_smoke_families = self_ailment_smoke['effects']
+if not args.extract_only:
+    assert self_ailment_smoke['schema'] == 1 and not self_ailment_smoke['gameplayVerified']
+    assert self_ailment_smoke['regulationSha256'] == catalog['regulationSha256']
+    assert self_ailment_smoke['exeSha256'] == evidence['exeSha256'] and self_ailment_smoke['paramSha256'] == evidence['paramSha256']
+    assert self_ailment_smoke['paramHashes'] == charged_waves['paramHashes']
+    assert set(self_ailment_smoke_families) == {'8690000', '8690200', '8690300'}
+    assert {k: len(v) for k, v in self_ailment_smoke['checks'].items()} == dict(
+        onset=9, rearm=27, queues=3, projectiles=12, clocks=9, hits=18)
+    for row in self_ailment_smoke['checks']['rearm']:
+        assert len(row['frames']) == (2 if row['copies'] else 0)
+    for row in self_ailment_smoke['checks']['clocks']:
+        family = self_ailment_smoke_families[str(row['root'])]
+        assert row['duration'] == family['duration'] and row['interval'] == family['interval']
 duchess_stealth_path = ROOT / 'data/effect-duchess-stealth-evidence.json'
 duchess_stealth = json.loads(duchess_stealth_path.read_text())
 if not args.extract_only:
@@ -1605,6 +1621,7 @@ if args.extract:
     needed.update((shared_order['seed'], shared_order['buff']))
     needed.update((twin_princes['root'], twin_princes['leaf']))
     needed.update((frayed_stance['seed'], frayed_stance['leaf']))
+    needed.update(family['root'] + offset for family in self_ailment_smoke_families.values() for offset in (1, 2))
     for id in catalog['effects']:
         a = attaches[id]
         roots = {field: int(a[field]) for field in ROOTS if a[field] > 0}
@@ -2034,6 +2051,7 @@ STACKING_RULES = {
     'twin-princes': ('不可叠加', '多份效果共用连击累积和发射节奏', ['twin-princes']),
     'frayed-stance': ('可叠加', '各层独立计时，倍率相乘', ['frayed-stance']),
     'charged-weapon-shockwaves': ('不可叠加', '同一次蓄力重攻击只触发一轮', ['charged-weapon-shockwaves']),
+    'self-ailment-smoke': ('不可叠加', '同一次异常发作只触发一轮', ['self-ailment-smoke']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2865,6 +2883,28 @@ for id, effect in source['effects'].items():
                        values=values, restrictions=[weapon], scope=[], duration=None, interval=None)]
         info = None
         rule = 'charged-weapon-shockwaves'
+    if id in self_ailment_smoke_families:
+        family = self_ailment_smoke_families[id]
+        root = family['root']
+        assert effect['roots'] == {'passiveSpEffectId_1': root}
+        assert source['spells'][str(root)]['cycleOccurrenceSpEffectId'] == family['emitter']
+        ailment, field = {'8690000': ('中毒', 'poizonAttackPower'),
+                          '8690200': ('猩红腐败', 'diseaseAttackPower'),
+                          '8690300': ('冻伤', 'freezeAttackPower')}[id]
+        impact, pulse = root + 1, root + 2
+        assert source['spells'][str(impact)][field] == family['impactBuildup']
+        assert source['spells'][str(pulse)][field] == family['pulseBuildup']
+        blocks = [
+            dict(source=impact, phase='自身陷入' + ailment + '时 · 发射烟雾弹', linked=False,
+                 values=[['爆发时对敌人累积', num(family['impactBuildup']) + ' 点']],
+                 restrictions=[], scope=[], duration=None, interval=None),
+            dict(source=pulse, phase='残留烟雾', linked=False,
+                 values=[['每次对敌人累积', num(family['pulseBuildup']) + ' 点']],
+                 restrictions=[], scope=[], duration=family['duration'], interval=family['interval']),
+        ]
+        notes.append('解除异常后，再次发作可重新触发。')
+        info = None
+        rule = 'self-ailment-smoke'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -4111,6 +4151,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('基础动画循环长度、完整换装和动作中断、实际伤害写入及层数上限。已核对两种架势的动作窗口、独立计时、武器和法术的伤害倍率分流')
     if rules[id] == 'charged-weapon-shockwaves':
         questions.append('完整动作中断、实际场景弹道与碰撞、命中记录合并及联机。已验证蓄力事件、武器位置、原生发射数量和判定半径')
+    if rules[id] == 'self-ailment-smoke':
+        questions.append('实际地形碰撞、烟雾的命中边界、同时存在的多朵烟雾及联机。已验证自身异常发作和重新触发、敌我筛选、累积数值和烟雾周期')
     if rules[id] == 'nearby-rot-recovery':
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他腐败来源与动作中断、当前 HP 最终写入／上限、DLL／完整装备重建／卸下／死亡／重载／多人；已验证原生发作、条件清理与再发作、范围通知的显式接收、恢复量取整／组合及持续时间刷新')
     if rules[id] == 'nearby-ailment-attack':
@@ -4370,6 +4412,7 @@ research['sharedOrderEvidenceSha256'] = hashlib.sha256(shared_order_path.read_by
 research['twinPrincesEvidenceSha256'] = hashlib.sha256(twin_princes_path.read_bytes()).hexdigest()
 research['frayedStanceEvidenceSha256'] = hashlib.sha256(frayed_stance_path.read_bytes()).hexdigest()
 research['chargedWeaponShockwavesEvidenceSha256'] = hashlib.sha256(charged_waves_path.read_bytes()).hexdigest()
+research['selfAilmentSmokeEvidenceSha256'] = hashlib.sha256(self_ailment_smoke_path.read_bytes()).hexdigest()
 research['duchessStealthEvidenceSha256'] = hashlib.sha256(duchess_stealth_path.read_bytes()).hexdigest()
 research['undertakerContactEvidenceSha256'] = hashlib.sha256(undertaker_contact_path.read_bytes()).hexdigest()
 research['guardianUltimateEvidenceSha256'] = hashlib.sha256(guardian_ultimate_path.read_bytes()).hexdigest()

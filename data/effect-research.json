@@ -10,7 +10,7 @@
     "withMechanicsOnly": 41,
     "nativeStacking": 644,
     "catalog": 2266,
-    "catalogWithDetails": 2156
+    "catalogWithDetails": 2159
   },
   "effects": {
     "0": {
@@ -25541,14 +25541,18 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8690001,
+        8690002
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "self-ailment-smoke"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "实际地形碰撞、烟雾的命中边界、同时存在的多朵烟雾及联机。已验证自身异常发作和重新触发、敌我筛选、累积数值和烟雾周期"
       ],
       "gameplayVerified": false
     },
@@ -25582,14 +25586,18 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8690201,
+        8690202
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "self-ailment-smoke"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "实际地形碰撞、烟雾的命中边界、同时存在的多朵烟雾及联机。已验证自身异常发作和重新触发、敌我筛选、累积数值和烟雾周期"
       ],
       "gameplayVerified": false
     },
@@ -25602,14 +25610,18 @@
       "states": [
         0
       ],
-      "detailSources": [],
-      "values": "unresolved",
-      "stacking": "unresolved",
-      "stackingCategory": "待确认",
-      "evidence": [],
+      "detailSources": [
+        8690301,
+        8690302
+      ],
+      "values": "decoded-fields",
+      "stacking": "native-analysis",
+      "stackingCategory": "不可叠加",
+      "evidence": [
+        "self-ailment-smoke"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
-        "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
+        "实际地形碰撞、烟雾的命中边界、同时存在的多朵烟雾及联机。已验证自身异常发作和重新触发、敌我筛选、累积数值和烟雾周期"
       ],
       "gameplayVerified": false
     },
@@ -50883,6 +50895,7 @@
   "twinPrincesEvidenceSha256": "24992465227182ba8095fe8054645037f6426a1dd40ec8be92b8543573fb9529",
   "frayedStanceEvidenceSha256": "961cf95b974b53e82a1d3c5c485ee386690e22984679465d03e987557b909d4c",
   "chargedWeaponShockwavesEvidenceSha256": "a49c8357c4241fe799228631f23658e1f57a6e69298368abc31ffd002b9a8f2b",
+  "selfAilmentSmokeEvidenceSha256": "94b51595eb5b124f4f6205b8863632ec46dcacd2d6e8b4b5d8550b9f933e68d9",
   "duchessStealthEvidenceSha256": "1bacf7b86e05ea11a7eea71b4acf1a2f4e9eede181de9067079a3aec8e6430c3",
   "undertakerContactEvidenceSha256": "41b3426c06a935731345a6273092c00e00b3c8dc05e8b4ac8fa98fd13e65d2b4",
   "guardianUltimateEvidenceSha256": "0aa635b470e79e39e70d10ba7925ac8ae864d89aeb5c9e17cc848b0e15185e0a",
