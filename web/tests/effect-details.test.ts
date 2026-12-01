@@ -10,6 +10,7 @@ import randomEnchant from "../../data/effect-random-enchant-evidence.json";
 import ironeyeObservation from "../../data/effect-ironeye-observation-evidence.json";
 import teamRunes from "../../data/effect-team-runes-evidence.json";
 import catalogAliasEvidence from "../../data/effect-catalog-alias-evidence.json";
+import guardBoons from "../../data/effect-guard-boons-evidence.json";
 import revenantAllies from "../../data/effect-revenant-allies-evidence.json";
 import lowHpTeamRecovery from "../../data/effect-low-hp-team-recovery-evidence.json";
 import teamKillHeal from "../../data/effect-team-kill-heal-evidence.json";
@@ -1387,6 +1388,33 @@ describe("MMV effect details", () => {
     }
     expect(effectDetail(8850050)!.info).toBe("能提升血量的上限");
     expect(effectDetail(8850051)!.info).toBe("能更大幅提升血量的上限");
+  });
+
+  it("distinguishes guard recovery variants and shows the timed defense tiers", () => {
+    expect(research.guardBoonEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-guard-boons-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    for (const [id, kind, amount] of [
+      [8650000, "HP定值恢复", "10"], [7036100, "HP定值恢复", "15"], [8650100, "FP定值恢复", "2"],
+    ] as const) {
+      const detail = effectDetail(id)!;
+      expect(detail.stacking).toBe("不可叠加");
+      expect(detail.blocks[0]).toMatchObject({
+        phase: "防御成功时", values: [[kind, amount]], duration: null, interval: null,
+      });
+    }
+    for (const [id, reduction] of [[8652100, "-14%"], [8652110, "-19%"], [8652120, "-24%"]] as const) {
+      const detail = effectDetail(id)!;
+      expect(detail.stacking).toBe("不同等级可叠加");
+      expect(detail.blocks[0]).toMatchObject({
+        phase: "防御成功时", values: [["承伤倍率", reduction]], duration: 10, interval: null,
+      });
+    }
+    const mix = guardBoons.checks.recovery.find(row =>
+      row.roots.length === 3 && row.roots.includes(8650000) && row.roots.includes(7036100)
+      && row.schedule === "simultaneous",
+    )!;
+    expect(mix.pulses).toEqual([{ frame: expect.any(Number), hp: 25, fp: 2 }]);
   });
 
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {

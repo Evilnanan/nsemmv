@@ -593,6 +593,24 @@ if not args.extract_only:
     assert guard_poise['scriptSha256'] == guard_aggro['assetHashes']['hks']
     assert len(guard_poise['callers']) == 21 and len(guard_poise['families']) == 3
     assert {k: len(v) for k, v in guard_poise['checks'].items()} == dict(script=13, selection=57, trigger=171, lifetime=9, refresh=4, disabled=171, mixed=6)
+guard_boons_path = ROOT / 'data/effect-guard-boons-evidence.json'
+guard_boons = json.loads(guard_boons_path.read_text())
+guard_boon_families = guard_boons['families']
+if not args.extract_only:
+    assert guard_boons['schema'] == 1 and guard_boons['regulationSha256'] == catalog['regulationSha256']
+    assert guard_boons['exeSha256'] == evidence['exeSha256'] and not guard_boons['gameplayVerified']
+    assert guard_boons['paramSha256'] == evidence['paramSha256']
+    assert guard_boons['attachParamSha256'] == guard_poise['attachParamSha256']
+    assert guard_boons['scriptSha256'] == guard_poise['scriptSha256']
+    assert set(guard_boon_families) == {'7036100', '8650000', '8650100', '8652100', '8652110', '8652120'}
+    assert {key: len(rows) for key, rows in guard_boons['checks'].items()} == dict(script=13, selection=132, recovery=162, defense=135, duration=18)
+    for row in guard_boons['checks']['recovery']:
+        sources = [guard_boon_families[str(root)] for root in set(row['roots'])]
+        assert all(pulse['hp'] == sum(source['hp'] for source in sources)
+                   and pulse['fp'] == sum(source['fp'] for source in sources) for pulse in row['pulses'])
+    for row in guard_boons['checks']['defense']:
+        expected = math.prod(guard_boon_families[str(leaf - 2)]['rate'] for leaf in row['active'])
+        assert all(math.isclose(rate, expected, abs_tol=1e-6) for values in row['multipliers'] for rate in values)
 scholar_shock_path = ROOT / 'data/effect-scholar-shockwave-evidence.json'
 scholar_shock = json.loads(scholar_shock_path.read_text())
 if not args.extract_only:
@@ -1400,6 +1418,8 @@ if args.extract:
             for family in guard_poise['families']:
                 if root == family['root']:
                     needed.update((family['seed'], family['leaf']))
+            if family := guard_boon_families.get(str(root)):
+                needed.update((family['seed'], family['leaf']))
             if root in [f['root'] for f in grease['families']] or root == grease['extensionRoot']:
                 for family in grease['families']:
                     needed.update(family[k] for k in ('root', 'seed', 'leaf', 'gate', 'tail'))
@@ -1728,6 +1748,8 @@ STACKING_RULES = {
     'guard-stamina': ('可叠加', '相同词条及不同版本均可叠加，耗精倍率相乘', ['guard-stamina']),
     'guard-stamina-single': ('不可叠加', '相同效果只生效一份；可与其他版本的耗精倍率相乘', ['guard-stamina']),
     'guard-poise': ('不同等级可叠加', '同等级不重复；不同等级的强韧度损耗倍率相乘，再次成功防御刷新时长', ['guard-poise']),
+    'guard-boon-recovery': ('不可叠加', '重复装备不增加单次恢复量', ['guard-boons']),
+    'guard-boon-defense': ('不同等级可叠加', '同等级不重复。不同等级的承伤倍率相乘，再次成功防御刷新时长', ['guard-boons']),
     'hit-stamina': ('不同等级可叠加', '同等级不重复；普通与＋１版合计每次恢复 5 点', ['hit-stamina']),
     'undertaker-combo': ('不可叠加', '重复装备不提高倍率；再次触发刷新持续时间', ['undertaker-combo']),
     'undertaker-charged': ('不可叠加', '重复装备或同名版本混用不增强效果；再次命中刷新持续时间', ['undertaker-charged']),
@@ -2638,6 +2660,29 @@ for id, effect in source['effects'].items():
                            values=[['强韧度损耗', f"-{round((1 - family['rate']) * 100)}%"]],
                            restrictions=[], scope=[], duration=family['duration'], interval=None)]
             rule = 'guard-poise'
+    if family := guard_boon_families.get(id):
+        root, leaf = family['root'], family['leaf']
+        assert effect['roots'] == {'passiveSpEffectId_1': root} and effect['runtimeExclusive'] == -1
+        assert source['spells'][str(root)]['stateInfo'] == family['state']
+        assert source['spells'][str(family['seed'])]['replaceSpEffectId'] == leaf
+        row = source['spells'][str(leaf)]
+        assert row['effectEndurance'] == family['lifetime'] and row['spCategory'] == 20
+        assert (row['changeHpPoint'], row['changeMpPoint']) == (-family['hp'], -family['fp'])
+        if family['rate'] != 1:
+            assert math.isclose(row['neutralDamageCutRate'], family['rate'], abs_tol=1e-7)
+            values = [['承伤倍率', f"-{round((1 - family['rate']) * 100)}%"]]
+            restrictions = []
+            duration = family['lifetime']
+            rule = 'guard-boon-defense'
+        else:
+            values = [['HP定值恢复', str(family['hp'])]] if family['hp'] else [['FP定值恢复', str(family['fp'])]]
+            restrictions = ['首次触发恢复一次。短时间内再次触发只延长有效期，持续触发时约每 1.1 秒恢复一次。']
+            duration = None
+            rule = 'guard-boon-recovery'
+            if family['hp']:
+                notes.append('两种同名回血效果可同时生效，合计恢复 25 点血量。')
+        blocks = [dict(source=leaf, phase='防御成功时', linked=True, values=values, restrictions=restrictions,
+                       scope=[], duration=duration, interval=None)]
     for family in guard_stamina['families']:
         if int(id) == family['effect']:
             root = family['root']
@@ -3410,9 +3455,9 @@ for id in sorted(source['effects'], key=int):
         questions.append('原生效果列表顺序与预设／装备加载顺序的对应、完整出击／重载队列、角色可获得武器与实际施法资格、DLL 运行时改写及多人同步' if rules[id] == 'starting-replacement' else '多个出击替换词条的优先顺序、角色限制')
     if rules[id] == 'kill':
         questions.append('敌人分类标记的具体对象、共享奖励及重载路径')
-    elif rules[id] not in ('mixed-magic', 'revenant-self', 'random-enchant', 'random-attack-defense', 'team-runes', 'revenant-allies', 'low-hp-team-recovery', 'team-kill-heal', 'team-stamina', 'madness-fp', 'nearby-poison-attack', 'nearby-rot-recovery', 'nearby-ailment-attack', 'knockback-protection', 'ironeye-melee-growth', 'scholar-sample', 'counter-recovery', 'damage-rot', 'damage-attack', 'undertaker-charged', 'scholar-fp-cost', 'spell-duration-single', 'spell-duration-repeat', 'undertaker-combo', 'hit-stamina', 'low-hp-defense', 'low-hp-defense-single', 'target-ailment', 'target-ailment-special', 'dodge-curse-immediate', 'dodge-curse-counter', 'dying-curse', 'low-health-ailment', 'flask-curse-damage', 'flask-curse-madness', 'rune-rate', 'rune-rate-single', 'grease-melee', 'grease-physical', 'grease-extension', 'scholar-shockwave', 'guard-poise', 'guard-stamina', 'guard-stamina-single', 'critical-normal', 'critical-plus', 'critical-shop', 'role-repeat', 'guardian-recovery', 'guardian-skill', 'guardian-protection', 'executor-blade', 'undertaker-prayer', 'executor-recovery', 'executor-tenacity', 'duchess-evasion', 'guardian-duration', 'recluse-mark', 'ironeye-mark', 'duchess-restage', 'recluse-absorption', 'raider-debuff', 'ironeye-poison', 'wylder-bleed', 'duchess-poise', 'duchess-ultimate', 'guardian-shockwave', 'successive-recovery', 'successive-attack', 'scholar-tether', 'scholar-ailment', 'wylder-flame', 'revenant-enchant', 'revenant-family', 'guardian-halberd', 'wylder-followup', 'duchess-dagger', 'item-sharing', 'guard-aggro', 'ironeye-ultimate', 'revenant-ghostflame', 'scholar-feint', 'duchess-stealth', 'frost-stealth', 'ailment-growth', 'attack-nullify', 'rally-recovery', 'rally-blessing', 'flask-sharing', 'gradual-flask', 'raider-skill', 'raider-growth', 'guardian-ultimate', 'undertaker-contact', 'undertaker-reset', 'starting-weapon', 'weapon-recovery', 'recluse-bleed', 'revenant-sacrifice', 'gesture-madness') and any(s not in (0, 71, 2100, 2102, 2105, 2122, 2123, 2128) for s in states):
+    elif id not in guard_boon_families and rules[id] not in ('mixed-magic', 'revenant-self', 'random-enchant', 'random-attack-defense', 'team-runes', 'revenant-allies', 'low-hp-team-recovery', 'team-kill-heal', 'team-stamina', 'madness-fp', 'nearby-poison-attack', 'nearby-rot-recovery', 'nearby-ailment-attack', 'knockback-protection', 'ironeye-melee-growth', 'scholar-sample', 'counter-recovery', 'damage-rot', 'damage-attack', 'undertaker-charged', 'scholar-fp-cost', 'spell-duration-single', 'spell-duration-repeat', 'undertaker-combo', 'hit-stamina', 'low-hp-defense', 'low-hp-defense-single', 'target-ailment', 'target-ailment-special', 'dodge-curse-immediate', 'dodge-curse-counter', 'dying-curse', 'low-health-ailment', 'flask-curse-damage', 'flask-curse-madness', 'rune-rate', 'rune-rate-single', 'grease-melee', 'grease-physical', 'grease-extension', 'scholar-shockwave', 'guard-poise', 'guard-stamina', 'guard-stamina-single', 'critical-normal', 'critical-plus', 'critical-shop', 'role-repeat', 'guardian-recovery', 'guardian-skill', 'guardian-protection', 'executor-blade', 'undertaker-prayer', 'executor-recovery', 'executor-tenacity', 'duchess-evasion', 'guardian-duration', 'recluse-mark', 'ironeye-mark', 'duchess-restage', 'recluse-absorption', 'raider-debuff', 'ironeye-poison', 'wylder-bleed', 'duchess-poise', 'duchess-ultimate', 'guardian-shockwave', 'successive-recovery', 'successive-attack', 'scholar-tether', 'scholar-ailment', 'wylder-flame', 'revenant-enchant', 'revenant-family', 'guardian-halberd', 'wylder-followup', 'duchess-dagger', 'item-sharing', 'guard-aggro', 'ironeye-ultimate', 'revenant-ghostflame', 'scholar-feint', 'duchess-stealth', 'frost-stealth', 'ailment-growth', 'attack-nullify', 'rally-recovery', 'rally-blessing', 'flask-sharing', 'gradual-flask', 'raider-skill', 'raider-growth', 'guardian-ultimate', 'undertaker-contact', 'undertaker-reset', 'starting-weapon', 'weapon-recovery', 'recluse-bleed', 'revenant-sacrifice', 'gesture-madness') and any(s not in (0, 71, 2100, 2102, 2105, 2122, 2123, 2128) for s in states):
         questions.append('stateInfo 分派、触发资格、次数、目标及隐藏效果链')
-    if rules[id] not in ('mixed-magic', 'revenant-self', 'random-enchant', 'team-runes', 'revenant-allies', 'low-hp-team-recovery', 'team-kill-heal', 'team-stamina', 'madness-fp', 'nearby-poison-attack', 'nearby-rot-recovery', 'nearby-ailment-attack', 'knockback-protection', 'ironeye-melee-growth', 'scholar-sample', 'counter-recovery', 'damage-rot', 'damage-attack', 'undertaker-charged', 'scholar-fp-cost', 'spell-duration-single', 'spell-duration-repeat', 'undertaker-combo', 'hit-stamina', 'low-hp-defense', 'low-hp-defense-single', 'target-ailment', 'target-ailment-special', 'dodge-curse-immediate', 'dodge-curse-counter', 'dying-curse', 'low-health-ailment', 'flask-curse-damage', 'flask-curse-madness', 'rune-rate', 'rune-rate-single', 'grease-melee', 'grease-physical', 'grease-extension', 'scholar-shockwave', 'guard-poise', 'role-repeat', 'guardian-recovery', 'guardian-skill', 'guardian-protection', 'executor-blade', 'undertaker-prayer', 'executor-recovery', 'executor-tenacity', 'duchess-evasion', 'guardian-duration', 'recluse-mark', 'ironeye-mark', 'duchess-restage', 'recluse-absorption', 'raider-debuff', 'ironeye-poison', 'wylder-bleed', 'duchess-poise', 'duchess-ultimate', 'guardian-shockwave', 'successive-recovery', 'successive-attack', 'scholar-tether', 'scholar-ailment', 'wylder-flame', 'revenant-enchant', 'revenant-family', 'guardian-halberd', 'wylder-followup', 'duchess-dagger', 'item-sharing', 'guard-aggro', 'ironeye-ultimate', 'revenant-ghostflame', 'scholar-feint', 'duchess-stealth', 'frost-stealth', 'ailment-growth', 'attack-nullify', 'rally-recovery', 'rally-blessing', 'flask-sharing', 'gradual-flask', 'raider-skill', 'raider-growth', 'guardian-ultimate', 'undertaker-contact', 'undertaker-reset', 'starting-weapon', 'weapon-recovery', 'recluse-bleed', 'revenant-sacrifice', 'gesture-madness') and any(b['linked'] for b in detail['blocks']):
+    if id not in guard_boon_families and rules[id] not in ('mixed-magic', 'revenant-self', 'random-enchant', 'team-runes', 'revenant-allies', 'low-hp-team-recovery', 'team-kill-heal', 'team-stamina', 'madness-fp', 'nearby-poison-attack', 'nearby-rot-recovery', 'nearby-ailment-attack', 'knockback-protection', 'ironeye-melee-growth', 'scholar-sample', 'counter-recovery', 'damage-rot', 'damage-attack', 'undertaker-charged', 'scholar-fp-cost', 'spell-duration-single', 'spell-duration-repeat', 'undertaker-combo', 'hit-stamina', 'low-hp-defense', 'low-hp-defense-single', 'target-ailment', 'target-ailment-special', 'dodge-curse-immediate', 'dodge-curse-counter', 'dying-curse', 'low-health-ailment', 'flask-curse-damage', 'flask-curse-madness', 'rune-rate', 'rune-rate-single', 'grease-melee', 'grease-physical', 'grease-extension', 'scholar-shockwave', 'guard-poise', 'role-repeat', 'guardian-recovery', 'guardian-skill', 'guardian-protection', 'executor-blade', 'undertaker-prayer', 'executor-recovery', 'executor-tenacity', 'duchess-evasion', 'guardian-duration', 'recluse-mark', 'ironeye-mark', 'duchess-restage', 'recluse-absorption', 'raider-debuff', 'ironeye-poison', 'wylder-bleed', 'duchess-poise', 'duchess-ultimate', 'guardian-shockwave', 'successive-recovery', 'successive-attack', 'scholar-tether', 'scholar-ailment', 'wylder-flame', 'revenant-enchant', 'revenant-family', 'guardian-halberd', 'wylder-followup', 'duchess-dagger', 'item-sharing', 'guard-aggro', 'ironeye-ultimate', 'revenant-ghostflame', 'scholar-feint', 'duchess-stealth', 'frost-stealth', 'ailment-growth', 'attack-nullify', 'rally-recovery', 'rally-blessing', 'flask-sharing', 'gradual-flask', 'raider-skill', 'raider-growth', 'guardian-ultimate', 'undertaker-contact', 'undertaker-reset', 'starting-weapon', 'weapon-recovery', 'recluse-bleed', 'revenant-sacrifice', 'gesture-madness') and any(b['linked'] for b in detail['blocks']):
         questions.append('关联分支的实际触发顺序、重复通知与刷新行为')
     if rules[id] in ('critical-normal', 'critical-plus'):
         questions.append('完整 Throw 选择、场景伤害、装备同步与联机；致命上下文标志为显式输入')
@@ -3452,6 +3497,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('完整受击输入、实际防御准入、精力写入／破防、装备重建与多人交互；强化／能力修正、双持及特殊武器分支尚未联测')
     if rules[id] == 'guard-poise':
         questions.append('完整动作调度与防御事件通知、实际强韧受损／失衡、装备移除与死亡／重载及联机；发放队列按隔离夹具下一更新步投递')
+    if id in guard_boon_families:
+        questions.append('完整防御碰撞、HP／FP 最终写入和承伤结算、与其他减伤类别及死亡／重载／联机交互')
     if rules[id] == 'hit-stamina':
         questions.append('完整碰撞和命中上下文构造、所有攻击标签及来源、原生效果目标投递、与自然回精／动作耗精的帧内顺序、装备重建／死亡／重载及多人交互；命中结果在下一更新步插入攻击者容器，精力调用块及最终截断写入已原生执行')
     if rules[id] == 'undertaker-combo':
@@ -3681,6 +3728,7 @@ research['spellFamilyEvidenceSha256'] = hashlib.sha256(spell_family_path.read_by
 research['handPoiseEvidenceSha256'] = hashlib.sha256(hand_poise_path.read_bytes()).hexdigest()
 research['guardStaminaEvidenceSha256'] = hashlib.sha256(guard_stamina_path.read_bytes()).hexdigest()
 research['guardPoiseEvidenceSha256'] = hashlib.sha256(guard_poise_path.read_bytes()).hexdigest()
+research['guardBoonEvidenceSha256'] = hashlib.sha256(guard_boons_path.read_bytes()).hexdigest()
 research['scholarShockwaveEvidenceSha256'] = hashlib.sha256(scholar_shock_path.read_bytes()).hexdigest()
 research['greaseEvidenceSha256'] = hashlib.sha256(grease_path.read_bytes()).hexdigest()
 research['runeRateEvidenceSha256'] = hashlib.sha256(rune_rate_path.read_bytes()).hexdigest()

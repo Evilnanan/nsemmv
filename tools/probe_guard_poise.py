@@ -18,6 +18,7 @@ from native_effect_runtime import *
 p = argparse.ArgumentParser(description=__doc__)
 for name in ('exe', 'extracted', 'script', 'output'):
     p.add_argument(name, type=Path)
+p.add_argument('--recovery-and-defense', action='store_true', help='Verify the other successful guard effects')
 a = p.parse_args()
 x = Inputs(a.exe, a.extracted)
 raw = a.extracted.with_suffix('.AttachEffectParam.param').read_bytes()
@@ -160,6 +161,162 @@ class Poise(Chain):
         while node:
             self.u.mem_write(node + 0x68, struct.pack('<I', 0x800c0003))
             node = struct.unpack('<Q', self.u.mem_read(node + 0x38, 8))[0]
+
+
+class GuardBoons(Poise):
+    def hp(self):
+        self.q(OBJ + 0x10, 0)
+        self.invoke(0x506ec0, [OBJ, 1000, OBJ + 0x800, OBJ + 0x808, OBJ + 0x820, 0])
+        self.q(OBJ + 0x10, OBJ + 0x6000)
+        return list(struct.unpack('<7i', self.u.mem_read(OBJ + 0x820, 28)))
+
+    def defense(self, physical=0):
+        context = OBJ + 0x800
+        self.u.mem_write(context, bytes(0x300))
+        self.u.mem_write(context + 0x25, bytes([physical]))
+        self.invoke(0x503800, [OBJ, OBJ + 0x500, OBJ + 0x520, OBJ + 0x540, context])
+        return list(struct.unpack('<5f', self.u.mem_read(OBJ + 0x500, 20)))
+
+
+def check_guard_boons():
+    rates = {8652100: .86, 8652110: .81, 8652120: .76}
+    hp = {8650000: 10, 7036100: 15}
+    fp = {8650100: 2}
+    states = {8650000: 2001, 8650100: 2002, 7036100: 2308}
+    states.update(zip(rates, (2207, 2245, 2246)))
+    params = x.x['tables']['AttachEffectParam']
+    assert sha(raw) == 'ae8128ed510a532d0fa7cb56fa9c86e4a44c9d815dd4ee01c05821d5f50a9827'
+    assert sha(x.param) == '07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176'
+    guard_families = {}
+    for root, state in states.items():
+        attach = params[str(root)]
+        assert attach['passiveSpEffectId_1'] == root and attach['exclusivityId'] == -1
+        assert all(attach[k] == -1 for k in ('passiveSpEffectId_2', 'passiveSpEffectId_3', 'permanentSpEffectId'))
+        assert all(v == 1 for k, v in attach.items() if k.startswith('allow'))
+        seed_id, leaf_id = root + 1, root + 2
+        assert seed_id in guard_grants
+        base, seed, leaf = (x.spells[str(id)] for id in (root, seed_id, leaf_id))
+        assert (base['stateInfo'], base['spCategory'], base['effectEndurance']) == (state, 10, -1)
+        assert seed['replaceSpEffectId'] == leaf_id and seed['spCategory'] == 10
+        assert math.isclose(seed['effectEndurance'], .1, abs_tol=1e-7)
+        assert (leaf['stateInfo'], leaf['spCategory'], leaf['effectEndurance']) == (0, 20, 10 if root in rates else 1)
+        for row in (seed, leaf):
+            assert row['invocationConditionsStateChange1'] == state
+            assert row['invocationConditionsStateChange2'] == row['invocationConditionsStateChange3'] == 0
+        assert (leaf['changeHpPoint'], leaf['changeMpPoint']) == (-hp.get(root, 0), -fp.get(root, 0))
+        assert leaf['changeHpRate'] == leaf['changeMpRate'] == 0
+        assert struct.unpack_from('<i', x.rows[leaf_id], 0xa0)[0] == -hp.get(root, 0)
+        assert struct.unpack_from('<i', x.rows[leaf_id], 0xa8)[0] == -fp.get(root, 0)
+        assert struct.unpack_from('<2f', x.rows[leaf_id], 8) == (leaf['effectEndurance'], leaf['motionInterval'])
+        assert math.isclose(leaf['motionInterval'], 11 if root in rates else 1.1, abs_tol=1e-6)
+        for attribute in ('neutral', 'slash', 'blow', 'thrust', 'magic', 'fire', 'thunder', 'dark'):
+            assert math.isclose(leaf[attribute + 'DamageCutRate'], rates.get(root, 1), abs_tol=1e-7)
+        guard_families[str(root)] = dict(root=root, seed=seed_id, leaf=leaf_id, state=state, hp=hp.get(root, 0),
+                                         fp=fp.get(root, 0), rate=rates.get(root, 1),
+                                         lifetime=leaf['effectEndurance'], interval=leaf['motionInterval'])
+
+    result = dict(script=script_checks, selection=[], recovery=[], defense=[], duration=[])
+    fixtures = set()
+    for root, hero, copies in itertools.product(states, range(11), (1, 3)):
+        c = Selection([[root]] * copies, hero)
+        selected = c.select()
+        actual = []
+        for index in range(copies):
+            if index * 6 in selected:
+                c.invoke(0xe6e150, [OBJ + 0x9200, root])
+                actual.append(c.invoke(0xe6e3b0, [OBJ + 0x9200, 0]) & 0xffffffff)
+        assert actual == [root] * copies
+        result['selection'].append(dict(root=root, hero=hero, copies=copies, selected=actual))
+        fixtures.update(c.stubs)
+
+    recovery_sets = [[], [8650000], [8650100], [7036100], [8650000] * 3, [8650100] * 3,
+                     [7036100] * 3, [8650000, 7036100, 8650100], [8650000, 7036100, 8650100] * 3]
+    for roots, fps in itertools.product(recovery_sets, (30, 60, 120)):
+        schedules = {
+            'no-guard': {},
+            'single': {0: 1},
+            'simultaneous': {0: 3},
+            'early-repeat': {0: 1, fps // 5: 1},
+            'late-repeat': {0: 1, 2 * fps: 1},
+            'continuous': {frame: 1 for frame in range(0, 3 * fps, fps // 5)},
+        }
+        heal, focus = (sum(known[r] for r in set(roots) if r in known) for known in (hp, fp))
+        for schedule, guards in schedules.items():
+            c = GuardBoons(x)
+            c.prepare(roots)
+            pulses = []
+            simulation_seconds = 4 if schedule in ('late-repeat', 'continuous') else 2
+            for frame in range(simulation_seconds * fps + 1):
+                if frame in guards:
+                    c.trigger(guards[frame])
+                c.tick(1 / fps)
+                health, resource = c.hp(), c.fp(1000)
+                if any(health) or any(resource):
+                    assert health == [heal, 0, heal, 0, 0, 0, 0] and resource == [focus, 0]
+                    pulses.append(dict(frame=frame, hp=health[0], fp=resource[0]))
+            counts = {'no-guard': 0, 'single': 1, 'simultaneous': 1,
+                      'early-repeat': 2, 'late-repeat': 2, 'continuous': 4}
+            assert len(pulses) == (counts[schedule] if heal or focus else 0), (roots, fps, schedule, pulses)
+            if pulses:
+                assert .1 <= pulses[0]['frame'] / fps <= .1 + 5 / fps
+                gap = 2 if schedule == 'late-repeat' else 1.1
+                assert all(abs((b['frame'] - a['frame']) / fps - gap) <= 2 / fps
+                           for a, b in zip(pulses, pulses[1:]))
+            result['recovery'].append(dict(roots=roots, fps=fps, schedule=schedule, pulses=pulses))
+            fixtures.update(c.stubs)
+    print('PASS guard recovery', len(result['recovery']), flush=True)
+
+    defense_sets = [[]] + [[root] * copies for root, copies in itertools.product(rates, (1, 3))]
+    defense_sets += list(map(list, itertools.permutations(rates, 2)))
+    defense_sets += [list(rates), list(reversed(rates))]
+    for roots, fps, guards in itertools.product(defense_sets, (30, 60, 120), (0, 1, 3)):
+        c = GuardBoons(x)
+        c.prepare(roots)
+        assert c.defense() == [1] * 5
+        c.trigger(guards)
+        for _ in range(fps // 5):
+            c.tick(1 / fps)
+        active = [n['id'] for n in c.nodes() if n['id'] - 2 in rates and not n['flags'] & 0x800c0003]
+        expected_leaves = sorted(root + 2 for root in set(roots)) if guards else []
+        assert sorted(active) == expected_leaves
+        rate = math.prod(rates[id - 2] for id in active)
+        values = [c.defense(physical) for physical in range(4)]
+        assert all(math.isclose(v, rate, abs_tol=1e-6) for branch in values for v in branch)
+        c.disable()
+        assert c.defense() == [1] * 5
+        result['defense'].append(dict(roots=roots, fps=fps, guards=guards, active=active, multipliers=values))
+        fixtures.update(c.stubs)
+    for root, fps, refresh in itertools.product(rates, (30, 60, 120), (False, True)):
+        c = GuardBoons(x)
+        c.prepare([root] * 3)
+        c.trigger()
+        active_frames = []
+        for frame in range(16 * fps):
+            if refresh and frame == 5 * fps:
+                c.trigger(3)
+            c.tick(1 / fps)
+            if c.defense()[0] < 1:
+                active_frames.append(frame)
+        first, last = active_frames[0], active_frames[-1]
+        assert .1 <= first / fps <= .1 + 5 / fps
+        assert len(active_frames) == last - first + 1
+        assert abs(len(active_frames) / fps - (15 if refresh else 10)) <= 3 / fps
+        result['duration'].append(dict(root=root, fps=fps, refresh=refresh, first=first, last=last))
+        fixtures.update(c.stubs)
+    print('PASS guard boons', {k: len(v) for k, v in result.items()}, flush=True)
+    return dict(schema=1, exeSha256=sha(x.raw), regulationSha256=x.x['hashes']['regulation.bin'],
+                paramSha256=sha(x.param), attachParamSha256=sha(raw), scriptSha256=sha(raw_script),
+                families=guard_families, checks=result, gameplayVerified=False,
+                native=dict(lifecycle='50D060 → 5057D0 → 50ACD0', hp='506EC0', fp='507460', defense='503800'),
+                stubs=sorted(fixtures | {'ExecGuardBuff uses the original HKS with distinct damage-type symbols.',
+                                        'Expire-and-replace requests arrive at the next isolated update step.',
+                                        'HP aggregation omits the optional physical owner; no final HP/FP write or collision.',
+                                        'Physical damage subtype is an explicit context input; final damage and multiplayer are outside this probe.'}))
+
+
+if a.recovery_and_defense:
+    a.output.write_text(json.dumps(check_guard_boons(), ensure_ascii=False, indent=2) + '\n')
+    raise SystemExit(0)
 
 
 checks = dict(script=script_checks, selection=[], trigger=[], lifetime=[], refresh=[], disabled=[], mixed=[])
