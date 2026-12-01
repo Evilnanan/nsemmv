@@ -1434,6 +1434,18 @@ if not args.extract_only:
     for row in twin_princes['checks']['scans']:
         assert row['settings'][:2] == [twin_princes['maxTargets'], twin_princes['searchRadius']]
         assert row['shots'] == (len(row['chosen']) * twin_princes['shotsPerTarget'] or twin_princes['shotsWithoutTarget'])
+frayed_stance_path = ROOT / 'data/effect-frayed-stance-evidence.json'
+frayed_stance = json.loads(frayed_stance_path.read_text())
+if not args.extract_only:
+    assert frayed_stance['schema'] == 1 and not frayed_stance['gameplayVerified']
+    assert frayed_stance['regulationSha256'] == catalog['regulationSha256']
+    assert frayed_stance['exeSha256'] == evidence['exeSha256'] and frayed_stance['paramSha256'] == evidence['paramSha256']
+    assert {k: len(v) for k, v in frayed_stance['checks'].items()} == dict(kinds=39, packets=18, events=36, clocks=12)
+    for row in frayed_stance['checks']['clocks']:
+        assert [step['layers'] for step in row['transitions']] == [0, 1, 2, 3, 2, 1, 0]
+    for row in frayed_stance['checks']['packets']:
+        rate = frayed_stance['attackRate'] ** row['layers'] if row['weapon'] > 0 else 1
+        assert all(math.isclose(value, rate, abs_tol=1e-6) for value in row['rates'])
 duchess_stealth_path = ROOT / 'data/effect-duchess-stealth-evidence.json'
 duchess_stealth = json.loads(duchess_stealth_path.read_text())
 if not args.extract_only:
@@ -1575,6 +1587,7 @@ if args.extract:
     needed.add(godfrey_charge['seed'])
     needed.update((shared_order['seed'], shared_order['buff']))
     needed.update((twin_princes['root'], twin_princes['leaf']))
+    needed.update((frayed_stance['seed'], frayed_stance['leaf']))
     for id in catalog['effects']:
         a = attaches[id]
         roots = {field: int(a[field]) for field in ROOTS if a[field] > 0}
@@ -2002,6 +2015,7 @@ STACKING_RULES = {
     'godfrey-charge': ('不可叠加', '再次使出蓄力重攻击刷新持续时间', ['godfrey-charge']),
     'shared-order': ('不可叠加', '重复施加会刷新。与黄金树立誓、振奋香相互覆盖，后施加的生效', ['shared-order']),
     'twin-princes': ('不可叠加', '多份效果共用连击累积和发射节奏', ['twin-princes']),
+    'frayed-stance': ('可叠加', '各层独立计时，倍率相乘', ['frayed-stance']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2789,6 +2803,24 @@ for id, effect in source['effects'].items():
                       f'不同攻击累积点数不同。连击进度每秒减少 {num(-root["accumuVal"])} 点，发射时保留累积。',
                       f'持续达标时约每 {num(leaf["motionInterval"])} 秒发射一轮。效果消退后再次达标可重新触发。'])
         rule = 'twin-princes'
+    if int(id) == frayed_stance['attach']:
+        assert not effect['roots']
+        seed, leaf = (source['spells'][str(frayed_stance[key])] for key in ('seed', 'leaf'))
+        assert seed['replaceSpEffectId'] == frayed_stance['leaf']
+        assert leaf['effectEndurance'] == frayed_stance['duration']
+        fields = [('physicsAttackRate', 'attackRate', '武器攻击倍率'),
+                  ('neutralDamageCutRate', 'damageRate', '承伤倍率'),
+                  ('staminaAttackRate', 'guardRate', '对方格挡精力伤害')]
+        values = []
+        for field, rate, label in fields:
+            assert math.isclose(leaf[field], frayed_stance[rate], abs_tol=1e-6)
+            values.append([label, '+' + num((frayed_stance[rate] - 1) * 100) + '%'])
+        blocks = [dict(source=frayed_stance['seed'], branches=[frayed_stance['leaf']],
+                       phase='维持破碎居合架势时 · 周期获得 1 层深渊', linked=False,
+                       values=values, restrictions=['破碎刀'], scope=[], duration=frayed_stance['duration'], interval=None)]
+        info = None
+        notes.append('攻击增益也适用于其他武器。魔法和祷告同样提高对方的格挡精力损耗。')
+        rule = 'frayed-stance'
     if id in spell_duration_families:
         family = spell_duration_families[id]
         assert effect['roots'] == {'passiveSpEffectId_1': family['root']} and effect['runtimeExclusive'] == -1
@@ -4031,6 +4063,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('场景碰撞、队友接收的距离边界、实际伤害写入与联机。已验证两个弹体的阵营筛选、套用与覆盖')
     if rules[id] == 'twin-princes':
         questions.append('全部动作的命中累积、切换持握、光球追踪及派生弹体的时序、完整场景碰撞与伤害写入。已核对原生选敌、发射数量及连击计时')
+    if rules[id] == 'frayed-stance':
+        questions.append('基础动画循环长度、完整换装和动作中断、实际伤害写入及层数上限。已核对两种架势的动作窗口、独立计时、武器和法术的伤害倍率分流')
     if rules[id] == 'nearby-rot-recovery':
         questions.append('实际弹体碰撞及边界距离、场景阵营构造、其他腐败来源与动作中断、当前 HP 最终写入／上限、DLL／完整装备重建／卸下／死亡／重载／多人；已验证原生发作、条件清理与再发作、范围通知的显式接收、恢复量取整／组合及持续时间刷新')
     if rules[id] == 'nearby-ailment-attack':
@@ -4288,6 +4322,7 @@ research['weaponAilmentsEvidenceSha256'] = hashlib.sha256(weapon_ailments_path.r
 research['godfreyChargeEvidenceSha256'] = hashlib.sha256(godfrey_charge_path.read_bytes()).hexdigest()
 research['sharedOrderEvidenceSha256'] = hashlib.sha256(shared_order_path.read_bytes()).hexdigest()
 research['twinPrincesEvidenceSha256'] = hashlib.sha256(twin_princes_path.read_bytes()).hexdigest()
+research['frayedStanceEvidenceSha256'] = hashlib.sha256(frayed_stance_path.read_bytes()).hexdigest()
 research['duchessStealthEvidenceSha256'] = hashlib.sha256(duchess_stealth_path.read_bytes()).hexdigest()
 research['undertakerContactEvidenceSha256'] = hashlib.sha256(undertaker_contact_path.read_bytes()).hexdigest()
 research['guardianUltimateEvidenceSha256'] = hashlib.sha256(guardian_ultimate_path.read_bytes()).hexdigest()

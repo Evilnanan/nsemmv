@@ -114,6 +114,14 @@ test("dictionary works without a save, preserves distinct variants and exposes n
   await expect(detail).toContainText("3 枚");
   await expect(detail).toContainText("约每 5 秒发射一轮");
   await backToList(page, isMobile);
+  await search.fill("吞噬黑暗的庇佑");
+  await page.locator('[data-effect-id="9040604"]').click();
+  await expect(detail).toContainText("维持破碎居合架势");
+  await expect(detail).toContainText("25 秒");
+  await expect(detail).toContainText("+2%");
+  await expect(detail).toContainText("对方格挡精力伤害");
+  await expect(detail).toContainText("各层独立计时，倍率相乘");
+  await backToList(page, isMobile);
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");

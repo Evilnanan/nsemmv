@@ -1609,6 +1609,21 @@ describe("MMV effect details", () => {
     expect(detail.notes.join(" ")).toContain("约每 5 秒发射一轮");
   });
 
+  it("shows independent Frayed Blade stance layers and guard stamina", () => {
+    expect(research.frayedStanceEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-frayed-stance-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    const detail = effectDetail(9040604)!;
+    expect(detail.stacking).toBe("可叠加");
+    expect(detail.stackingDetail).toBe("各层独立计时，倍率相乘");
+    expect(detail.blocks).toMatchObject([{
+      source: 8981925, branches: [8981926], restrictions: ["破碎刀"], duration: 25, interval: null,
+      values: [["武器攻击倍率", "+2%"], ["承伤倍率", "+10%"], ["对方格挡精力伤害", "+10%"]],
+    }]);
+    expect(detail.notes.join(" ")).toContain("攻击增益也适用于其他武器");
+    expect(detail.notes.join(" ")).toContain("魔法和祷告同样提高对方的格挡精力损耗");
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(
