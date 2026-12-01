@@ -696,6 +696,24 @@ if not args.extract_only:
     assert spell_duration['bulletParamSha256'] == 'ddce4888040a061cf982a237e8f6e3ddce5f2162a238865a072f75d27b5e9d44'
     assert {k: len(v) for k, v in spell_duration['checks'].items()} == dict(selection=220, countdown=180, mixed=45, lifetime=36, refresh=12, transition=5, healing=18, recipient=18)
 spell_duration_families = {str(f['effect']): f for f in spell_duration['families']}
+cast_dexterity_path = ROOT / 'data/effect-cast-dexterity-evidence.json'
+cast_dexterity = json.loads(cast_dexterity_path.read_text())
+cast_dexterity_families = cast_dexterity['families']
+if not args.extract_only:
+    assert cast_dexterity['schema'] == 1 and cast_dexterity['regulationSha256'] == catalog['regulationSha256']
+    assert cast_dexterity['exeSha256'] == evidence['exeSha256'] and not cast_dexterity['gameplayVerified']
+    assert cast_dexterity['paramSha256'] == evidence['paramSha256']
+    assert cast_dexterity['paramHashes']['Magic'] == spell_duration['magicParamSha256']
+    assert cast_dexterity['paramHashes']['AttachEffectParam'] == spell_duration['attachParamSha256']
+    assert set(cast_dexterity_families) == {'330700', '8330400', '8330401'}
+    assert {k: len(v) for k, v in cast_dexterity['checks'].items()} == dict(stacking=810, spellRows=226, absent=2, animation=15)
+    assert max(cast_dexterity['magicBounds'], key=lambda group: group['count']) == dict(minimum=10, maximum=70, count=224)
+    for row in cast_dexterity['checks']['stacking']:
+        expected = sum(family['bonus'] * (copies if family['category'] == 10 else min(copies, 1))
+                       for copies, family in zip(row['counts'], cast_dexterity_families.values()))
+        assert row['bonus'] == expected
+    assert {row['flag'] for row in cast_dexterity['checks']['animation']} == {29, 93}
+    assert all(len(row['outcomes']) == 8 for row in cast_dexterity['checks']['animation'])
 revenant_fp_growth_path = ROOT / 'data/effect-revenant-fp-growth-partial-evidence.json'
 revenant_fp_growth = json.loads(revenant_fp_growth_path.read_text())
 if not args.extract_only:
@@ -1509,6 +1527,8 @@ if args.extract:
     for family in target_ailment['families']:
         root = str(family['root'])
         source['spells'][root]['enemyStateInfoTrigger'] = spells[root]['enemyStateInfoTrigger']
+    for root in cast_dexterity_families:
+        source['spells'][root]['dexterityCancelSystemOnlyAddDexterity'] = spells[root]['dexterityCancelSystemOnlyAddDexterity']
     source_path.write_text(json.dumps(source, ensure_ascii=False, separators=(',', ':')) + '\n')
 if args.extract_only:
     print('Extracted current effect snapshot; native evidence has not been validated yet')
@@ -1760,6 +1780,8 @@ STACKING_RULES = {
     'damage-rot': ('不可叠加', '重复装备不增加累积量；再次触发刷新附魔持续时间', ['damage-rot']),
     'spell-duration-single': ('不同等级可叠加', '同一版本不重复；不同版本的延长比例相加', ['spell-duration']),
     'spell-duration-repeat': ('可叠加', '同一版本和不同版本均可叠加，延长比例相加', ['spell-duration']),
+    'cast-dexterity-repeat': ('可叠加', '同一条目和不同条目的咏唱用灵巧均可相加', ['cast-dexterity']),
+    'cast-dexterity-single': ('不可叠加', '同一条目只生效一份，可与其他咏唱用灵巧效果相加', ['cast-dexterity']),
     'low-hp-defense': ('可叠加', '同等级和不同等级均可叠加，承伤倍率相乘', ['low-hp-defense']),
     'low-hp-defense-single': ('不可叠加', '相同效果只生效一份；可与其他版本的承伤倍率相乘', ['low-hp-defense']),
     'target-ailment': ('不同等级可叠加', '同一词条不重复；不同等级或版本的倍率相乘', ['target-ailment-attack']),
@@ -2425,6 +2447,17 @@ for id, effect in source['effects'].items():
                       '例如“火焰啊，赐予我力量！”：30 → ' + num(30 * family['rate']) + ' 秒。'])
         info = None
         rule = 'spell-duration-repeat' if family['category'] == 10 else 'spell-duration-single'
+    if family := cast_dexterity_families.get(id):
+        root = family['root']
+        assert effect['roots'] == {'passiveSpEffectId_1': root} and effect['runtimeExclusive'] == -1
+        row = source['spells'][str(root)]
+        assert row['dexterityCancelSystemOnlyAddDexterity'] == family['bonus']
+        assert row['spCategory'] == family['category']
+        blocks = [dict(source=root, phase='咏唱时', linked=False,
+                       values=[['咏唱用灵巧', signed(family['bonus'])]], scope=[], restrictions=[],
+                       duration=None, interval=None)]
+        notes.append('与自身灵巧相加，使对应动作窗口提前开放。多数法术以 70 点为上限。')
+        rule = 'cast-dexterity-repeat' if family['category'] == 10 else 'cast-dexterity-single'
     if int(id) == undertaker_combo['effect']:
         assert effect['roots'] == {'passiveSpEffectId_1': undertaker_combo['root']} and effect['runtimeExclusive'] == -1
         row = source['spells'][str(undertaker_combo['root'])]
@@ -3499,6 +3532,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('完整动作调度与防御事件通知、实际强韧受损／失衡、装备移除与死亡／重载及联机；发放队列按隔离夹具下一更新步投递')
     if id in guard_boon_families:
         questions.append('完整防御碰撞、HP／FP 最终写入和承伤结算、与其他减伤类别及死亡／重载／联机交互')
+    if id in cast_dexterity_families:
+        questions.append('所有法术与动画的实际绑定、完整施法调度、逐法术的发射和后摇帧数及联机时序')
     if rules[id] == 'hit-stamina':
         questions.append('完整碰撞和命中上下文构造、所有攻击标签及来源、原生效果目标投递、与自然回精／动作耗精的帧内顺序、装备重建／死亡／重载及多人交互；命中结果在下一更新步插入攻击者容器，精力调用块及最终截断写入已原生执行')
     if rules[id] == 'undertaker-combo':
@@ -3734,6 +3769,7 @@ research['greaseEvidenceSha256'] = hashlib.sha256(grease_path.read_bytes()).hexd
 research['runeRateEvidenceSha256'] = hashlib.sha256(rune_rate_path.read_bytes()).hexdigest()
 research['hitStaminaEvidenceSha256'] = hashlib.sha256(hit_stamina_path.read_bytes()).hexdigest()
 research['spellDurationEvidenceSha256'] = hashlib.sha256(spell_duration_path.read_bytes()).hexdigest()
+research['castDexterityEvidenceSha256'] = hashlib.sha256(cast_dexterity_path.read_bytes()).hexdigest()
 research['ironeyeObservationEvidenceSha256'] = hashlib.sha256(observation_path.read_bytes()).hexdigest()
 research['revenantFpGrowthEvidenceSha256'] = hashlib.sha256(revenant_fp_growth_path.read_bytes()).hexdigest()
 research['mixedMagicLightningEvidenceSha256'] = hashlib.sha256(mixed_lightning_path.read_bytes()).hexdigest()

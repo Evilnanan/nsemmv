@@ -11,6 +11,7 @@ import ironeyeObservation from "../../data/effect-ironeye-observation-evidence.j
 import teamRunes from "../../data/effect-team-runes-evidence.json";
 import catalogAliasEvidence from "../../data/effect-catalog-alias-evidence.json";
 import guardBoons from "../../data/effect-guard-boons-evidence.json";
+import castDexterity from "../../data/effect-cast-dexterity-evidence.json";
 import revenantAllies from "../../data/effect-revenant-allies-evidence.json";
 import lowHpTeamRecovery from "../../data/effect-low-hp-team-recovery-evidence.json";
 import teamKillHeal from "../../data/effect-team-kill-heal-evidence.json";
@@ -1415,6 +1416,21 @@ describe("MMV effect details", () => {
       && row.schedule === "simultaneous",
     )!;
     expect(mix.pulses).toEqual([{ frame: expect.any(Number), hp: 25, fp: 2 }]);
+  });
+
+  it("shows cast-only Dexterity values, spell caps, and distinct stacking for similar names", () => {
+    expect(research.castDexterityEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-cast-dexterity-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    for (const [id, family] of Object.entries(castDexterity.families)) {
+      const detail = effectDetail(Number(id))!;
+      expect(detail.blocks[0]).toMatchObject({ phase: "咏唱时", values: [["咏唱用灵巧", `+${family.bonus}`]] });
+      expect(detail.stacking).toBe(family.category === 10 ? "可叠加" : "不可叠加");
+      expect(detail.notes.join()).toContain("70 点为上限");
+    }
+    const cases = castDexterity.checks.animation.filter(row => row.bank === 2401 && row.flag === 93);
+    expect(cases.map(row => row.threshold)).toEqual([1, .5, 0, 0, 0]);
+    expect(cases.map(row => row.outcomes[0].early)).toEqual([false, false, true, true, true]);
   });
 
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
