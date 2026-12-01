@@ -1,14 +1,14 @@
 """Partial proof of Revenant FP growth and activation notification deduplication.
 
-Executes original component, grant, growth and FP-cap routines. Does not prove
-which skill/passive events reach activation, permanent-effect restoration,
-actor lifecycle or gameplay. No player-facing completion claim is generated.
+Executes the passive revival candidate, growth and FP-cap routines. Normal
+family summons, restoration and gameplay remain outside the verified paths.
 """
 import argparse,json,struct,math,itertools
 from pathlib import Path
 from native_effect_runtime import *
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('exe','extracted','output'):p.add_argument(name,type=Path)
+p.add_argument('--npc', type=Path, required=True)
 a=p.parse_args();inputs=Inputs(a.exe,a.extracted)
 assert sha(inputs.param)=='07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176'
 attachraw=a.extracted.with_suffix('.AttachEffectParam.param').read_bytes()
@@ -25,6 +25,17 @@ assert (attach['passiveSpEffectId_1'],attach['permanentSpEffectId'])==(7500500,7
 assert [k for k,v in attach.items() if k.startswith('allow') and v]==['allowRevenant']
 assert (inputs.spells['7500500']['stateInfo'],inputs.spells['7500500']['spCategory'],inputs.spells['7500500']['necromancyActivationSpEffectId'])==(2119,20,7500501)
 assert struct.unpack_from('<i',inputs.rows[7500500],0x3cc)[0]==7500501
+npc_data = json.loads(a.npc.read_text())
+assert npc_data['hashes']['regulation.bin'] == inputs.x['hashes']['regulation.bin']
+npc_raw = a.npc.with_suffix('.NpcParam.param').read_bytes()
+buddy_raw = a.npc.with_suffix('.BuddyParam.param').read_bytes()
+assert sha(npc_raw) == '4bfda3f7f3588fc1b3fd5508adcff8dc35537f786bb1dcbc044218eb476c20bf'
+assert sha(buddy_raw) == '4a90b27fb0ea1df1d858d754a08e768fa7937ee6dd322705dcf008d6ad905a81'
+npcs = Inputs.table(npc_raw, 0x350)
+buddies = Inputs.table(buddy_raw, 0x48)
+family_npcs = [struct.unpack_from('<i', buddies[id], 8)[0] for id in (27000000, 27100000, 27200000)]
+assert family_npcs == [137030000, 143400000, 149610000]
+assert all(bool(row[0x26a] & 1) == bool(npc_data['tables']['NpcParam'][str(id)]['affectedByNecromancy']) for id, row in npcs.items())
 for id in range(7500501,7500531):
  r=inputs.spells[str(id)]
  assert (r['stateInfo'],r['spCategory'],r['categoryPriority'],r['saveCategory'],r['effectEndurance'])==(0,204,1,9,-1)
@@ -126,7 +137,7 @@ class Revive(Activation):
  def attempt(self):
   self.endpoint=None;self.invoke(0x3930f0,[OBJ+0x36000,OBJ+0x30000]);self.qualify();self.update(0)
 
-checks={key:[] for key in ('growth','actorGuard','rootPresence','retention','counter','revival','revivalGuards','revivalRepeat')};stubs=set()
+checks={key:[] for key in ('growth','actorGuard','rootPresence','retention','counter','revival','revivalGuards','revivalRepeat','npcEligibility','capacity')};stubs=set()
 def record(key,c,**row):
  checks[key].append(dict(**row,fp=c.fp(),nodes=c.nodes(),grants=list(c.grants)))
  stubs.update(c.stubs)
@@ -218,11 +229,53 @@ for copies in (0,1,3):
   c.attempt();verify(c,int(bool(copies)))
   assert c.endpoint=='0x393619' and len(c.grants)==1
   record('revivalRepeat',c,copies=copies,repeat=repeat,endpoint=c.endpoint)
+
+for npc, copies, draw, accept in itertools.product(
+    (10110000, 40000000, 40000020, 40200000, 41800000, *family_npcs),
+    (0, 1, 3), (35, 35.0001), (0, 1),
+):
+    c = Revive(copies, 99.99, draw, accept)
+    c.u.mem_write(OBJ + 0x34000, npcs[npc])
+    c.attempt()
+    eligible = bool(npcs[npc][0x26a] & 1)
+    passed = eligible and draw <= 35
+    assert c.draws == int(eligible) and c.requests == int(passed)
+    accepted = passed and bool(accept)
+    assert (c.endpoint == '0x393619') == accepted
+    verify(c, int(accepted and bool(copies)))
+    record('npcEligibility', c, npc=npc, family=npc in family_npcs, copies=copies,
+           eligible=eligible, draw=draw, accept=accept, draws=c.draws,
+           requests=c.requests, activated=accepted)
+
+for slots, queued, handles in itertools.product((0, 1, 2, 6), (0, 1, 2), (0, 1, 2)):
+    c = Revive(1, distance=1, draw=0, accept=1)
+    c.u.mem_write(OBJ + 0x34000, npcs[10110000])
+    manager, state = OBJ + 0xe000, OBJ + 0x37000
+    c.q(manager + 0x10, state)
+    for index in range(6):
+        c.u.mem_write(state + 0x58 + index * 0x50, bytes([index % 2 if index < slots else 2]))
+    c.q(state + 0x18, OBJ + 0x37400)
+    c.q(state + 0x20, OBJ + 0x37400 + queued * 12)
+    c.q(state + 0x38, OBJ + 0x37500)
+    c.q(state + 0x40, OBJ + 0x37500 + handles * 8)
+    assert c.invoke(0x47f910, [manager]) == slots
+    assert c.invoke(0x47f920, [manager]) == queued + handles
+    c.attempt()
+    has_room = slots + queued + handles < 2
+    assert c.draws == c.requests == int(has_room)
+    assert (c.endpoint == '0x393619') == has_room
+    verify(c, int(has_room))
+    record('capacity', c, slots=slots, queued=queued, handles=handles, draws=c.draws, activated=has_room)
+
+tier_rates = [inputs.spells[str(id)]['maxMpRate'] for id in range(seed, 7500531)]
 out=dict(schema=1,status='partial',effect=6500500,gameplayVerified=False,
- inputs=dict(exeSha256=sha(inputs.raw),regulationSha256=inputs.x['hashes']['regulation.bin'],spEffectSha256=sha(inputs.param),attachEffectSha256=sha(attachraw),playerCommonSha256=sha(commonraw)),
+ inputs=dict(exeSha256=sha(inputs.raw),regulationSha256=inputs.x['hashes']['regulation.bin'],spEffectSha256=sha(inputs.param),attachEffectSha256=sha(attachraw),playerCommonSha256=sha(commonraw),npcParamSha256=sha(npc_raw),buddyParamSha256=sha(buddy_raw)),
  native=dict(revivalCandidate='3930F0',revivalProbability='507AA0',counterReference='E6E3D0',counterMode='E6E300',counter='501F00',actorActivation='3C7F10',componentDispatch='4B3370',componentActivation='4CC320',effectLookup='507910',grant='3C7FD0',growth='3DB410',fpCap='6C91F0'),
- checks=checks,stubs=sorted(stubs),openQuestions=[
- 'Complete normal-family summon versus passive-enemy-revival event ownership; candidate gates now execute with explicit scene/RNG/world-acceptance fixtures',
+ tierRates=tier_rates, familyNpcIds=family_npcs, checks=checks,stubs=sorted(stubs | {
+ 'NPC eligibility suite supplies pinned full NPC rows; basic guard suite supplies explicit flag bytes',
+ 'Capacity suite supplies explicit slot statuses and container extents; native counts and eligibility execute',
+ }),openQuestions=[
+ 'Complete normal-family summon event ownership and spawn lifecycle; family NPC rows fail the passive enemy revival gate',
  'Actual equipment initialization/restore and starting growth tier; raw +40 and +27 are proven counter reference/mode, not a grant in inspected consumers',
  'Actor flag reset, component destruction/recreation, full actor lifecycle',
  'Equipment selection/rebuild, death, expedition transition and save/reload',

@@ -678,6 +678,20 @@ if not args.extract_only:
     assert spell_duration['bulletParamSha256'] == 'ddce4888040a061cf982a237e8f6e3ddce5f2162a238865a072f75d27b5e9d44'
     assert {k: len(v) for k, v in spell_duration['checks'].items()} == dict(selection=220, countdown=180, mixed=45, lifetime=36, refresh=12, transition=5, healing=18, recipient=18)
 spell_duration_families = {str(f['effect']): f for f in spell_duration['families']}
+revenant_fp_growth_path = ROOT / 'data/effect-revenant-fp-growth-partial-evidence.json'
+revenant_fp_growth = json.loads(revenant_fp_growth_path.read_text())
+if not args.extract_only:
+    assert revenant_fp_growth['schema'] == 1 and revenant_fp_growth['status'] == 'partial' and not revenant_fp_growth['gameplayVerified']
+    growth_inputs = revenant_fp_growth['inputs']
+    assert growth_inputs['regulationSha256'] == catalog['regulationSha256'] and growth_inputs['exeSha256'] == evidence['exeSha256']
+    assert growth_inputs['spEffectSha256'] == evidence['paramSha256'] and growth_inputs['attachEffectSha256'] == hit_stamina['attachParamSha256']
+    assert revenant_fp_growth['effect'] == 6500500 and len(revenant_fp_growth['tierRates']) == 30
+    assert {k: len(v) for k, v in revenant_fp_growth['checks'].items()} == dict(
+        growth=144, actorGuard=20, rootPresence=3, retention=10, counter=127, revival=120,
+        revivalGuards=15, revivalRepeat=9, npcEligibility=96, capacity=36)
+    npc_checks = revenant_fp_growth['checks']['npcEligibility']
+    assert any(r['activated'] and r['copies'] and r['fp'] > 1000 for r in npc_checks)
+    assert all(not r['eligible'] and not r['activated'] for r in npc_checks if r['family'])
 observation_path = ROOT / 'data/effect-ironeye-observation-evidence.json'
 observation = json.loads(observation_path.read_text())
 if not args.extract_only:
@@ -1612,6 +1626,7 @@ STACKING_RULES = {
     'unknown': ('待确认', '', []),
     'mixed-magic': ('不可叠加', '重复装备（含两个同名版本）不叠加增伤和耗蓝增幅，也不会重复触发雷步落雷', ['mixed-magic', 'mixed-magic-defense', 'mixed-magic-parry', 'mixed-magic-fields', 'mixed-magic-lightning']),
     'revenant-self': ('不可叠加', '重复装备不增强效果；多名家人同时出战时，可同时获得各自增益', ['revenant-self']),
+    'revenant-fp-growth': ('待确认', '', ['revenant-fp-growth']),
     'random-enchant': ('不可叠加', '重复装备不增强附魔；同一只手再次触发会替换原随机附魔并刷新持续时间', ['random-enchant']),
     'random-attack-defense': ('不可叠加', '重复装备不会增加抽签次数或改变承伤切换节奏', ['random-attack-defense']),
     'critical-normal': ('可叠加', '普通版重复装备时倍率相乘；两条合计 +39.24%', ['critical-attack']),
@@ -3186,6 +3201,22 @@ for id, effect in source['effects'].items():
         notes = ['家人退场后，对应增益立即停止；回血计时暂停，重新出战后继续。',
                  '可与“持续恢复血量”叠加。']
         rule = 'revenant-self'
+    if id == '6500500':
+        assert effect['roots'] == {'passiveSpEffectId_1': 7500500}
+        fp_tier_rates = revenant_fp_growth['tierRates']
+        assert math.isclose(source['spells']['7500501']['maxMpRate'], fp_tier_rates[0], abs_tol=1e-6)
+        fp_tier_deltas = [current - previous for previous, current in zip([1, *fp_tier_rates], fp_tier_rates)]
+        assert all(math.isclose(delta, fp_tier_deltas[0], abs_tol=1e-6) for delta in fp_tier_deltas[:20])
+        assert all(math.isclose(delta, fp_tier_deltas[-1], abs_tol=1e-6) for delta in fp_tier_deltas[20:])
+        fp_cap = num(round((fp_tier_rates[-1] - 1) * 100, 1))
+        fp_early = num(round(fp_tier_deltas[0] * 100, 3))
+        fp_late = num(round(fp_tier_deltas[-1] * 100, 3))
+        blocks = [dict(source=7500501, phase='被动成功复生敌人时', linked=True,
+                       values=[['专注值上限', f'最高 +{fp_cap}%（{len(fp_tier_rates)} 层）']],
+                       scope=[], restrictions=[], duration=None, interval=None)]
+        notes.append(f'每次增加 1 层。前 20 层每层约增加 {fp_early} 个百分点，之后每层约增加 {fp_late} 个百分点。')
+        notes.append('重复装备不会让同一次复生增加多层。')
+        rule = 'revenant-fp-growth'
     if id in ('7280100', '7280101'):
         assert effect['roots'] == {'passiveSpEffectId_1': 7280100}
         assert source['spells']['7280100']['applyIdOnGetSoul'] == 7280101
@@ -3320,6 +3351,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('跨遗物同版／异版的覆盖、叠加与上限')
     if rules[id] == 'random-attack-defense':
         questions.append('完整多段攻击／弹体派生何时重建攻击数据、特殊伤害入口、实际受击调度与多人同步')
+    if rules[id] == 'revenant-fp-growth':
+        questions.append('家人召唤的触发入口与叠加、首次取得层数、实际卸装和跨局保留、网络归属')
     if 2123 in states:
         refs.append('hero')
     if any(str(b['source']) in evidence['recoveryTiming'] for b in detail['blocks']):
@@ -3607,6 +3640,7 @@ research['runeRateEvidenceSha256'] = hashlib.sha256(rune_rate_path.read_bytes())
 research['hitStaminaEvidenceSha256'] = hashlib.sha256(hit_stamina_path.read_bytes()).hexdigest()
 research['spellDurationEvidenceSha256'] = hashlib.sha256(spell_duration_path.read_bytes()).hexdigest()
 research['ironeyeObservationEvidenceSha256'] = hashlib.sha256(observation_path.read_bytes()).hexdigest()
+research['revenantFpGrowthEvidenceSha256'] = hashlib.sha256(revenant_fp_growth_path.read_bytes()).hexdigest()
 research['mixedMagicLightningEvidenceSha256'] = hashlib.sha256(mixed_lightning_path.read_bytes()).hexdigest()
 research['randomAttackDefenseEvidenceSha256'] = hashlib.sha256(random_attack_defense_path.read_bytes()).hexdigest()
 research['mixedMagicFieldsEvidenceSha256'] = hashlib.sha256(mixed_fields_path.read_bytes()).hexdigest()

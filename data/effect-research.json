@@ -4514,9 +4514,11 @@
       "values": "decoded-fields",
       "stacking": "unresolved",
       "stackingCategory": "待确认",
-      "evidence": [],
+      "evidence": [
+        "revenant-fp-growth"
+      ],
       "openQuestions": [
-        "跨遗物同版／异版的覆盖、叠加与上限",
+        "家人召唤的触发入口与叠加、首次取得层数、实际卸装和跨局保留、网络归属",
         "stateInfo 分派、触发资格、次数、目标及隐藏效果链",
         "关联分支的实际触发顺序、重复通知与刷新行为"
       ],
@@ -50644,6 +50646,7 @@
   "hitStaminaEvidenceSha256": "f2ffa9b2aad8988e1813ce7514dae76e23dd58c7a3935364f0402991a5d82839",
   "spellDurationEvidenceSha256": "0eea16eafbc637286486d6c6f90a9fe75cf8ea679c008697dfad0d66f03fcdcf",
   "ironeyeObservationEvidenceSha256": "f969fe0c259179152ef932792153072893a351ea4fed75bb0662ee9d9375b2c2",
+  "revenantFpGrowthEvidenceSha256": "a3e55dd540b4b084ff67da0d4a01a78415a9e700d7b802a97f7d0a36b65c2c0c",
   "mixedMagicLightningEvidenceSha256": "cf5a34d6aa123d18318a6f9995a681f86d543f9b418fc48820c4915b57425f76",
   "randomAttackDefenseEvidenceSha256": "4e59c495576b79a9333a4dee71f75dcfc7f3604d890cfc8583f5676cb1efef7a",
   "mixedMagicFieldsEvidenceSha256": "353c6c49bfdaee476d4b149222a2d9f65a99c537f5fbada8352e9192900b5c66",

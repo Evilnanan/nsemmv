@@ -1,4 +1,5 @@
 import mixedMagicFields from "../../data/effect-mixed-magic-fields-evidence.json";
+import revenantFpGrowth from "../../data/effect-revenant-fp-growth-partial-evidence.json";
 import mixedMagicLightning from "../../data/effect-mixed-magic-lightning-evidence.json";
 import randomAttackDefense from "../../data/effect-random-attack-defense-evidence.json";
 import mixedMagicParry from "../../data/effect-mixed-magic-parry-evidence.json";
@@ -123,6 +124,25 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 describe("MMV effect details", () => {
+  it("shows Revenant FP growth for the verified enemy revival path and its 30-tier cap", () => {
+    const detail = effectDetail(6500500)!;
+    expect(detail.blocks).toMatchObject([
+      { phase: "被动成功复生敌人时", values: [["专注值上限", "最高 +50%（30 层）"]], duration: null },
+    ]);
+    expect(detail.notes.join()).toContain("前 20 层每层约增加 1.596 个百分点，之后每层约增加 1.809 个百分点");
+    expect(detail.stacking).toBe("待确认");
+    const checks = revenantFpGrowth.checks.npcEligibility;
+    expect(checks).toHaveLength(96);
+    expect(checks.filter(row => row.family && row.activated)).toHaveLength(0);
+    const activated = checks.find(row => row.activated && row.copies === 1)!;
+    const repeated = checks.find(row => row.npc === activated.npc && row.activated && row.copies === 3)!;
+    expect(activated.fp).toBeCloseTo(1015.9578, 3);
+    expect(repeated.fp).toBe(activated.fp);
+    expect(research.revenantFpGrowthEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-revenant-fp-growth-partial-evidence.json", import.meta.url)),
+    ).digest("hex"));
+  });
+
   it("describes independent attack rolls and timed defense phases for the random attack and defense relic", () => {
     const { attack, projectile, timing } = randomAttackDefense.checks;
     expect(attack).toHaveLength(234);

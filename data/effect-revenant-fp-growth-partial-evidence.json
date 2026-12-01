@@ -8,7 +8,9 @@
     "regulationSha256": "f7c39ad0cad7653530df4c119b96c9b09abc0d38dccf32dd649275a160bf0342",
     "spEffectSha256": "07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176",
     "attachEffectSha256": "ae8128ed510a532d0fa7cb56fa9c86e4a44c9d815dd4ee01c05821d5f50a9827",
-    "playerCommonSha256": "2e7b384f9590e6fa3f19b2f93e3826cebf8d399246fe987382086a445f7f096c"
+    "playerCommonSha256": "2e7b384f9590e6fa3f19b2f93e3826cebf8d399246fe987382086a445f7f096c",
+    "npcParamSha256": "4bfda3f7f3588fc1b3fd5508adcff8dc35537f786bb1dcbc044218eb476c20bf",
+    "buddyParamSha256": "4a90b27fb0ea1df1d858d754a08e768fa7937ee6dd322705dcf008d6ad905a81"
   },
   "native": {
     "revivalCandidate": "3930F0",
@@ -24,6 +26,43 @@
     "growth": "3DB410",
     "fpCap": "6C91F0"
   },
+  "tierRates": [
+    1.0159578323364258,
+    1.0319154262542725,
+    1.0478733777999878,
+    1.0638309717178345,
+    1.0797888040542603,
+    1.095746397972107,
+    1.1117042303085327,
+    1.127661943435669,
+    1.1436197757720947,
+    1.1595776081085205,
+    1.1755352020263672,
+    1.191493034362793,
+    1.2074506282806396,
+    1.223408579826355,
+    1.2393661737442017,
+    1.2553240060806274,
+    1.2712818384170532,
+    1.2872395515441895,
+    1.3031973838806152,
+    1.319154977798462,
+    1.3372403383255005,
+    1.3553260564804077,
+    1.3734114170074463,
+    1.3914968967437744,
+    1.409582257270813,
+    1.4276676177978516,
+    1.4457530975341797,
+    1.4638386964797974,
+    1.481924057006836,
+    1.500009536743164
+  ],
+  "familyNpcIds": [
+    137030000,
+    143400000,
+    149610000
+  ],
   "checks": {
     "growth": [
       {
@@ -27984,6 +28023,2429 @@
           }
         ]
       }
+    ],
+    "npcEligibility": [
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35,
+        "accept": 0,
+        "draws": 1,
+        "requests": 1,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35,
+        "accept": 1,
+        "draws": 1,
+        "requests": 1,
+        "activated": true,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35,
+        "accept": 0,
+        "draws": 1,
+        "requests": 1,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35,
+        "accept": 1,
+        "draws": 1,
+        "requests": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35,
+        "accept": 0,
+        "draws": 1,
+        "requests": 1,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35,
+        "accept": 1,
+        "draws": 1,
+        "requests": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 10110000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35,
+        "accept": 0,
+        "draws": 1,
+        "requests": 1,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35,
+        "accept": 1,
+        "draws": 1,
+        "requests": 1,
+        "activated": true,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35,
+        "accept": 0,
+        "draws": 1,
+        "requests": 1,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35,
+        "accept": 1,
+        "draws": 1,
+        "requests": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35,
+        "accept": 0,
+        "draws": 1,
+        "requests": 1,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35,
+        "accept": 1,
+        "draws": 1,
+        "requests": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40000020,
+        "family": false,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 40200000,
+        "family": false,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35,
+        "accept": 0,
+        "draws": 1,
+        "requests": 1,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35,
+        "accept": 1,
+        "draws": 1,
+        "requests": 1,
+        "activated": true,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": [
+          {
+            "id": 4294967295,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 0,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35,
+        "accept": 0,
+        "draws": 1,
+        "requests": 1,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35,
+        "accept": 1,
+        "draws": 1,
+        "requests": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 1,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35,
+        "accept": 0,
+        "draws": 1,
+        "requests": 1,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35,
+        "accept": 1,
+        "draws": 1,
+        "requests": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 41800000,
+        "family": false,
+        "copies": 3,
+        "eligible": true,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 1,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 137030000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 143400000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 0,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 1,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 0,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "npc": 149610000,
+        "family": true,
+        "copies": 3,
+        "eligible": false,
+        "draw": 35.0001,
+        "accept": 1,
+        "draws": 0,
+        "requests": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      }
+    ],
+    "capacity": [
+      {
+        "slots": 0,
+        "queued": 0,
+        "handles": 0,
+        "draws": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "slots": 0,
+        "queued": 0,
+        "handles": 1,
+        "draws": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "slots": 0,
+        "queued": 0,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 0,
+        "queued": 1,
+        "handles": 0,
+        "draws": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "slots": 0,
+        "queued": 1,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 0,
+        "queued": 1,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 0,
+        "queued": 2,
+        "handles": 0,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 0,
+        "queued": 2,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 0,
+        "queued": 2,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 1,
+        "queued": 0,
+        "handles": 0,
+        "draws": 1,
+        "activated": true,
+        "fp": 1015.9578247070312,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7500501,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": [
+          {
+            "id": 7500501,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "slots": 1,
+        "queued": 0,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 1,
+        "queued": 0,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 1,
+        "queued": 1,
+        "handles": 0,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 1,
+        "queued": 1,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 1,
+        "queued": 1,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 1,
+        "queued": 2,
+        "handles": 0,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 1,
+        "queued": 2,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 1,
+        "queued": 2,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 2,
+        "queued": 0,
+        "handles": 0,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 2,
+        "queued": 0,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 2,
+        "queued": 0,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 2,
+        "queued": 1,
+        "handles": 0,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 2,
+        "queued": 1,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 2,
+        "queued": 1,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 2,
+        "queued": 2,
+        "handles": 0,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 2,
+        "queued": 2,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 2,
+        "queued": 2,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 6,
+        "queued": 0,
+        "handles": 0,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 6,
+        "queued": 0,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 6,
+        "queued": 0,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 6,
+        "queued": 1,
+        "handles": 0,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 6,
+        "queued": 1,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 6,
+        "queued": 1,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 6,
+        "queued": 2,
+        "handles": 0,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 6,
+        "queued": 2,
+        "handles": 1,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      },
+      {
+        "slots": 6,
+        "queued": 2,
+        "handles": 2,
+        "draws": 0,
+        "activated": false,
+        "fp": 1000.0,
+        "nodes": [
+          {
+            "id": 7500500,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "grants": []
+      }
     ]
   },
   "stubs": [
@@ -27996,11 +30458,13 @@
     "519EF0 explicit acceptance of revival request; no world spawning",
     "6AF4F0 RNG owner fixture",
     "732800 absent network peer; 51B920 and 6AF640 notification sinks, no serialization/reload",
+    "Capacity suite supplies explicit slot statuses and container extents; native counts and eligibility execute",
     "E81650 actual pinned PlayerCommon row lookup",
     "EA0CA0 absent auxiliary notification ID mapping after successful insertion",
     "EA17E0 actual SpEffect PARAM lookup",
     "F56200 explicit random draw; native probability comparison, not RNG distribution",
     "F61390 isolated allocator owner",
+    "NPC eligibility suite supplies pinned full NPC rows; basic guard suite supplies explicit flag bytes",
     "actor virtuals +10 player, +590 type 0, +118/+120 false; default +150 false (Revive overrides); explicit local identity and mode",
     "explicit actor positions; native squared-distance comparison against actual PlayerCommon row",
     "explicit local actor virtual +150 predicate for revival candidate tests",
@@ -28008,7 +30472,7 @@
     "synthetic target NPC wrapper; +26A eligibility bit explicit, not an actual NPC row"
   ],
   "openQuestions": [
-    "Complete normal-family summon versus passive-enemy-revival event ownership; candidate gates now execute with explicit scene/RNG/world-acceptance fixtures",
+    "Complete normal-family summon event ownership and spawn lifecycle; family NPC rows fail the passive enemy revival gate",
     "Actual equipment initialization/restore and starting growth tier; raw +40 and +27 are proven counter reference/mode, not a grant in inspected consumers",
     "Actor flag reset, component destruction/recreation, full actor lifecycle",
     "Equipment selection/rebuild, death, expedition transition and save/reload",
