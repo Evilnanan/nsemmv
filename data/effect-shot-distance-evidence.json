@@ -1,0 +1,10364 @@
+{
+  "schema": 1,
+  "exeSha256": "9545e8732919bb6a63904cb73223641b3c4f9a67869be5722612acca413e8b3a",
+  "regulationSha256": "f7c39ad0cad7653530df4c119b96c9b09abc0d38dccf32dd649275a160bf0342",
+  "paramSha256": "07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176",
+  "attachParamSha256": "ae8128ed510a532d0fa7cb56fa9c86e4a44c9d815dd4ee01c05821d5f50a9827",
+  "weaponParamSha256": "28adf74850c88ca0b4bb01f355c4f1f8e1b662a56d77894ae74d591b72c1a0ea",
+  "bulletParamSha256": "ddce4888040a061cf982a237e8f6e3ddce5f2162a238865a072f75d27b5e9d44",
+  "families": {
+    "321000": {
+      "root": 321000,
+      "points": 50,
+      "category": 0
+    },
+    "8340100": {
+      "root": 8340100,
+      "points": 30,
+      "category": 10
+    },
+    "8340101": {
+      "root": 8340101,
+      "points": 40,
+      "category": 10
+    },
+    "8340102": {
+      "root": 8340102,
+      "points": 50,
+      "category": 10
+    }
+  },
+  "checks": {
+    "stacking": [
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": 0.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus": 0.5
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "bonus": 1.5
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "bonus": 0.3999999761581421
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "bonus": 0.8999999761581421
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "bonus": 1.899999976158142
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "bonus": 1.1999999284744263
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "bonus": 1.6999999284744263
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "bonus": 2.700000047683716
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "bonus": 0.29999998211860657
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "bonus": 0.7999999523162842
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "bonus": 1.7999999523162842
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "bonus": 0.699999988079071
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "bonus": 1.1999999284744263
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "bonus": 2.200000047683716
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "bonus": 1.5
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "bonus": 2.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "bonus": 3.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "bonus": 0.8999999761581421
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "bonus": 1.399999976158142
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "bonus": 2.3999998569488525
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "bonus": 1.2999999523162842
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "bonus": 1.7999999523162842
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "bonus": 2.799999952316284
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "bonus": 2.0999999046325684
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "bonus": 2.5999999046325684
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "bonus": 3.5999999046325684
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "bonus": 0.5
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "bonus": 1.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "bonus": 2.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "bonus": 0.8999999761581421
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "bonus": 1.399999976158142
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "bonus": 2.3999998569488525
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "bonus": 1.6999999284744263
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "bonus": 2.200000047683716
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "bonus": 3.1999998092651367
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "bonus": 0.7999999523162842
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "bonus": 1.2999999523162842
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "bonus": 2.299999952316284
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "bonus": 1.1999999284744263
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "bonus": 1.6999999284744263
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "bonus": 2.700000047683716
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "bonus": 2.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "bonus": 2.5
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "bonus": 3.5
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "bonus": 1.399999976158142
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "bonus": 1.899999976158142
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "bonus": 2.8999998569488525
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "bonus": 1.7999999523162842
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "bonus": 2.299999952316284
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "bonus": 3.299999952316284
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "bonus": 2.5999999046325684
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "bonus": 3.0999999046325684
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "bonus": 4.099999904632568
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "bonus": 0.5
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "bonus": 1.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "bonus": 2.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "bonus": 0.8999999761581421
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "bonus": 1.399999976158142
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "bonus": 2.3999998569488525
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "bonus": 1.6999999284744263
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "bonus": 2.200000047683716
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "bonus": 3.1999998092651367
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "bonus": 0.7999999523162842
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "bonus": 1.2999999523162842
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "bonus": 2.299999952316284
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "bonus": 1.1999999284744263
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "bonus": 1.6999999284744263
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "bonus": 2.700000047683716
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "bonus": 2.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "bonus": 2.5
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "bonus": 3.5
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "bonus": 1.399999976158142
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "bonus": 1.899999976158142
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "bonus": 2.8999998569488525
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "bonus": 1.7999999523162842
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "bonus": 2.299999952316284
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "bonus": 3.299999952316284
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "bonus": 2.5999999046325684
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "bonus": 3.0999999046325684
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "bonus": 4.099999904632568
+      }
+    ],
+    "distance": [
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 7.199999809265137
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 30.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 35.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 40.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 10.199999809265137
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 30.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 13.19999885559082
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 45.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 52.5
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 60.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 16.19999885559082
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 45.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 30.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 30.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 25.19999885559082
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 75.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 87.5
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 100.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 28.19999885559082
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 75.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 16.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 16.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 11.999999046325684
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 42.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 49.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 56.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 15.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 42.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 57.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 66.5
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 76.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 21.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 57.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 34.80000305175781
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 34.80000305175781
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 30.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 87.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 101.5
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 116.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 33.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 87.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 26.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 26.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 65.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 76.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 87.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 24.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 65.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 94.49999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 107.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 30.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 44.400001525878906
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 44.400001525878906
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 111.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 129.5
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 148.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 42.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 111.0
+      },
+      {
+        "counts": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 15.59999942779541
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 15.59999942779541
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 10.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 39.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 45.5
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 52.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 13.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 39.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 16.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 63.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 19.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 28.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 98.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 112.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 31.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 20.400001525878906
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 20.400001525878906
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 15.59999942779541
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 51.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 59.5
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 68.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 18.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 51.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 26.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 26.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 65.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 76.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 87.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 24.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 65.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 38.400001525878906
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 38.400001525878906
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 112.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 128.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 36.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 30.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 30.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 25.19999885559082
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 75.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 87.5
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 100.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 28.19999885559082
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 75.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 31.19999885559082
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 105.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 120.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 34.19999694824219
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 48.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 48.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 43.19999694824219
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 120.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 140.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 160.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 46.19999694824219
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 120.0
+      },
+      {
+        "counts": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 57.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 66.5
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 76.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 21.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 57.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 24.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 27.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 40.79999923706055
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 40.79999923706055
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 35.999996185302734
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 101.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 118.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 136.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 38.999996185302734
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 101.99999237060547
+      },
+      {
+        "counts": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 69.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 80.5
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 92.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 25.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 69.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 28.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 98.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 112.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 31.799999237060547
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 45.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 45.599998474121094
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 40.79999923706055
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 114.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 133.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 152.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 43.79999923706055
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 114.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          1,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 37.19999694824219
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 37.19999694824219
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 93.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 108.5
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 124.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 35.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 93.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 43.19999694824219
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 43.19999694824219
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 38.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 108.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 126.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 144.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 41.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 108.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 55.19999694824219
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 55.19999694824219
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 50.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 138.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 161.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 184.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 53.39999771118164
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 138.0
+      },
+      {
+        "counts": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 13.19999885559082
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 45.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 52.5
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 60.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 16.19999885559082
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 45.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 24.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 24.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 19.19999885559082
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 60.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 70.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 80.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 22.19999885559082
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 60.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 31.19999885559082
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 105.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 120.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 34.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 57.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 66.5
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 76.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 21.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 57.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 24.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 27.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 40.79999923706055
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 40.79999923706055
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 35.999996185302734
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 101.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 118.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 136.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 38.999996185302734
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 101.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 94.49999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 107.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 30.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 38.400001525878906
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 38.400001525878906
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 112.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 128.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 36.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 50.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 50.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 45.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 125.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 147.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 168.0
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 48.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 125.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 16.799999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 63.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 19.799999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 69.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 80.5
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 92.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 25.799999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 69.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 34.79999923706055
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 99.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 115.5
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 132.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 37.79999923706055
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 99.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 26.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 26.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 65.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 76.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 87.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 24.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 65.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 94.49999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 107.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 30.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 44.400001525878906
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 44.400001525878906
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 111.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 129.5
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 148.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 42.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 111.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 31.19999885559082
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 105.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 120.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 34.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 42.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 42.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 37.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 105.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 122.5
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 140.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 40.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 105.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 49.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 135.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 157.5
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 180.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 52.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 135.0
+      },
+      {
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 24.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 27.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 34.80000305175781
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 34.80000305175781
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 30.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 87.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 101.5
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 116.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 33.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 87.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 46.79999923706055
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 46.79999923706055
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 41.999996185302734
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 116.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 136.5
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 156.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 44.999996185302734
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 116.99999237060547
+      },
+      {
+        "counts": [
+          1,
+          3,
+          0,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 28.799999237060547
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 98.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 112.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 31.799999237060547
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 34.79999923706055
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 99.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 115.5
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 132.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 37.79999923706055
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 99.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 51.60000228881836
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 51.60000228881836
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 46.79999923706055
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 129.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 150.5
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 172.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 49.80000305175781
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 129.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 43.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 43.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 38.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 108.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 126.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 144.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 41.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 108.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 49.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 49.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 44.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 123.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 143.5
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 164.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 47.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 123.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 61.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 61.19999694824219
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 56.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 153.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 178.5
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 204.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 59.39999771118164
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 153.0
+      },
+      {
+        "counts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 13.19999885559082
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 45.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 52.5
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 60.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 16.19999885559082
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 45.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 24.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 24.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 19.19999885559082
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 60.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 70.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 80.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 22.19999885559082
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 60.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 31.19999885559082
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 105.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 120.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 34.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 18.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 57.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 66.5
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 76.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 21.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 57.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 24.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 27.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 40.79999923706055
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 40.79999923706055
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 35.999996185302734
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 101.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 118.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 136.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 38.999996185302734
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 101.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 94.49999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 107.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 30.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 38.400001525878906
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 38.400001525878906
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 112.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 128.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 36.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 50.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 50.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 45.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 125.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 147.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 168.0
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 48.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 125.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          0,
+          3,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 16.799999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 63.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 19.799999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 22.799999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 69.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 80.5
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 92.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 25.799999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 69.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 34.79999923706055
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 99.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 115.5
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 132.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 37.79999923706055
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 99.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 26.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 26.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 21.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 65.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 76.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 87.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 24.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 65.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 32.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 27.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 94.49999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 107.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 30.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 80.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 44.400001525878906
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 44.400001525878906
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 111.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 129.5
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 148.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 42.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 111.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 36.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 31.19999885559082
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 105.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 120.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 34.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 90.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 42.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 42.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 37.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 105.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 122.5
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 140.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 40.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 105.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 54.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 49.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 135.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 157.5
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 180.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 52.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 135.0
+      },
+      {
+        "counts": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 28.80000114440918
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 24.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 96.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 27.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 72.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 34.80000305175781
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 34.80000305175781
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 30.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 87.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 101.5
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 116.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 33.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 87.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 46.79999923706055
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 46.79999923706055
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 41.999996185302734
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 116.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 136.5
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 156.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 44.999996185302734
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 116.99999237060547
+      },
+      {
+        "counts": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 33.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 28.799999237060547
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 98.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 112.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 31.799999237060547
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 84.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 39.599998474121094
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 34.79999923706055
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 99.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 115.5
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 132.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 37.79999923706055
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 99.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 51.60000228881836
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 51.60000228881836
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 46.79999923706055
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 129.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 150.5
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 172.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 49.80000305175781
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 129.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 43.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 43.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 38.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 108.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 126.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 144.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 41.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 108.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 49.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 49.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 44.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 123.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 143.5
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 164.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 47.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 123.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 61.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 61.19999694824219
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": -40,
+        "distance": 56.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 153.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "base": 35,
+        "weaponPoints": 0,
+        "distance": 178.5
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "base": 40,
+        "weaponPoints": 0,
+        "distance": 204.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "base": 12,
+        "weaponPoints": -15,
+        "distance": 59.39999771118164
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "base": 30,
+        "weaponPoints": 0,
+        "distance": 153.0
+      },
+      {
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weapon": -1,
+        "bullet": 20000000,
+        "base": 12,
+        "weaponPoints": 0,
+        "distance": 12.0
+      }
+    ],
+    "removal": [
+      {
+        "root": 321000,
+        "copies": 1,
+        "before": 18.0,
+        "after": 12.0
+      },
+      {
+        "root": 321000,
+        "copies": 3,
+        "before": 18.0,
+        "after": 12.0
+      },
+      {
+        "root": 8340100,
+        "copies": 1,
+        "before": 15.59999942779541,
+        "after": 12.0
+      },
+      {
+        "root": 8340100,
+        "copies": 3,
+        "before": 22.799999237060547,
+        "after": 12.0
+      },
+      {
+        "root": 8340101,
+        "copies": 1,
+        "before": 16.799999237060547,
+        "after": 12.0
+      },
+      {
+        "root": 8340101,
+        "copies": 3,
+        "before": 26.39999771118164,
+        "after": 12.0
+      },
+      {
+        "root": 8340102,
+        "copies": 1,
+        "before": 18.0,
+        "after": 12.0
+      },
+      {
+        "root": 8340102,
+        "copies": 3,
+        "before": 30.0,
+        "after": 12.0
+      }
+    ],
+    "noOwner": [
+      {
+        "weapon": 40000000,
+        "bullet": 20000000,
+        "distance": 12.0
+      },
+      {
+        "weapon": 41000000,
+        "bullet": 20010000,
+        "distance": 12.0
+      },
+      {
+        "weapon": 40500000,
+        "bullet": 20000000,
+        "distance": 12.0
+      },
+      {
+        "weapon": 42000000,
+        "bullet": 20005000,
+        "distance": 30.0
+      },
+      {
+        "weapon": 42000000,
+        "bullet": 20100000,
+        "distance": 35.0
+      },
+      {
+        "weapon": 43000000,
+        "bullet": 20007000,
+        "distance": 40.0
+      },
+      {
+        "weapon": 99050000,
+        "bullet": 20008000,
+        "distance": 12.0
+      },
+      {
+        "weapon": 44000000,
+        "bullet": 20009000,
+        "distance": 30.0
+      },
+      {
+        "weapon": -1,
+        "bullet": 20000000,
+        "distance": 12.0
+      }
+    ]
+  },
+  "gameplayVerified": false,
+  "native": {
+    "sum": "5065C0",
+    "distance": "E875A0",
+    "noOwner": "E876C0",
+    "packetBlocks": [
+      {
+        "start": "3406BB",
+        "end": "3406C4",
+        "sha256": "7d66c4ccd21ce2020e7ae20e97b180514a67171ff3cebab1c11fe528c5523fdb"
+      },
+      {
+        "start": "3407C8",
+        "end": "3407EF",
+        "sha256": "d3de17a8a410fcf89b8acd617904a30212046909ca55443d6188a7baea2f5ba8"
+      }
+    ]
+  },
+  "stubs": [
+    "214E8D0 isolated 0x88-byte allocation; native constructor and insertion",
+    "EA17E0 actual SpEffect PARAM lookup",
+    "Explicit weapon, projectile and owner pointers and raw weapon lookup.",
+    "The weapon-associated path writes the distance into the projectile packet. Full flight and hit processing are outside this probe."
+  ]
+}

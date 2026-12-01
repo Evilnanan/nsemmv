@@ -76,6 +76,15 @@ test("dictionary works without a save, preserves distinct variants and exposes n
   await expect(detail).toContainText("此效果持续 45 秒");
   await expect(detail).toContainText("失乡骑士");
   await backToList(page, isMobile);
+  await search.fill("降低射击时，伤害随距离递减的影响");
+  await page.locator('[data-effect-id="321000"]').click();
+  await expect(detail).toContainText("衰减起始距离修正");
+  await expect(detail.locator(".effect-detail-rules dd")).toHaveText("不可叠加");
+  await backToList(page, isMobile);
+  await page.locator('[data-effect-id="8340102"]').click();
+  await expect(detail).toContainText("+50%");
+  await expect(detail.locator(".effect-detail-rules dd")).toHaveText("可叠加");
+  await backToList(page, isMobile);
   await search.fill("310000");
   await expect(page.locator('[data-effect-id="310000"]')).toBeVisible();
   await page.getByLabel("词典分类").selectOption("30020");

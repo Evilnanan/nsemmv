@@ -1466,6 +1466,19 @@ describe("MMV effect details", () => {
     }]);
   });
 
+  it("shows the transition distance and distinguishes identically named shot effects", () => {
+    expect(research.shotDistanceEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-shot-distance-evidence.json", import.meta.url)),
+    ).digest("hex"));
+    for (const [id, rate] of [[321000, "+50%"], [8340100, "+30%"], [8340101, "+40%"], [8340102, "+50%"]] as const) {
+      const detail = effectDetail(id)!;
+      expect(detail.stacking).toBe(id === 321000 ? "不可叠加" : "可叠加");
+      expect(detail.blocks).toMatchObject([{
+        phase: "射击时", values: [["衰减起始距离修正", rate]], duration: null, interval: null,
+      }]);
+    }
+  });
+
   it("multiplies team rune bonuses and replaces old equipment effects on rebuild", () => {
     expect(teamRunes.gameplayVerified).toBe(false);
     expect(research.teamRunesEvidenceSha256).toBe(createHash("sha256").update(
