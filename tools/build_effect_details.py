@@ -733,6 +733,15 @@ if not args.extract_only:
     assert mixed_lightning['coreEvidenceSha256'] == hashlib.sha256(mixed_magic_path.read_bytes()).hexdigest()
     assert (mixed_lightning['magic'], mixed_lightning['baseline'], mixed_lightning['marker'], mixed_lightning['emission']) == (8002, 1800200, 7034202, 7034203)
     assert {k: len(v) for k, v in mixed_lightning['checks'].items()} == dict(launch=36, repeat=54, attack=14, contact=10)
+random_attack_defense_path = ROOT / 'data/effect-random-attack-defense-evidence.json'
+random_attack_defense = json.loads(random_attack_defense_path.read_text())
+if not args.extract_only:
+    assert random_attack_defense['schema'] == 1 and random_attack_defense['regulationSha256'] == catalog['regulationSha256']
+    assert random_attack_defense['exeSha256'] == evidence['exeSha256'] and not random_attack_defense['gameplayVerified']
+    assert random_attack_defense['paramSha256'] == evidence['paramSha256']
+    assert random_attack_defense['projectileEvidenceSha256'] == hashlib.sha256(mixed_fields_path.read_bytes()).hexdigest()
+    assert (random_attack_defense['effect'], random_attack_defense['roots'], random_attack_defense['pulse']) == (7006503, [7006501, 7006502, 7006503], 7006504)
+    assert {k: len(v) for k, v in random_attack_defense['checks'].items()} == dict(attack=234, disabled=8, projectile=12, timing=9)
 revenant_self_path = ROOT / 'data/effect-revenant-self-evidence.json'
 revenant_self = json.loads(revenant_self_path.read_text())
 if not args.extract_only:
@@ -1598,6 +1607,7 @@ STACKING_RULES = {
     'mixed-magic': ('不可叠加', '重复装备（含两个同名版本）不叠加增伤和耗蓝增幅，也不会重复触发雷步落雷', ['mixed-magic', 'mixed-magic-defense', 'mixed-magic-parry', 'mixed-magic-fields', 'mixed-magic-lightning']),
     'revenant-self': ('不可叠加', '重复装备不增强效果；多名家人同时出战时，可同时获得各自增益', ['revenant-self']),
     'random-enchant': ('不可叠加', '重复装备不增强附魔；同一只手再次触发会替换原随机附魔并刷新持续时间', ['random-enchant']),
+    'random-attack-defense': ('不可叠加', '重复装备不会增加抽签次数或改变承伤切换节奏', ['random-attack-defense']),
     'critical-normal': ('可叠加', '普通版重复装备时倍率相乘；两条合计 +39.24%', ['critical-attack']),
     'critical-shop': ('可叠加', '商店版＋１重复装备时倍率相乘；可与普通版、非商店版＋１叠加', ['critical-attack']),
     'critical-plus': ('不同等级可叠加', '＋１版只生效一条；可与普通版倍率相乘', ['critical-attack']),
@@ -3235,6 +3245,24 @@ for id, effect in source['effects'].items():
         rule = 'mixed-magic'
     if id == '6840200':
         assert roots[0]['ultimateArtGaugeRate'] == roots[0]['ultimateArtGaugeChargeRate'] == 0.85
+    if id == '7006503':
+        assert list(effect['roots'].values()) == random_attack_defense['roots']
+        low_roll, high_roll, incoming_cycle = (source['spells'][str(root)] for root in random_attack_defense['roots'])
+        pulse_id = random_attack_defense['pulse']
+        incoming_pulse = source['spells'][str(pulse_id)]
+        assert (low_roll['physicsAttackRate'], high_roll['physicsAttackRate']) == (.25, 2)
+        assert (incoming_cycle['neutralDamageCutRate'], incoming_pulse['neutralDamageCutRate']) == (2, .25)
+        pulse_period, pulse_duration = (random_attack_defense[key] for key in ('period', 'pulseDuration'))
+        assert (incoming_cycle['motionInterval'], incoming_pulse['effectEndurance']) == (pulse_period, pulse_duration)
+        blocks = [
+            dict(source=7006501, branches=[7006502], phase='生成攻击时', linked=False,
+                 values=[['攻击倍率', '-50% 或 +100%（各约 50%）']],
+                 scope=[], restrictions=[], duration=None, interval=None),
+            dict(source=7006503, branches=[pulse_id], phase='周期切换', linked=False,
+                 values=[['承伤倍率', '-50% 或 +100%']], scope=[], restrictions=[], duration=None, interval=None),
+        ]
+        notes.append(f'承伤约每 {num(pulse_period)} 秒进入一次降低阶段，持续约 {num(pulse_duration)} 秒。')
+        rule = 'random-attack-defense'
     if id in {str(i) for i in range(6820000, 6820700, 100)}:
         measured = next(r for r in evidence['damageStatus'] if r['root'] == int(id) and 'amount' in r)
         root, bridge, child = (measured[k] for k in ('root', 'bridge', 'child'))
@@ -3284,6 +3312,8 @@ for id in sorted(source['effects'], key=int):
         questions.append('目录引用的 SpEffect 行在当前参数中不存在：' + ', '.join(map(str, missing_roots)))
     if rules[id] == 'unknown':
         questions.append('跨遗物同版／异版的覆盖、叠加与上限')
+    if rules[id] == 'random-attack-defense':
+        questions.append('完整多段攻击／弹体派生何时重建攻击数据、特殊伤害入口、实际受击调度与多人同步')
     if 2123 in states:
         refs.append('hero')
     if any(str(b['source']) in evidence['recoveryTiming'] for b in detail['blocks']):
@@ -3294,7 +3324,7 @@ for id in sorted(source['effects'], key=int):
         questions.append('原生效果列表顺序与预设／装备加载顺序的对应、完整出击／重载队列、角色可获得武器与实际施法资格、DLL 运行时改写及多人同步' if rules[id] == 'starting-replacement' else '多个出击替换词条的优先顺序、角色限制')
     if rules[id] == 'kill':
         questions.append('敌人分类标记的具体对象、共享奖励及重载路径')
-    elif rules[id] not in ('mixed-magic', 'revenant-self', 'random-enchant', 'team-runes', 'revenant-allies', 'low-hp-team-recovery', 'team-kill-heal', 'team-stamina', 'madness-fp', 'nearby-poison-attack', 'nearby-rot-recovery', 'nearby-ailment-attack', 'knockback-protection', 'ironeye-melee-growth', 'scholar-sample', 'counter-recovery', 'damage-rot', 'damage-attack', 'undertaker-charged', 'scholar-fp-cost', 'spell-duration-single', 'spell-duration-repeat', 'undertaker-combo', 'hit-stamina', 'low-hp-defense', 'low-hp-defense-single', 'target-ailment', 'target-ailment-special', 'dodge-curse-immediate', 'dodge-curse-counter', 'dying-curse', 'low-health-ailment', 'flask-curse-damage', 'flask-curse-madness', 'rune-rate', 'rune-rate-single', 'grease-melee', 'grease-physical', 'grease-extension', 'scholar-shockwave', 'guard-poise', 'guard-stamina', 'guard-stamina-single', 'critical-normal', 'critical-plus', 'critical-shop', 'role-repeat', 'guardian-recovery', 'guardian-skill', 'guardian-protection', 'executor-blade', 'undertaker-prayer', 'executor-recovery', 'executor-tenacity', 'duchess-evasion', 'guardian-duration', 'recluse-mark', 'ironeye-mark', 'duchess-restage', 'recluse-absorption', 'raider-debuff', 'ironeye-poison', 'wylder-bleed', 'duchess-poise', 'duchess-ultimate', 'guardian-shockwave', 'successive-recovery', 'successive-attack', 'scholar-tether', 'scholar-ailment', 'wylder-flame', 'revenant-enchant', 'revenant-family', 'guardian-halberd', 'wylder-followup', 'duchess-dagger', 'item-sharing', 'guard-aggro', 'ironeye-ultimate', 'revenant-ghostflame', 'scholar-feint', 'duchess-stealth', 'frost-stealth', 'ailment-growth', 'attack-nullify', 'rally-recovery', 'rally-blessing', 'flask-sharing', 'gradual-flask', 'raider-skill', 'raider-growth', 'guardian-ultimate', 'undertaker-contact', 'undertaker-reset', 'starting-weapon', 'weapon-recovery', 'recluse-bleed', 'revenant-sacrifice', 'gesture-madness') and any(s not in (0, 71, 2100, 2102, 2105, 2122, 2123, 2128) for s in states):
+    elif rules[id] not in ('mixed-magic', 'revenant-self', 'random-enchant', 'random-attack-defense', 'team-runes', 'revenant-allies', 'low-hp-team-recovery', 'team-kill-heal', 'team-stamina', 'madness-fp', 'nearby-poison-attack', 'nearby-rot-recovery', 'nearby-ailment-attack', 'knockback-protection', 'ironeye-melee-growth', 'scholar-sample', 'counter-recovery', 'damage-rot', 'damage-attack', 'undertaker-charged', 'scholar-fp-cost', 'spell-duration-single', 'spell-duration-repeat', 'undertaker-combo', 'hit-stamina', 'low-hp-defense', 'low-hp-defense-single', 'target-ailment', 'target-ailment-special', 'dodge-curse-immediate', 'dodge-curse-counter', 'dying-curse', 'low-health-ailment', 'flask-curse-damage', 'flask-curse-madness', 'rune-rate', 'rune-rate-single', 'grease-melee', 'grease-physical', 'grease-extension', 'scholar-shockwave', 'guard-poise', 'guard-stamina', 'guard-stamina-single', 'critical-normal', 'critical-plus', 'critical-shop', 'role-repeat', 'guardian-recovery', 'guardian-skill', 'guardian-protection', 'executor-blade', 'undertaker-prayer', 'executor-recovery', 'executor-tenacity', 'duchess-evasion', 'guardian-duration', 'recluse-mark', 'ironeye-mark', 'duchess-restage', 'recluse-absorption', 'raider-debuff', 'ironeye-poison', 'wylder-bleed', 'duchess-poise', 'duchess-ultimate', 'guardian-shockwave', 'successive-recovery', 'successive-attack', 'scholar-tether', 'scholar-ailment', 'wylder-flame', 'revenant-enchant', 'revenant-family', 'guardian-halberd', 'wylder-followup', 'duchess-dagger', 'item-sharing', 'guard-aggro', 'ironeye-ultimate', 'revenant-ghostflame', 'scholar-feint', 'duchess-stealth', 'frost-stealth', 'ailment-growth', 'attack-nullify', 'rally-recovery', 'rally-blessing', 'flask-sharing', 'gradual-flask', 'raider-skill', 'raider-growth', 'guardian-ultimate', 'undertaker-contact', 'undertaker-reset', 'starting-weapon', 'weapon-recovery', 'recluse-bleed', 'revenant-sacrifice', 'gesture-madness') and any(s not in (0, 71, 2100, 2102, 2105, 2122, 2123, 2128) for s in states):
         questions.append('stateInfo 分派、触发资格、次数、目标及隐藏效果链')
     if rules[id] not in ('mixed-magic', 'revenant-self', 'random-enchant', 'team-runes', 'revenant-allies', 'low-hp-team-recovery', 'team-kill-heal', 'team-stamina', 'madness-fp', 'nearby-poison-attack', 'nearby-rot-recovery', 'nearby-ailment-attack', 'knockback-protection', 'ironeye-melee-growth', 'scholar-sample', 'counter-recovery', 'damage-rot', 'damage-attack', 'undertaker-charged', 'scholar-fp-cost', 'spell-duration-single', 'spell-duration-repeat', 'undertaker-combo', 'hit-stamina', 'low-hp-defense', 'low-hp-defense-single', 'target-ailment', 'target-ailment-special', 'dodge-curse-immediate', 'dodge-curse-counter', 'dying-curse', 'low-health-ailment', 'flask-curse-damage', 'flask-curse-madness', 'rune-rate', 'rune-rate-single', 'grease-melee', 'grease-physical', 'grease-extension', 'scholar-shockwave', 'guard-poise', 'role-repeat', 'guardian-recovery', 'guardian-skill', 'guardian-protection', 'executor-blade', 'undertaker-prayer', 'executor-recovery', 'executor-tenacity', 'duchess-evasion', 'guardian-duration', 'recluse-mark', 'ironeye-mark', 'duchess-restage', 'recluse-absorption', 'raider-debuff', 'ironeye-poison', 'wylder-bleed', 'duchess-poise', 'duchess-ultimate', 'guardian-shockwave', 'successive-recovery', 'successive-attack', 'scholar-tether', 'scholar-ailment', 'wylder-flame', 'revenant-enchant', 'revenant-family', 'guardian-halberd', 'wylder-followup', 'duchess-dagger', 'item-sharing', 'guard-aggro', 'ironeye-ultimate', 'revenant-ghostflame', 'scholar-feint', 'duchess-stealth', 'frost-stealth', 'ailment-growth', 'attack-nullify', 'rally-recovery', 'rally-blessing', 'flask-sharing', 'gradual-flask', 'raider-skill', 'raider-growth', 'guardian-ultimate', 'undertaker-contact', 'undertaker-reset', 'starting-weapon', 'weapon-recovery', 'recluse-bleed', 'revenant-sacrifice', 'gesture-madness') and any(b['linked'] for b in detail['blocks']):
         questions.append('关联分支的实际触发顺序、重复通知与刷新行为')
@@ -3572,6 +3602,7 @@ research['hitStaminaEvidenceSha256'] = hashlib.sha256(hit_stamina_path.read_byte
 research['spellDurationEvidenceSha256'] = hashlib.sha256(spell_duration_path.read_bytes()).hexdigest()
 research['ironeyeObservationEvidenceSha256'] = hashlib.sha256(observation_path.read_bytes()).hexdigest()
 research['mixedMagicLightningEvidenceSha256'] = hashlib.sha256(mixed_lightning_path.read_bytes()).hexdigest()
+research['randomAttackDefenseEvidenceSha256'] = hashlib.sha256(random_attack_defense_path.read_bytes()).hexdigest()
 research['mixedMagicFieldsEvidenceSha256'] = hashlib.sha256(mixed_fields_path.read_bytes()).hexdigest()
 research['mixedMagicParryEvidenceSha256'] = hashlib.sha256(mixed_parry_path.read_bytes()).hexdigest()
 research['mixedMagicDefenseEvidenceSha256'] = hashlib.sha256(mixed_defense_path.read_bytes()).hexdigest()

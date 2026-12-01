@@ -1,0 +1,5673 @@
+{
+  "schema": 1,
+  "effect": 7006503,
+  "roots": [
+    7006501,
+    7006502,
+    7006503
+  ],
+  "pulse": 7006504,
+  "period": 0.2,
+  "pulseDuration": 0.09,
+  "exeSha256": "9545e8732919bb6a63904cb73223641b3c4f9a67869be5722612acca413e8b3a",
+  "regulationSha256": "f7c39ad0cad7653530df4c119b96c9b09abc0d38dccf32dd649275a160bf0342",
+  "paramSha256": "07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176",
+  "paramHashes": {
+    "AttachEffectParam": "ae8128ed510a532d0fa7cb56fa9c86e4a44c9d815dd4ee01c05821d5f50a9827",
+    "AtkParam_Pc": "1ec1893420053cbfb06e3efb269ade4ba9d6a617d1d3dbb370e837847be05676",
+    "BehaviorParam_PC": "f8fa3fd27cb98d45a3e24c69d71d8751df9202e6e379dc34fd77d4ef2e1240bb",
+    "Bullet": "ddce4888040a061cf982a237e8f6e3ddce5f2162a238865a072f75d27b5e9d44",
+    "Magic": "17742eeafe4fade863f3a7ee5f7ff483bd4897f765802fe4a1954dfa8107b63e"
+  },
+  "projectileEvidenceSha256": "353c6c49bfdaee476d4b149222a2d9f65a99c537f5fbada8352e9192900b5c66",
+  "checks": {
+    "attack": [
+      {
+        "kind": 0,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 0,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 0,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 0,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 0,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 0,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 0,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 0,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 1,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 1,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 1,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 1,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 1,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 1,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 1,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 2,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 2,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 2,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 2,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 2,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 2,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 2,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 3,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 3,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 3,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 3,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 3,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 3,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 3,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 4,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 4,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 4,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 4,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 4,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 4,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 4,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 5,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 5,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 5,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 5,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 5,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 5,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 5,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 6,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 6,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 6,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 6,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 6,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 6,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 6,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 7,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 7,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 7,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 7,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 7,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 7,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 7,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 8,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 8,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 8,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 8,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 8,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 8,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 8,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 9,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 9,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 9,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 9,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 9,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 9,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 9,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 10,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 10,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 10,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 10,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 10,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 10,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 10,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 11,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 11,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 11,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 11,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 11,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 11,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 11,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 0,
+        "raw": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 12,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 12,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 12,
+        "copies": 0,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 12,
+        "copies": 0,
+        "raw": 150,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 12,
+        "copies": 0,
+        "raw": 4294967295,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "kind": 12,
+        "copies": 1,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 1,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 1,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 1,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 3,
+        "raw": 0,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ],
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 3,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            99
+          ],
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 3,
+        "raw": 150,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "kind": 12,
+        "copies": 3,
+        "raw": 4294967295,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            95
+          ],
+          [
+            7006502,
+            95
+          ]
+        ]
+      }
+    ],
+    "disabled": [
+      {
+        "effect": 7006501,
+        "raw": 0,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006502,
+            0
+          ]
+        ]
+      },
+      {
+        "effect": 7006501,
+        "raw": 49,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "effect": 7006501,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "effect": 7006501,
+        "raw": 99,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006502,
+            99
+          ]
+        ]
+      },
+      {
+        "effect": 7006502,
+        "raw": 0,
+        "rates": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            0
+          ]
+        ]
+      },
+      {
+        "effect": 7006502,
+        "raw": 49,
+        "rates": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ]
+        ]
+      },
+      {
+        "effect": 7006502,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": [
+          [
+            7006501,
+            50
+          ]
+        ]
+      },
+      {
+        "effect": 7006502,
+        "raw": 99,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": [
+          [
+            7006501,
+            99
+          ]
+        ]
+      }
+    ],
+    "projectile": [
+      {
+        "magic": false,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "magic": false,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "magic": false,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "magic": false,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "magic": false,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "magic": false,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "magic": true,
+        "copies": 0,
+        "raw": 49,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "magic": true,
+        "copies": 0,
+        "raw": 50,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "randomApplied": false,
+        "draws": []
+      },
+      {
+        "magic": true,
+        "copies": 1,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "magic": true,
+        "copies": 1,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      },
+      {
+        "magic": true,
+        "copies": 3,
+        "raw": 49,
+        "rates": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            49
+          ],
+          [
+            7006502,
+            49
+          ]
+        ]
+      },
+      {
+        "magic": true,
+        "copies": 3,
+        "raw": 50,
+        "rates": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "randomApplied": true,
+        "draws": [
+          [
+            7006501,
+            50
+          ],
+          [
+            7006502,
+            50
+          ]
+        ]
+      }
+    ],
+    "timing": [
+      {
+        "fps": 30,
+        "copies": 0,
+        "transitions": [
+          {
+            "frame": 0,
+            "rate": 1
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "transitions": [
+          {
+            "frame": 0,
+            "rate": 2
+          },
+          {
+            "frame": 1,
+            "rate": 0.5
+          },
+          {
+            "frame": 5,
+            "rate": 2
+          },
+          {
+            "frame": 8,
+            "rate": 0.5
+          },
+          {
+            "frame": 12,
+            "rate": 2
+          },
+          {
+            "frame": 14,
+            "rate": 0.5
+          },
+          {
+            "frame": 18,
+            "rate": 2
+          },
+          {
+            "frame": 20,
+            "rate": 0.5
+          },
+          {
+            "frame": 24,
+            "rate": 2
+          },
+          {
+            "frame": 26,
+            "rate": 0.5
+          },
+          {
+            "frame": 30,
+            "rate": 2
+          },
+          {
+            "frame": 32,
+            "rate": 0.5
+          },
+          {
+            "frame": 36,
+            "rate": 2
+          },
+          {
+            "frame": 38,
+            "rate": 0.5
+          },
+          {
+            "frame": 42,
+            "rate": 2
+          },
+          {
+            "frame": 44,
+            "rate": 0.5
+          },
+          {
+            "frame": 48,
+            "rate": 2
+          },
+          {
+            "frame": 50,
+            "rate": 0.5
+          },
+          {
+            "frame": 54,
+            "rate": 2
+          },
+          {
+            "frame": 56,
+            "rate": 0.5
+          }
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "transitions": [
+          {
+            "frame": 0,
+            "rate": 2
+          },
+          {
+            "frame": 1,
+            "rate": 0.5
+          },
+          {
+            "frame": 5,
+            "rate": 2
+          },
+          {
+            "frame": 8,
+            "rate": 0.5
+          },
+          {
+            "frame": 12,
+            "rate": 2
+          },
+          {
+            "frame": 14,
+            "rate": 0.5
+          },
+          {
+            "frame": 18,
+            "rate": 2
+          },
+          {
+            "frame": 20,
+            "rate": 0.5
+          },
+          {
+            "frame": 24,
+            "rate": 2
+          },
+          {
+            "frame": 26,
+            "rate": 0.5
+          },
+          {
+            "frame": 30,
+            "rate": 2
+          },
+          {
+            "frame": 32,
+            "rate": 0.5
+          },
+          {
+            "frame": 36,
+            "rate": 2
+          },
+          {
+            "frame": 38,
+            "rate": 0.5
+          },
+          {
+            "frame": 42,
+            "rate": 2
+          },
+          {
+            "frame": 44,
+            "rate": 0.5
+          },
+          {
+            "frame": 48,
+            "rate": 2
+          },
+          {
+            "frame": 50,
+            "rate": 0.5
+          },
+          {
+            "frame": 54,
+            "rate": 2
+          },
+          {
+            "frame": 56,
+            "rate": 0.5
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "transitions": [
+          {
+            "frame": 0,
+            "rate": 1
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "transitions": [
+          {
+            "frame": 0,
+            "rate": 2
+          },
+          {
+            "frame": 1,
+            "rate": 0.5
+          },
+          {
+            "frame": 8,
+            "rate": 2
+          },
+          {
+            "frame": 14,
+            "rate": 0.5
+          },
+          {
+            "frame": 21,
+            "rate": 2
+          },
+          {
+            "frame": 26,
+            "rate": 0.5
+          },
+          {
+            "frame": 33,
+            "rate": 2
+          },
+          {
+            "frame": 38,
+            "rate": 0.5
+          },
+          {
+            "frame": 45,
+            "rate": 2
+          },
+          {
+            "frame": 50,
+            "rate": 0.5
+          },
+          {
+            "frame": 57,
+            "rate": 2
+          },
+          {
+            "frame": 62,
+            "rate": 0.5
+          },
+          {
+            "frame": 69,
+            "rate": 2
+          },
+          {
+            "frame": 74,
+            "rate": 0.5
+          },
+          {
+            "frame": 81,
+            "rate": 2
+          },
+          {
+            "frame": 86,
+            "rate": 0.5
+          },
+          {
+            "frame": 93,
+            "rate": 2
+          },
+          {
+            "frame": 98,
+            "rate": 0.5
+          },
+          {
+            "frame": 105,
+            "rate": 2
+          },
+          {
+            "frame": 110,
+            "rate": 0.5
+          },
+          {
+            "frame": 117,
+            "rate": 2
+          }
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "transitions": [
+          {
+            "frame": 0,
+            "rate": 2
+          },
+          {
+            "frame": 1,
+            "rate": 0.5
+          },
+          {
+            "frame": 8,
+            "rate": 2
+          },
+          {
+            "frame": 14,
+            "rate": 0.5
+          },
+          {
+            "frame": 21,
+            "rate": 2
+          },
+          {
+            "frame": 26,
+            "rate": 0.5
+          },
+          {
+            "frame": 33,
+            "rate": 2
+          },
+          {
+            "frame": 38,
+            "rate": 0.5
+          },
+          {
+            "frame": 45,
+            "rate": 2
+          },
+          {
+            "frame": 50,
+            "rate": 0.5
+          },
+          {
+            "frame": 57,
+            "rate": 2
+          },
+          {
+            "frame": 62,
+            "rate": 0.5
+          },
+          {
+            "frame": 69,
+            "rate": 2
+          },
+          {
+            "frame": 74,
+            "rate": 0.5
+          },
+          {
+            "frame": 81,
+            "rate": 2
+          },
+          {
+            "frame": 86,
+            "rate": 0.5
+          },
+          {
+            "frame": 93,
+            "rate": 2
+          },
+          {
+            "frame": 98,
+            "rate": 0.5
+          },
+          {
+            "frame": 105,
+            "rate": 2
+          },
+          {
+            "frame": 110,
+            "rate": 0.5
+          },
+          {
+            "frame": 117,
+            "rate": 2
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "transitions": [
+          {
+            "frame": 0,
+            "rate": 1
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "transitions": [
+          {
+            "frame": 0,
+            "rate": 2
+          },
+          {
+            "frame": 1,
+            "rate": 0.5
+          },
+          {
+            "frame": 13,
+            "rate": 2
+          },
+          {
+            "frame": 25,
+            "rate": 0.5
+          },
+          {
+            "frame": 37,
+            "rate": 2
+          },
+          {
+            "frame": 49,
+            "rate": 0.5
+          },
+          {
+            "frame": 61,
+            "rate": 2
+          },
+          {
+            "frame": 73,
+            "rate": 0.5
+          },
+          {
+            "frame": 85,
+            "rate": 2
+          },
+          {
+            "frame": 97,
+            "rate": 0.5
+          },
+          {
+            "frame": 109,
+            "rate": 2
+          },
+          {
+            "frame": 121,
+            "rate": 0.5
+          },
+          {
+            "frame": 133,
+            "rate": 2
+          },
+          {
+            "frame": 145,
+            "rate": 0.5
+          },
+          {
+            "frame": 157,
+            "rate": 2
+          },
+          {
+            "frame": 169,
+            "rate": 0.5
+          },
+          {
+            "frame": 181,
+            "rate": 2
+          },
+          {
+            "frame": 193,
+            "rate": 0.5
+          },
+          {
+            "frame": 205,
+            "rate": 2
+          },
+          {
+            "frame": 217,
+            "rate": 0.5
+          },
+          {
+            "frame": 229,
+            "rate": 2
+          }
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "transitions": [
+          {
+            "frame": 0,
+            "rate": 2
+          },
+          {
+            "frame": 1,
+            "rate": 0.5
+          },
+          {
+            "frame": 13,
+            "rate": 2
+          },
+          {
+            "frame": 25,
+            "rate": 0.5
+          },
+          {
+            "frame": 37,
+            "rate": 2
+          },
+          {
+            "frame": 49,
+            "rate": 0.5
+          },
+          {
+            "frame": 61,
+            "rate": 2
+          },
+          {
+            "frame": 73,
+            "rate": 0.5
+          },
+          {
+            "frame": 85,
+            "rate": 2
+          },
+          {
+            "frame": 97,
+            "rate": 0.5
+          },
+          {
+            "frame": 109,
+            "rate": 2
+          },
+          {
+            "frame": 121,
+            "rate": 0.5
+          },
+          {
+            "frame": 133,
+            "rate": 2
+          },
+          {
+            "frame": 145,
+            "rate": 0.5
+          },
+          {
+            "frame": 157,
+            "rate": 2
+          },
+          {
+            "frame": 169,
+            "rate": 0.5
+          },
+          {
+            "frame": 181,
+            "rate": 2
+          },
+          {
+            "frame": 193,
+            "rate": 0.5
+          },
+          {
+            "frame": 205,
+            "rate": 2
+          },
+          {
+            "frame": 217,
+            "rate": 0.5
+          },
+          {
+            "frame": 229,
+            "rate": 2
+          }
+        ]
+      }
+    ]
+  },
+  "native": {
+    "grant": "3C7FD0 → 3C80A0 → 3DB410",
+    "effectUpdate": "5057D0 → 50ACD0",
+    "meleePacket": "6D17B0 → 502830 → 504350",
+    "bulletPacket": "340390 / 340530 → 502830 → 504350",
+    "roll": "504350 → F563C0",
+    "incoming": "503800"
+  },
+  "fixtures": [
+    "Local actor, attack and spell parameter lookups, supplied RNG words.",
+    "Projectile request supplied from the pinned field probe; explicit Magic reference is a control.",
+    "No input scheduling, spatial collision, final HP damage, DLC hook or multiplayer execution."
+  ],
+  "gameplayVerified": false
+}

@@ -1,5 +1,6 @@
 import mixedMagicFields from "../../data/effect-mixed-magic-fields-evidence.json";
 import mixedMagicLightning from "../../data/effect-mixed-magic-lightning-evidence.json";
+import randomAttackDefense from "../../data/effect-random-attack-defense-evidence.json";
 import mixedMagicParry from "../../data/effect-mixed-magic-parry-evidence.json";
 import mixedMagicDefense from "../../data/effect-mixed-magic-defense-evidence.json";
 import mixedMagic from "../../data/effect-mixed-magic-evidence.json";
@@ -122,6 +123,33 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 describe("MMV effect details", () => {
+  it("describes independent attack rolls and timed defense phases for the random attack and defense relic", () => {
+    const { attack, projectile, timing } = randomAttackDefense.checks;
+    expect(attack).toHaveLength(234);
+    expect(projectile).toHaveLength(12);
+    for (const row of [...attack, ...projectile]) {
+      const rate = row.copies ? (row.raw % 100 < 50 ? 0.5 : 2) : 1;
+      expect(row.rates).toEqual(Array(5).fill(rate));
+      expect(row.draws).toHaveLength(row.copies ? 2 : 0);
+    }
+    for (const fps of [30, 60, 120]) {
+      const single = timing.find(row => row.fps === fps && row.copies === 1)!;
+      expect(single.transitions.map(row => row.rate)).toEqual(expect.arrayContaining([0.5, 2]));
+      expect(timing.find(row => row.fps === fps && row.copies === 3)?.transitions).toEqual(single.transitions);
+    }
+    const detail = effectDetail(7006503)!;
+    expect(detail.blocks).toMatchObject([
+      { phase: "生成攻击时", values: [["攻击倍率", "-50% 或 +100%（各约 50%）"]], scope: [] },
+      { phase: "周期切换", values: [["承伤倍率", "-50% 或 +100%"]] },
+    ]);
+    expect(detail.notes.join()).toContain("承伤约每 0.2 秒进入一次降低阶段，持续约 0.09 秒");
+    expect(detail.stacking).toBe("不可叠加");
+    expect(research.effects["7006503"].evidence).toContain("random-attack-defense");
+    expect(research.randomAttackDefenseEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-random-attack-defense-evidence.json", import.meta.url)),
+    ).digest("hex"));
+  });
+
   it("describes the three field effects with their own targets, refresh rules and durations", () => {
     for (const id of [7034200, 7034201]) {
       const detail = effectDetail(id)!;
