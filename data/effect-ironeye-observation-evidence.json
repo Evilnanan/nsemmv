@@ -13,7 +13,8 @@
   "paramSha256": "07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176",
   "paramHashes": {
     "AttachEffectParam": "ae8128ed510a532d0fa7cb56fa9c86e4a44c9d815dd4ee01c05821d5f50a9827",
-    "CalcCorrectGraph": "fda4253c4c4d8898378924b72dd817d6ac2eee8ba0e0bda6848fc1803ecbd14b"
+    "CalcCorrectGraph": "fda4253c4c4d8898378924b72dd817d6ac2eee8ba0e0bda6848fc1803ecbd14b",
+    "NpcParam": "4bfda3f7f3588fc1b3fd5508adcff8dc35537f786bb1dcbc044218eb476c20bf"
   },
   "native": {
     "selection": "4FEA30 → E6E150 → E6E3B0",
@@ -26,7 +27,9 @@
     "display": "6C7E40",
     "profileCopy": "2099C0 → 584220 → 501840",
     "dropInput": "56AD70 → 20CE40 → 584480 → 6C7F30",
-    "remove": "504E80"
+    "remove": "504E80",
+    "localDeath": "3DE710 → 668380 → 50A150",
+    "receivedDeath": "51DBE4 → 668380 → 50A150"
   },
   "checks": {
     "selection": [
@@ -2756,6 +2759,1496 @@
           }
         ]
       }
+    ],
+    "localDeath": [
+      {
+        "copies": 0,
+        "present": false,
+        "counted": false,
+        "npc": null,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "counted": false,
+        "npc": 0,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "counted": false,
+        "npc": 1,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "counted": false,
+        "npc": 52402210,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "counted": true,
+        "npc": null,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "counted": true,
+        "npc": 0,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "counted": true,
+        "npc": 1,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "counted": true,
+        "npc": 52402210,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "counted": false,
+        "npc": null,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": true,
+            "special": 0
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "counted": false,
+        "npc": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": true,
+            "special": 0
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "counted": false,
+        "npc": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 100.0,
+            "sourceActor": true,
+            "special": 0
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "counted": false,
+        "npc": 52402210,
+        "entries": [
+          {
+            "player": true,
+            "amount": 60.0,
+            "sourceActor": true,
+            "special": 1
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "counted": true,
+        "npc": null,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "counted": true,
+        "npc": 0,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "counted": true,
+        "npc": 1,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "counted": true,
+        "npc": 52402210,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "counted": false,
+        "npc": null,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "counted": false,
+        "npc": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "counted": false,
+        "npc": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "counted": false,
+        "npc": 52402210,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "counted": true,
+        "npc": null,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "counted": true,
+        "npc": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "counted": true,
+        "npc": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "counted": true,
+        "npc": 52402210,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "counted": false,
+        "npc": null,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": true,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "counted": false,
+        "npc": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": true,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "counted": false,
+        "npc": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 100.0,
+            "sourceActor": true,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "counted": false,
+        "npc": 52402210,
+        "entries": [
+          {
+            "player": true,
+            "amount": 60.0,
+            "sourceActor": true,
+            "special": 1
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "counted": true,
+        "npc": null,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "counted": true,
+        "npc": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "counted": true,
+        "npc": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "counted": true,
+        "npc": 52402210,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "counted": false,
+        "npc": null,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "counted": false,
+        "npc": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "counted": false,
+        "npc": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "counted": false,
+        "npc": 52402210,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "counted": true,
+        "npc": null,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "counted": true,
+        "npc": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "counted": true,
+        "npc": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "counted": true,
+        "npc": 52402210,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "counted": false,
+        "npc": null,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": true,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "counted": false,
+        "npc": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": true,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "counted": false,
+        "npc": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 100.0,
+            "sourceActor": true,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "counted": false,
+        "npc": 52402210,
+        "entries": [
+          {
+            "player": true,
+            "amount": 60.0,
+            "sourceActor": true,
+            "special": 1
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "counted": true,
+        "npc": null,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "counted": true,
+        "npc": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "counted": true,
+        "npc": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "counted": true,
+        "npc": 52402210,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      }
+    ],
+    "receivedDeath": [
+      {
+        "copies": 0,
+        "present": false,
+        "amount": 0,
+        "special": 0,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "amount": 0,
+        "special": 1,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "amount": 1,
+        "special": 0,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "amount": 1,
+        "special": 1,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "amount": 100,
+        "special": 0,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": false,
+        "amount": 100,
+        "special": 1,
+        "entries": [],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "amount": 0,
+        "special": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": false,
+            "special": 0
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "amount": 0,
+        "special": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": false,
+            "special": 1
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "amount": 1,
+        "special": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 1.0,
+            "sourceActor": false,
+            "special": 0
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "amount": 1,
+        "special": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 1.0,
+            "sourceActor": false,
+            "special": 1
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "amount": 100,
+        "special": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 100.0,
+            "sourceActor": false,
+            "special": 0
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 0,
+        "present": true,
+        "amount": 100,
+        "special": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 100.0,
+            "sourceActor": false,
+            "special": 1
+          }
+        ],
+        "nodes": [],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "amount": 0,
+        "special": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "amount": 0,
+        "special": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "amount": 1,
+        "special": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "amount": 1,
+        "special": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "amount": 100,
+        "special": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": false,
+        "amount": 100,
+        "special": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "amount": 0,
+        "special": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": false,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "amount": 0,
+        "special": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": false,
+            "special": 1
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "amount": 1,
+        "special": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 1.0,
+            "sourceActor": false,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "amount": 1,
+        "special": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 1.0,
+            "sourceActor": false,
+            "special": 1
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "amount": 100,
+        "special": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 100.0,
+            "sourceActor": false,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 1,
+        "present": true,
+        "amount": 100,
+        "special": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 100.0,
+            "sourceActor": false,
+            "special": 1
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "amount": 0,
+        "special": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "amount": 0,
+        "special": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "amount": 1,
+        "special": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "amount": 1,
+        "special": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "amount": 100,
+        "special": 0,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": false,
+        "amount": 100,
+        "special": 1,
+        "entries": [],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.0,
+        "rate": 1.0
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "amount": 0,
+        "special": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": false,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "amount": 0,
+        "special": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 0.0,
+            "sourceActor": false,
+            "special": 1
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "amount": 1,
+        "special": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 1.0,
+            "sourceActor": false,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "amount": 1,
+        "special": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 1.0,
+            "sourceActor": false,
+            "special": 1
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "amount": 100,
+        "special": 0,
+        "entries": [
+          {
+            "player": true,
+            "amount": 100.0,
+            "sourceActor": false,
+            "special": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      },
+      {
+        "copies": 3,
+        "present": true,
+        "amount": 100,
+        "special": 1,
+        "entries": [
+          {
+            "player": true,
+            "amount": 100.0,
+            "sourceActor": false,
+            "special": 1
+          }
+        ],
+        "nodes": [
+          {
+            "id": 7280100,
+            "lifetime": -1.0,
+            "flags": 4
+          },
+          {
+            "id": 7280201,
+            "lifetime": -1.0,
+            "flags": 4
+          }
+        ],
+        "raw": 0.009999999776482582,
+        "rate": 1.0099999904632568
+      }
     ]
   },
   "stubs": [
@@ -2766,15 +4259,18 @@
     "732800 absent network peer; 51B920 and 6AF640 notification sinks, no serialization/reload",
     "EA0CA0 absent auxiliary notification ID mapping after successful insertion",
     "Empty profile copy container with actual vtable 2C237E0; full profile/container construction is not executed.",
+    "Enemy virtual +1A0 returns an explicit NPC wrapper with the actual row, or an empty row.",
     "Explicit actor identity, mode 7, reward notification sinks and absent network peer; original kill, growth and consumers execute.",
     "Explicit arcane inputs; actual CalcCorrectGraph 140 lookup and original curve interpolation execute.",
     "F61390 isolated allocator owner",
+    "Local-death checks run through 3DE805 or the original early branches. Received-death checks begin after queue dequeue and death bookkeeping, with explicit decoded reward fields and no network I/O. Both use the original local-player slot.",
+    "Player virtual +4B8 and 4B39A0 are reward presentation sinks on the source-absent path.",
     "SpEffect lookup cache relocated to permit all 99 growth rows; actual rows returned unchanged.",
     "actor virtuals +10 player, +590 type 0, +118/+120/+150 false; explicit local identity and mode",
     "owner vtable +148 false; allocator +68 free recorder"
   ],
   "openQuestions": [
-    "Actual ally delivery/aggregation and multiple Ironeye players; the shared relic-manager path does not directly export the unshared root.",
+    "Actual co-op delivery coverage, ally observation bonus distribution and multi-Ironeye aggregation. The tested received-death branch triggers growth from the receiver’s own root; the static shared relic manager does not export the root.",
     "Complete equipment initialization and lifecycle, late-arriving kill markers, death, expedition transitions and save/reload.",
     "Downstream loot generation/ownership, scene enemy reward attribution, and MMV DLL hooks."
   ],

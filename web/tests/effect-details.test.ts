@@ -1343,8 +1343,11 @@ describe("MMV effect details", () => {
       const detail = effectDetail(id)!;
       expect(detail.stacking).toBe("待确认");
       expect(detail.blocks).toHaveLength(1);
-      expect(detail.blocks[0]).toMatchObject({ phase: "打倒敌人时", values: [["自身观察力", "+1／次"], ["自身成长上限", "+99"]], duration: null, interval: null });
-      expect(detail.notes).toEqual(["重复装备（含两个同名版本）不会加快自身成长；同时打倒多个敌人可分别累计。"]);
+      expect(detail.blocks[0]).toMatchObject({ phase: "收到击杀奖励时", values: [["自身观察力", "+1／次"], ["自身成长上限", "+99"]], duration: null, interval: null });
+      expect(detail.notes).toEqual([
+        "收到队友击杀的奖励时也累计。",
+        "重复装备（含两个同名版本）不会加快自身成长。同一时间收到的多次击杀奖励分别累计。",
+      ]);
     }
     for (const row of ironeyeObservation.checks.growth) {
       const level = row.copies ? Math.min(row.kills, 99) : 0;
@@ -1359,6 +1362,13 @@ describe("MMV effect details", () => {
     for (const row of ironeyeObservation.checks.removal) {
       expect(row.nodes.some(n => n.id === 7280100)).toBe(false);
       expect(row.raw).toBeCloseTo(row.level / 100, 6);
+    }
+    expect(ironeyeObservation.checks.receivedDeath).toHaveLength(36);
+    for (const row of ironeyeObservation.checks.receivedDeath) {
+      expect(row.entries).toEqual(row.present ? [{
+        player: true, amount: row.amount, sourceActor: false, special: row.special,
+      }] : []);
+      expect(row.raw).toBeCloseTo(row.present && row.copies ? .01 : 0, 6);
     }
   });
 

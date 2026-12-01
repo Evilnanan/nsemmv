@@ -705,7 +705,12 @@ if not args.extract_only:
     assert observation['paramSha256'] == evidence['paramSha256']
     assert observation['paramHashes']['AttachEffectParam'] == hit_stamina['attachParamSha256']
     assert observation['effects'] == [7280100, 7280101] and observation['maxLevel'] == 99
-    assert {k: len(v) for k, v in observation['checks'].items()} == dict(selection=66, aliases=9, growth=42, burst=24, upstream=12, disabled=4, removal=4, profile=30, timing=3)
+    assert {k: len(v) for k, v in observation['checks'].items()} == dict(selection=66, aliases=9, growth=42, burst=24, upstream=12, disabled=4, removal=4, profile=30, timing=3, localDeath=48, receivedDeath=36)
+    assert observation['paramHashes']['NpcParam'] == revenant_fp_growth['inputs']['npcParamSha256']
+    for row in observation['checks']['receivedDeath']:
+        by_receiver = dict(player=True, amount=row['amount'], sourceActor=False, special=row['special'])
+        assert row['entries'] == ([by_receiver] if row['present'] else [])
+        assert math.isclose(row['raw'], .01 if row['copies'] and row['present'] else 0, abs_tol=1e-7)
 mixed_magic_path = ROOT / 'data/effect-mixed-magic-evidence.json'
 mixed_magic = json.loads(mixed_magic_path.read_text())
 if not args.extract_only:
@@ -3227,10 +3232,11 @@ for id, effect in source['effects'].items():
         assert source['spells']['7280100']['applyIdOnGetSoul'] == 7280101
         assert source['spells']['7280101']['replaceSpEffectId'] == 7280201
         assert math.isclose(source['spells']['7280201']['itemDropRate'], .01, abs_tol=1e-7)
-        blocks = [dict(source=7280201, phase='打倒敌人时', linked=True,
+        blocks = [dict(source=7280201, phase='收到击杀奖励时', linked=True,
                        values=[['自身观察力', '+1／次'], ['自身成长上限', '+99']],
                        scope=[], restrictions=[], duration=None, interval=None)]
-        notes.append('重复装备（含两个同名版本）不会加快自身成长；同时打倒多个敌人可分别累计。')
+        notes.append('收到队友击杀的奖励时也累计。')
+        notes.append('重复装备（含两个同名版本）不会加快自身成长。同一时间收到的多次击杀奖励分别累计。')
         # Personal duplication is proven; ally delivery/merging remains unresolved.
         rule = 'unknown'
     if id in ('7090000', '6090000'):
