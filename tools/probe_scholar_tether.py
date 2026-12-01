@@ -1,4 +1,4 @@
-"""Trace Scholar tether DOT through animation, detach/rejoin and native HP packets.
+"""Compare Scholar tether emission in Beta2 and Hotfix1 and trace supplied DOT instances.
 
 Actual TAE/PARAM rows, condition gates, map/list updates, self-grants and timers
 run unchanged. Actor/handle identities, allocator storage, collision arrivals and
@@ -13,16 +13,33 @@ from pathlib import Path
 from native_effect_runtime import BASE, OBJ, STOP, Chain, Inputs, sha
 from native_ailment_runtime import Ailment
 from native_animation_runtime import NativeTae
+from native_attack_runtime import ProjectileRequest
+from native_self_grant_runtime import return_from_hook
 from unicorn.x86_const import *
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('exe','extracted','assets','animations','common','output'):p.add_argument(name,type=Path)
+p.add_argument('--beta2-behavior', type=Path, required=True)
 a=p.parse_args();x=Inputs(a.exe,a.extracted)
 assets=json.loads(a.assets.read_text());animations=json.loads(a.animations.read_text());systems=json.loads(a.common.read_text())
 assert assets['hashes']['regulation.bin']==systems['hashes']['regulation.bin']==x.x['hashes']['regulation.bin']
-behaviorraw=a.extracted.with_suffix('.BehaviorParam_PC.param').read_bytes();behaviors=Inputs.table(behaviorraw,0x30)
-bulletraw=a.extracted.with_suffix('.Bullet.param').read_bytes();bullets=Inputs.table(bulletraw,0x100)
-weaponraw=a.assets.with_suffix('.EquipParamWeapon.param').read_bytes();weapons=Inputs.table(weaponraw,0x298)
-commonraw=a.common.with_suffix('.PlayerCommonParam.param').read_bytes();off=struct.unpack_from('<Q',commonraw,0x48)[0];common=commonraw[off:]
+behaviorraw = a.extracted.with_suffix('.BehaviorParam_PC.param').read_bytes()
+beta2raw = a.beta2_behavior.read_bytes()
+bulletraw = a.extracted.with_suffix('.Bullet.param').read_bytes()
+weaponraw = a.assets.with_suffix('.EquipParamWeapon.param').read_bytes()
+commonraw = a.common.with_suffix('.PlayerCommonParam.param').read_bytes()
+for raw, expected in (
+    (behaviorraw, 'f8fa3fd27cb98d45a3e24c69d71d8751df9202e6e379dc34fd77d4ef2e1240bb'),
+    (beta2raw, 'c8121fc6f9c97a101833e0e1ed81c6ef43508d1274de152c4192d4e7bb42739a'),
+    (bulletraw, 'ddce4888040a061cf982a237e8f6e3ddce5f2162a238865a072f75d27b5e9d44'),
+    (weaponraw, '28adf74850c88ca0b4bb01f355c4f1f8e1b662a56d77894ae74d591b72c1a0ea'),
+    (commonraw, '2e7b384f9590e6fa3f19b2f93e3826cebf8d399246fe987382086a445f7f096c'),
+):
+    assert sha(raw) == expected
+behaviors = Inputs.table(behaviorraw, 0x20)
+beta2_behaviors = Inputs.table(beta2raw, 0x20)
+bullets = Inputs.table(bulletraw, 0x15c)
+weapons = Inputs.table(weaponraw, 0x2a8)
+off=struct.unpack_from('<Q',commonraw,0x48)[0];common=commonraw[off:]
 assert [struct.unpack_from('<i',common,i)[0] for i in (0x1c8,0x1cc,0x1d0,0x1d4,0x1d8)]==[708100,708101,708110,708120,708121]
 tae=next(t for b in animations['bundles'] for t in b['taes'] if t['ID']==2908)
 taeraw=Path(str(a.animations)+'.2908.tae').read_bytes();assert sha(taeraw)==tae['sha256']
@@ -65,55 +82,50 @@ class Actor(Ailment):
  def grant(self,id):self.invoke(0x3c7fd0,[OBJ+0x6000,id,1])
  def damage(self,value=100,excluded=0):self.invoke(0x504d30,[OBJ,0,0,0,excluded],{UC_X86_REG_XMM1:value})
 
-class Dispatch(Chain):
-    def __init__(self):
-        super().__init__(x)
-        self.requests, self.emissions, self.frame = [], [], 0
-        # Real Behavior resolver at +328; the other virtuals supply a synthetic
-        # equipped weapon / owner identity. No state predicate is substituted.
-        for off, ptr in [(0x118, STOP + 0x201), (0x190, STOP + 0x200), (0x260, STOP + 0x200),
-                         (0x328, BASE + 0x668b30), (0x320, STOP + 0x201),
-                         (0x250, STOP + 0x202), (0x28, STOP + 0x201), (0x178, STOP + 0x200)]:
-            self.q(OBJ + 0x6200 + off, ptr)
-        self.q(OBJ + 0x6190, OBJ)
+class Dispatch(ProjectileRequest):
+    def __init__(self, rows):
+        super().__init__(x, rows, weapons, bullets, {700000400, 700000401, 700000410})
+        self.behavior_requests = []
+        self.modes = []
+        self.effect_grants = []
 
     def hook(self, u, address, size, user):
         pc = address - BASE
-        def finish(value=0):
-            u.reg_write(UC_X86_REG_RAX, value)
-            sp = u.reg_read(UC_X86_REG_RSP)
-            u.reg_write(UC_X86_REG_RIP, struct.unpack('<Q', u.mem_read(sp, 8))[0])
-            u.reg_write(UC_X86_REG_RSP, sp + 8)
-        if address in (STOP + 0x200, STOP + 0x201, STOP + 0x202):
-            self.stubs.add('synthetic player virtuals and equipped weapon 1000')
-            finish({STOP + 0x200: 0, STOP + 0x201: 1, STOP + 0x202: 1000}[address])
-        elif pc in (0x4d1b20, 0x3d4180, 0x3d4c10, 0xea9a60, 0xea76f0, 0x66b2d0, 0x27d0640):
-            self.stubs.add(hex(pc) + ' isolated actor context / hand identity / empty animation reference list')
-            finish()
-        elif pc == 0x3ced90:
-            self.stubs.add('3CED90 isolated actor context')
-            finish(OBJ + 0xd000)
-        elif pc == 0xea7fc0:
-            self.stubs.add('EA7FC0 actual equipped-weapon row lookup')
-            id = u.reg_read(UC_X86_REG_RDX) & 0xffffffff
-            u.mem_write(OBJ + 0xb000, weapons[id])
-            u.mem_write(u.reg_read(UC_X86_REG_RCX), struct.pack('<IIQ', id, 0, OBJ + 0xb000))
-            finish()
-        elif pc == 0xe6fcb0:
-            self.stubs.add('E6FCB0 actual Behavior row lookup')
-            id = u.reg_read(UC_X86_REG_RDX) & 0xffffffff
-            assert id == 700000410
-            u.mem_write(OBJ + 0xb800, behaviors[id])
-            self.q(u.reg_read(UC_X86_REG_RCX) + 8, OBJ + 0xb800)
-            finish()
-        elif pc == 0x3975d0:
-            self.stubs.add('3975D0 Behavior request recorder; active/stop and conditional-state gates are native')
-            payload = bytes(u.mem_read(u.reg_read(UC_X86_REG_R9), 18))
-            self.requests.append(dict(behavior=u.reg_read(UC_X86_REG_RDX),
-                                      active=bool(payload[16]), instant=bool(payload[17]), payload=payload.hex()))
-            finish(1)
-        else:
-            super().hook(u, address, size, user)
+        if pc == 0x3975d0:
+            self.behavior_requests.append(u.reg_read(UC_X86_REG_RDX))
+        elif pc == 0x383ed0:
+            packet = u.reg_read(UC_X86_REG_RCX)
+            mode = u.mem_read(packet + 0x14, 1)[0]
+            reference = struct.unpack('<i', u.mem_read(packet + 0x18, 4))[0]
+            self.modes.append(dict(mode=mode, reference=reference))
+        elif pc == 0x3c7f40:
+            self.effect_grants.append(u.reg_read(UC_X86_REG_RDX))
+            return_from_hook(u)
+            return
+        super().hook(u, address, size, user)
+
+    def dispatch(self, judge, state, active):
+        loader = NativeTae(self, taeraw, tae['sha256'])
+        assert (loader.id, loader.bank) == (2908, 255)
+        ctx = OBJ + 0xd100
+        self.u.mem_write(ctx, bytes(0x40))
+        while self.invoke(0x27d0400, [loader.animations[680000], ctx]):
+            if struct.unpack('<I', self.u.mem_read(ctx, 4))[0] != 2:
+                continue
+            pointer = struct.unpack('<Q', self.u.mem_read(ctx + 8, 8))[0]
+            event = bytes(self.u.mem_read(pointer, 32))
+            if struct.unpack_from('<i', event, 8)[0] != judge:
+                continue
+            assert struct.unpack_from('<H', event, 14)[0] == state
+            self.q(OBJ + 0xd018, OBJ + 0x6000)
+            self.u.mem_write(ctx + 0x18, bytes([active]))
+            self.invoke(0x40cd80, [OBJ + 0xd000, ctx])
+            return dict(behaviorRequests=self.behavior_requests, modes=self.modes,
+                        projectileLookups=self.lookups, queued=self.queued,
+                        meleeRequests=self.requests, effectGrants=self.effect_grants)
+        raise AssertionError((judge, state, 'missing tether event'))
+
+
 class Tether(Actor):
  def __init__(self,reason=0,index=2):
   super().__init__();self.u.mem_map(OBJ+0x60000,0x20000);self.freed=[];self.newptr=OBJ+0x68000
@@ -172,28 +184,62 @@ behavior=x.x['tables']['BehaviorParam_PC']['700000410'];bullet=x.x['tables']['Bu
 assert behavior['refType']==0 and behavior['refId']==700000410
 assert bullet['atkId_Bullet']==700000410 and bullet['spEffectId0']==leaf and bullet['hitRadius']==30 and bullet['numShoot']==1
 assert [attack[k] for k in ('selfTarget','friendlyTarget','opposeTarget','disableHitSpEffect')]==[0,0,1,0]
-checks=dict(dispatch=[],projectile=[],damage=[],unlink=[],late=[],repeat=[]);stubs=set()
+projectile_sources = [
+    [table, int(id), field]
+    for table, rows in x.x['tables'].items()
+    for id, row in rows.items()
+    for field, value in row.items()
+    if value == 30908110
+]
+effect_sources = [
+    [table, int(id), field]
+    for table, rows in x.x['tables'].items()
+    for id, row in rows.items()
+    for field, value in row.items()
+    if value == leaf
+]
+assert projectile_sources == [] and effect_sources == [['Bullet', 30908110, 'spEffectId0']]
+checks=dict(dispatch=[],relatedEvents=[],projectile=[],damage=[],unlink=[],late=[],repeat=[]);stubs=set()
 def record(key,c,**row):checks[key].append(row);stubs.update(c.stubs)
 def step(c,fps):c.qualify();c.update(1/fps)
 def hp(c,maximum=10000):return c.hp_packet(maximum)
 def dots(c):return [n for n in c.nodes() if n['id']==leaf]
 def counts(c):return [struct.unpack('<Q',c.u.mem_read(addr,8))[0] for addr in (C+0x40,R+0x20)]
-for copies,active in itertools.product(range(4),(0,1)):
- c=Dispatch()
- for _ in range(copies):c.insert(root)
- c.qualify();c.update(0)
- loader=NativeTae(c,taeraw,tae['sha256']);assert loader.id==2908 and loader.bank==255
- ctx=OBJ+0xd100;c.u.mem_write(ctx,bytes(0x40));found=False
- for _ in range(1000):
-  if not c.invoke(0x27d0400,[loader.animations[680000],ctx]):break
-  if struct.unpack('<I',c.u.mem_read(ctx,4))[0]!=2:continue
-  payload=struct.unpack('<Q',c.u.mem_read(ctx+8,8))[0]
-  event=bytes(c.u.mem_read(payload,len(bytes.fromhex(events[0]['hex']))))
-  if event!=bytes.fromhex(events[0]['hex']):continue
-  c.q(OBJ+0x8018,OBJ+0x6000);c.u.mem_write(ctx+0x18,bytes([active]));c.invoke(0x40cd80,[OBJ+0x8000,ctx]);found=True;break
- assert found and len(c.requests)==int(bool(copies) and bool(active))
- assert sum(n['id']==root for n in c.nodes())==int(bool(copies))
- record('dispatch',c,copies=copies,active=active,requests=c.requests,nodes=c.nodes())
+for version, copies, active in itertools.product(('hotfix1', 'beta2'), range(4), (0, 1)):
+    c = Dispatch(behaviors if version == 'hotfix1' else beta2_behaviors)
+    for _ in range(copies):
+        c.insert(root)
+    c.qualify()
+    c.update(0)
+    result = c.dispatch(7410, 2061, active)
+    invoked = bool(copies and active)
+    legacy = version == 'beta2'
+    mode, reference = (1, 30908110) if legacy else (0, 700000410)
+    assert result['behaviorRequests'] == ([700000410] if invoked else [])
+    assert result['modes'] == ([dict(mode=mode, reference=reference)] if invoked else [])
+    assert result['projectileLookups'] == ([reference] if invoked and legacy else [])
+    assert len(result['queued']) == int(invoked and legacy)
+    assert not result['meleeRequests'] and not result['effectGrants']
+    assert sum(n['id'] == root for n in c.nodes()) == int(bool(copies))
+    record('dispatch', c, version=version, copies=copies, active=active, **result)
+for judge, state, effect, request, projectile in (
+    (7400, 0, None, 700000400, 30908010),
+    (7401, 2028, 7036700, 700000401, 30908011),
+):
+    for equipped in (False, True):
+        c = Dispatch(behaviors)
+        if equipped and effect is not None:
+            c.insert(effect)
+        c.qualify()
+        c.update(0)
+        result = c.dispatch(judge, state, 1)
+        invoked = effect is None or equipped
+        assert result['behaviorRequests'] == ([request] if invoked else [])
+        assert result['projectileLookups'] == ([projectile] if invoked else [])
+        assert len(result['queued']) == int(invoked)
+        assert all(x.x['tables']['Bullet'][str(projectile)].get(f'spEffectId{i}') != leaf for i in range(5))
+        record('relatedEvents', c, judge=judge, equipped=equipped, **result)
+print('PASS', len(checks['dispatch']), 'versioned dispatch cases and', len(checks['relatedEvents']), 'sibling cases', flush=True)
 for fps in (30,60,120):
  c=Emitter();slot=OBJ+0x4000
  c.u.mem_write(slot+0x329,b'\1');c.u.mem_write(slot+0x334,struct.pack('<I',30908110));c.u.mem_write(slot+0x494,b'\1')
@@ -254,15 +300,18 @@ for fps,gap in itertools.product((30,60,120),(5,25)):
  assert not dots(c)
  record('repeat',c,fps=fps,gap=gap,peak=peak,nodePeak=nodePeak,windowSeconds=2,windowDamage=windowDamage,hits=hits,remaining=dots(c))
 output=dict(schema=1,exeSha256=sha(x.raw),regulationSha256=x.x['hashes']['regulation.bin'],paramSha256=sha(x.param),
- commonParamSha256=sha(commonraw),taeSha256=sha(taeraw),behaviorParamSha256=sha(behaviorraw),bulletParamSha256=sha(bulletraw),weaponParamSha256=sha(weaponraw),
+ commonParamSha256=sha(commonraw),taeSha256=sha(taeraw),behaviorParamSha256=sha(behaviorraw),beta2BehaviorParamSha256=sha(beta2raw),bulletParamSha256=sha(bulletraw),weaponParamSha256=sha(weaponraw),
  root=root,leaf=leaf,markers=[708100,708110],events=events,checks=checks,
+ parameterReferences=dict(projectile=projectile_sources, effect=effect_sources),
  rows={str(i):{k:x.spells[str(i)][k] for k in ('stateInfo','spCategory','categoryPriority','effectEndurance','motionInterval','changeHpPoint','changeHpRate','invocationConditionsStateChange1')} for i in (root,leaf,708100,708101,708110,708120,708121)},
  bullet={k:bullet[k] for k in ('atkId_Bullet','life','hitRadius','numShoot','spEffectId0','HitBulletID')},
  attack={k:attack[k] for k in ('selfTarget','friendlyTarget','opposeTarget','disableHitSpEffect')},
- native=dict(animation='27D0F10 / 27D0400 → 40CD80 → 668B30',projectile='343280',
+ native=dict(animation='27D0F10 / 27D0400 → 40CD80 → 668B30 → 3975D0 → 384340 → 383ED0 → 4B77C0',projectile='343280',
  unlink='4507C0 → 44F180 / 452870 / 44B800 → 3C7FD0',rejoin='450680 → 44F230 / 44DF30 → 3C7FD0',
  update='50D060 / 5057D0 / 50ACD0',hp='506EC0'),
  stubs=sorted(stubs|{'network messages and linked recipient identity are supplied; original source map and recipient list insertion/erase are executed',
- 'collision arrivals, maximum HP and unprotected recipient are supplied; final current HP write, full battle and multiplayer transport are not simulated'}),routeConfirmed=False,unresolved=['The current animation selects a melee behavior; no reference to Bullet 30908110 remains in BehaviorParam_PC. Direct projectile/leaf probes below do not establish automatic application.'],gameplayVerified=False)
+ 'pinned Beta2 Behavior table is the only input changed in the versioned dispatch control',
+ 'selected animation event and explicit attachment transform; 4B77C0 queues are observed before scene insertion',
+ 'collision arrivals, maximum HP and unprotected recipient are supplied; final current HP write, full battle and multiplayer transport are not simulated'}),routeConfirmed=False,unresolved=['Hotfix1 dispatch reaches mode 0 for Behavior 700000410 and emits no projectile, melee request or effect grant. Beta2 mode 1 queues Bullet 30908110. Alternate runtime routes and stacking remain unverified.'],gameplayVerified=False)
 a.output.write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n')
 print('PASS',sum(map(len,checks.values())),'native Scholar tether DOT scenarios')

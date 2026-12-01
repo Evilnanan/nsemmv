@@ -1,4 +1,4 @@
-"""Pinned native Type 1 animation event dispatch with explicit attack-request sinks.
+"""Pinned animation attack and projectile dispatch with explicit request sinks.
 
 The caller supplies actual Behavior and equipped-weapon PARAM bytes. Actor
 identity and hit construction remain fixtures; state gates and resolution run
@@ -7,6 +7,7 @@ original instructions. This helper does not simulate collision or gameplay.
 import struct
 from unicorn.x86_const import *
 from native_effect_runtime import BASE, OBJ, STOP, Chain
+from native_self_grant_runtime import return_from_hook
 
 class Type1Attack(Chain):
     def __init__(self, inputs, behaviors, weapons, allowed):
@@ -60,3 +61,52 @@ class Type1Attack(Chain):
         self.u.mem_write(OBJ+0xd110,struct.pack('<f',event['StartTime']));self.u.mem_write(OBJ+0xd300,struct.pack('<f',event['EndTime']))
         self.u.mem_write(OBJ+0xd200,bytes.fromhex(event['hex']));self.invoke(0x414820,[OBJ+0xd000,OBJ+0xd100])
 
+
+class ProjectileRequest(Type1Attack):
+    """Execute native Behavior-to-projectile conversion with a queue recorder."""
+
+    def __init__(self, inputs, behaviors, weapons, bullets, allowed):
+        super().__init__(inputs, behaviors, weapons, allowed)
+        self.bullets = bullets
+        self.lookups = []
+        self.queued = []
+        self.q(OBJ + 0x6100, OBJ + 0x6000)
+        self.u.mem_write(OBJ + 0x61f6, b"\x40")
+        for offset, callback in ((0x66b8, 0x201), (0x6320, 0x200), (0x6418, 0x210),
+                                 (0x6548, 0x211), (0x6550, 0x211)):
+            self.q(OBJ + offset, STOP + callback)
+        self.q(OBJ + 0x90e8, OBJ + 0xa000)
+
+    def hook(self, u, address, size, user):
+        pc = address - BASE
+        rcx, rdx = u.reg_read(UC_X86_REG_RCX), u.reg_read(UC_X86_REG_RDX)
+        if pc in (0x27d0640, 0x484500, 0x3d74f0, 0x33e650, 0x384a30, 0x383ba0):
+            return_from_hook(u)
+        elif pc == 0xe87800:
+            self.lookups.append(rdx)
+            u.mem_write(OBJ + 0xb000, self.bullets[rdx])
+            u.mem_write(rcx, struct.pack('<QI', OBJ + 0xb000, rdx))
+            return_from_hook(u, rcx)
+        elif pc == 0xe875a0 or address == STOP + 0x211:
+            u.reg_write(UC_X86_REG_XMM0, 0)
+            return_from_hook(u)
+        elif pc == 0x3d15b0:
+            u.mem_write(rdx, struct.pack('<16f', *(int(i % 5 == 0) for i in range(16))))
+            return_from_hook(u, rdx)
+        elif pc == 0x4b1b90:
+            return_from_hook(u, OBJ + 0xb800)
+        elif address == STOP + 0x210:
+            u.mem_write(rdx, struct.pack('<4f', 1, 1, 1, 1))
+            return_from_hook(u, rdx)
+        elif pc == 0x4b77c0:
+            kind, behavior, magic, bullet, goods, dummy = struct.unpack('<3i4x3i', u.mem_read(rdx + 4, 28))
+            self.queued.append(dict(kind=kind, behavior=behavior, magic=magic, bullet=bullet, goods=goods, dummy=dummy))
+            return_from_hook(u, 1)
+        else:
+            super().hook(u, address, size, user)
+
+    def send(self, request):
+        self.u.mem_write(OBJ + 0xc000, bytes.fromhex(request['payload']))
+        result = self.invoke(0x3975d0, [OBJ + 0x6100, request['behavior'], request['slot'],
+                                        OBJ + 0xc000, *request['args'], OBJ + 0xc030])
+        assert result & 255

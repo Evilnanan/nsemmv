@@ -478,7 +478,13 @@ if not args.extract_only:
 if not args.extract_only:
     assert scholar_tether['paramSha256'] == evidence['paramSha256']
 if not args.extract_only:
-    assert {k: len(v) for k, v in scholar_tether['checks'].items()} == dict(dispatch=8, projectile=3, damage=36, unlink=12, late=6, repeat=6)
+    assert {k: len(v) for k, v in scholar_tether['checks'].items()} == dict(dispatch=16, relatedEvents=4, projectile=3, damage=36, unlink=12, late=6, repeat=6)
+    hotfix_events = [r for r in scholar_tether['checks']['dispatch'] if r['version'] == 'hotfix1' and r['copies'] and r['active']]
+    beta_events = [r for r in scholar_tether['checks']['dispatch'] if r['version'] == 'beta2' and r['copies'] and r['active']]
+    assert len(hotfix_events) == len(beta_events) == 3
+    assert all(r['modes'] == [dict(mode=0, reference=700000410)] and not (r['queued'] or r['meleeRequests'] or r['effectGrants']) for r in hotfix_events)
+    assert all(r['projectileLookups'] == [30908110] and len(r['queued']) == 1 for r in beta_events)
+    assert scholar_tether['parameterReferences'] == dict(projectile=[], effect=[['Bullet', 30908110, 'spEffectId0']])
 scholar_ailment_path = ROOT / 'data/effect-scholar-ailment-evidence.json'
 scholar_ailment = json.loads(scholar_ailment_path.read_text())
 if not args.extract_only:
@@ -2661,7 +2667,7 @@ for id, effect in source['effects'].items():
         assert r['effectEndurance'] == 20 and r['motionInterval'] == 1 and r['invocationConditionsStateChange1'] == 2222
         assert scholar_tether['routeConfirmed'] is False
         blocks = []
-        notes.append('本版本的连结持续伤害触发路径尚未确认。')
+        notes.append('Hotfix1 的连结动作未触发此持续伤害。')
         rule = 'scholar-tether'
     if int(id) == ironeye_ultimate['root']:
         assert list(effect['roots'].values()) == [ironeye_ultimate['root']] and effect['runtimeExclusive'] == -1
@@ -3456,7 +3462,7 @@ for id in sorted(source['effects'], key=int):
     if rules[id] == 'successive-attack':
         questions.append('各攻击命中标记的实际投递与权重、完整攻击上下文和动作中断、实时调度／最终伤害、死亡／重载及多人交互')
     if rules[id] == 'scholar-tether':
-        questions.append('本版本 BehaviorParam_PC 已无通往持续伤害弹体的直接引用，实际触发路径待确认；完整碰撞和每次施放的目标去重、连结准入／距离判定、其他解除入口及多施法者网络交互、最终 HP 写入与死亡／重载清理')
+        questions.append('Hotfix1 已验证原连结动作不发射持续伤害弹体；运行时是否有其他发放入口，以及实机触发与叠加仍待查')
     if rules[id] == 'ironeye-ultimate':
         questions.append('子弹体攻击上下文与异常继承、同目标命中去重、完整蓄力动作中断／实时调度、异常修正与抵抗成长、其他中毒覆盖、最终 HP 写入及多人／重载交互')
     if rules[id] == 'revenant-ghostflame':

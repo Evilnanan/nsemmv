@@ -12535,7 +12535,7 @@
         "scholar-tether"
       ],
       "openQuestions": [
-        "本版本 BehaviorParam_PC 已无通往持续伤害弹体的直接引用，实际触发路径待确认；完整碰撞和每次施放的目标去重、连结准入／距离判定、其他解除入口及多施法者网络交互、最终 HP 写入与死亡／重载清理",
+        "Hotfix1 已验证原连结动作不发射持续伤害弹体；运行时是否有其他发放入口，以及实机触发与叠加仍待查",
         "尚未解析到可展示数值／机制，继续查原生、事件或动作脚本"
       ],
       "gameplayVerified": false
@@ -50701,7 +50701,7 @@
   "startingReplacementsEvidenceSha256": "66156f38b1dfe12e47c9aada170c65b169339205ff5805605cb15477f8a8444f",
   "guardAggroEvidenceSha256": "1ab6656ebb398f34b9f1c0bb83df1f11c3ba10815233b7f23a76e0945bd41c96",
   "itemSharingEvidenceSha256": "e1ee0004eed2d27ef7698811e28e05519355eeeab92de63a8c10faf74a3739a5",
-  "scholarTetherEvidenceSha256": "9f42e53d4eafdab8c9bcc6831ac934106596b0ef078dba2bf75892474ac6bc10",
+  "scholarTetherEvidenceSha256": "4705a18e06a2e69dad83ea4925e87fa20985d41ada779f1a3cca004d98be5bc4",
   "ironeyeUltimateEvidenceSha256": "be400ec05685c121b7c63b74c4a36d53c0f231bc710c17c9da38bf7901b911a2",
   "revenantGhostflameEvidenceSha256": "0a1fc6b8c971dbae649186f9c4744caa3c67f79977c31a6816e0ab226366926d",
   "scholarFeintEvidenceSha256": "e7642ae2843fd49f6685ea882027249feb76e2e5b7e98d717a42734268028792",

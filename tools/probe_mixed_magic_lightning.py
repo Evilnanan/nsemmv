@@ -13,12 +13,12 @@ from pathlib import Path
 from unicorn.x86_const import (
     UC_X86_REG_RAX, UC_X86_REG_RBX, UC_X86_REG_RCX, UC_X86_REG_RDX,
     UC_X86_REG_RSP, UC_X86_REG_R8, UC_X86_REG_R9,
-    UC_X86_REG_R14, UC_X86_REG_XMM0, UC_X86_REG_XMM1, UC_X86_REG_XMM2,
+    UC_X86_REG_R14, UC_X86_REG_XMM1, UC_X86_REG_XMM2,
 )
 
 from effect_behavior_graph import BehaviorGraph
 from native_animation_runtime import NativeTae
-from native_attack_runtime import Type1Attack
+from native_attack_runtime import ProjectileRequest
 from native_self_grant_runtime import SelfGrantActor, return_from_hook
 from native_effect_runtime import BASE, OBJ, STACK, STOP, Chain, Inputs, sha
 
@@ -70,54 +70,6 @@ class RollActor(SelfGrantActor):
         self.u.mem_write(context + 0x18, b'\1')
         self.u.mem_write(OBJ + 0xd200, bytes.fromhex(payload))
         self.invoke(0x410ca0, [OBJ + 0xd000, context])
-
-
-class ShotRequest(Type1Attack):
-    def __init__(self, inputs, behaviors, weapons, bullets):
-        super().__init__(inputs, behaviors, weapons, {BEHAVIOR})
-        self.bullets = bullets
-        self.lookups = []
-        self.queued = []
-        self.q(OBJ + 0x6100, OBJ + 0x6000)
-        self.u.mem_write(OBJ + 0x61f6, b"\x40")
-        for offset, callback in ((0x66b8, 0x201), (0x6320, 0x200), (0x6418, 0x210),
-                                 (0x6548, 0x211), (0x6550, 0x211)):
-            self.q(OBJ + offset, STOP + callback)
-        self.q(OBJ + 0x90e8, OBJ + 0xa000)
-
-    def hook(self, u, address, size, user):
-        pc = address - BASE
-        rcx, rdx = u.reg_read(UC_X86_REG_RCX), u.reg_read(UC_X86_REG_RDX)
-        if pc in (0x27d0640, 0x484500, 0x3d74f0, 0x33e650, 0x384a30, 0x383ba0):
-            return_from_hook(u)
-        elif pc == 0xe87800:
-            self.lookups.append(rdx)
-            u.mem_write(OBJ + 0xb000, self.bullets[rdx])
-            u.mem_write(rcx, struct.pack('<QI', OBJ + 0xb000, rdx))
-            return_from_hook(u, rcx)
-        elif pc == 0xe875a0 or address == STOP + 0x211:
-            u.reg_write(UC_X86_REG_XMM0, 0)
-            return_from_hook(u)
-        elif pc == 0x3d15b0:
-            u.mem_write(rdx, struct.pack('<16f', *(int(i % 5 == 0) for i in range(16))))
-            return_from_hook(u, rdx)
-        elif pc == 0x4b1b90:
-            return_from_hook(u, OBJ + 0xb800)
-        elif address == STOP + 0x210:
-            u.mem_write(rdx, struct.pack('<4f', 1, 1, 1, 1))
-            return_from_hook(u, rdx)
-        elif pc == 0x4b77c0:
-            kind, behavior, magic, bullet, goods, dummy = struct.unpack('<3i4x3i', u.mem_read(rdx + 4, 28))
-            self.queued.append(dict(kind=kind, behavior=behavior, magic=magic, bullet=bullet, goods=goods, dummy=dummy))
-            return_from_hook(u, 1)
-        else:
-            super().hook(u, address, size, user)
-
-    def send(self, request):
-        self.u.mem_write(OBJ + 0xc000, bytes.fromhex(request['payload']))
-        result = self.invoke(0x3975d0, [OBJ + 0x6100, request['behavior'], request['slot'],
-                                        OBJ + 0xc000, *request['args'], OBJ + 0xc030])
-        assert result & 255
 
 
 class ProjectileAttack(Chain):
@@ -272,7 +224,7 @@ def main():
         for _ in range(5):
             actor.tick(fps)
         assert [request['frame'] for request in actor.requests] == ([1] if copies else [])
-        shot = ShotRequest(inputs, behaviors, weapons, bullets)
+        shot = ProjectileRequest(inputs, behaviors, weapons, bullets, {BEHAVIOR})
         for request in actor.requests:
             assert request['behavior'] == BEHAVIOR and request['args'] == [16, 16, 1, 0, 255]
             shot.send(request)

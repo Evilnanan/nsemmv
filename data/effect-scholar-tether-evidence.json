@@ -6,6 +6,7 @@
   "commonParamSha256": "2e7b384f9590e6fa3f19b2f93e3826cebf8d399246fe987382086a445f7f096c",
   "taeSha256": "05df3be3ccba558f65f2632d1e08b109c6708821efd304fdb454a553235e5949",
   "behaviorParamSha256": "f8fa3fd27cb98d45a3e24c69d71d8751df9202e6e379dc34fd77d4ef2e1240bb",
+  "beta2BehaviorParamSha256": "c8121fc6f9c97a101833e0e1ed81c6ef43508d1274de152c4192d4e7bb42739a",
   "bulletParamSha256": "ddce4888040a061cf982a237e8f6e3ddce5f2162a238865a072f75d27b5e9d44",
   "weaponParamSha256": "28adf74850c88ca0b4bb01f355c4f1f8e1b662a56d77894ae74d591b72c1a0ea",
   "root": 7036400,
@@ -27,109 +28,351 @@
   "checks": {
     "dispatch": [
       {
+        "version": "hotfix1",
         "copies": 0,
         "active": 0,
-        "requests": [],
-        "nodes": []
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
       },
       {
+        "version": "hotfix1",
         "copies": 0,
         "active": 1,
-        "requests": [],
-        "nodes": []
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
       },
       {
+        "version": "hotfix1",
         "copies": 1,
         "active": 0,
-        "requests": [],
-        "nodes": [
-          {
-            "id": 7036400,
-            "lifetime": -1.0,
-            "flags": 4
-          }
-        ]
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
       },
       {
+        "version": "hotfix1",
         "copies": 1,
         "active": 1,
-        "requests": [
+        "behaviorRequests": [
+          700000410
+        ],
+        "modes": [
           {
-            "behavior": 700000410,
-            "active": true,
-            "instant": true,
-            "payload": "840300000000000000000000000020400101"
+            "mode": 0,
+            "reference": 700000410
           }
         ],
-        "nodes": [
-          {
-            "id": 7036400,
-            "lifetime": -1.0,
-            "flags": 4
-          }
-        ]
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
       },
       {
+        "version": "hotfix1",
         "copies": 2,
         "active": 0,
-        "requests": [],
-        "nodes": [
-          {
-            "id": 7036400,
-            "lifetime": -1.0,
-            "flags": 4
-          }
-        ]
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
       },
       {
+        "version": "hotfix1",
         "copies": 2,
         "active": 1,
-        "requests": [
+        "behaviorRequests": [
+          700000410
+        ],
+        "modes": [
           {
-            "behavior": 700000410,
-            "active": true,
-            "instant": true,
-            "payload": "840300000000000000000000000020400101"
+            "mode": 0,
+            "reference": 700000410
           }
         ],
-        "nodes": [
-          {
-            "id": 7036400,
-            "lifetime": -1.0,
-            "flags": 4
-          }
-        ]
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
       },
       {
+        "version": "hotfix1",
         "copies": 3,
         "active": 0,
-        "requests": [],
-        "nodes": [
-          {
-            "id": 7036400,
-            "lifetime": -1.0,
-            "flags": 4
-          }
-        ]
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
       },
       {
+        "version": "hotfix1",
         "copies": 3,
         "active": 1,
-        "requests": [
+        "behaviorRequests": [
+          700000410
+        ],
+        "modes": [
           {
-            "behavior": 700000410,
-            "active": true,
-            "instant": true,
-            "payload": "840300000000000000000000000020400101"
+            "mode": 0,
+            "reference": 700000410
           }
         ],
-        "nodes": [
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "version": "beta2",
+        "copies": 0,
+        "active": 0,
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "version": "beta2",
+        "copies": 0,
+        "active": 1,
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "version": "beta2",
+        "copies": 1,
+        "active": 0,
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "version": "beta2",
+        "copies": 1,
+        "active": 1,
+        "behaviorRequests": [
+          700000410
+        ],
+        "modes": [
           {
-            "id": 7036400,
-            "lifetime": -1.0,
-            "flags": 4
+            "mode": 1,
+            "reference": 30908110
           }
-        ]
+        ],
+        "projectileLookups": [
+          30908110
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 700000410,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 900
+          }
+        ],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "version": "beta2",
+        "copies": 2,
+        "active": 0,
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "version": "beta2",
+        "copies": 2,
+        "active": 1,
+        "behaviorRequests": [
+          700000410
+        ],
+        "modes": [
+          {
+            "mode": 1,
+            "reference": 30908110
+          }
+        ],
+        "projectileLookups": [
+          30908110
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 700000410,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 900
+          }
+        ],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "version": "beta2",
+        "copies": 3,
+        "active": 0,
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "version": "beta2",
+        "copies": 3,
+        "active": 1,
+        "behaviorRequests": [
+          700000410
+        ],
+        "modes": [
+          {
+            "mode": 1,
+            "reference": 30908110
+          }
+        ],
+        "projectileLookups": [
+          30908110
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 700000410,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 900
+          }
+        ],
+        "meleeRequests": [],
+        "effectGrants": []
+      }
+    ],
+    "relatedEvents": [
+      {
+        "judge": 7400,
+        "equipped": false,
+        "behaviorRequests": [
+          700000400
+        ],
+        "modes": [
+          {
+            "mode": 1,
+            "reference": 30908010
+          }
+        ],
+        "projectileLookups": [
+          30908010
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 700000400,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 900
+          }
+        ],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "judge": 7400,
+        "equipped": true,
+        "behaviorRequests": [
+          700000400
+        ],
+        "modes": [
+          {
+            "mode": 1,
+            "reference": 30908010
+          }
+        ],
+        "projectileLookups": [
+          30908010
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 700000400,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 900
+          }
+        ],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "judge": 7401,
+        "equipped": false,
+        "behaviorRequests": [],
+        "modes": [],
+        "projectileLookups": [],
+        "queued": [],
+        "meleeRequests": [],
+        "effectGrants": []
+      },
+      {
+        "judge": 7401,
+        "equipped": true,
+        "behaviorRequests": [
+          700000401
+        ],
+        "modes": [
+          {
+            "mode": 1,
+            "reference": 30908011
+          }
+        ],
+        "projectileLookups": [
+          30908011
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 700000401,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 900
+          }
+        ],
+        "meleeRequests": [],
+        "effectGrants": []
       }
     ],
     "projectile": [
@@ -10565,6 +10808,16 @@
       }
     ]
   },
+  "parameterReferences": {
+    "projectile": [],
+    "effect": [
+      [
+        "Bullet",
+        30908110,
+        "spEffectId0"
+      ]
+    ]
+  },
   "rows": {
     "7036400": {
       "stateInfo": 2061,
@@ -10652,7 +10905,7 @@
     "disableHitSpEffect": 0
   },
   "native": {
-    "animation": "27D0F10 / 27D0400 → 40CD80 → 668B30",
+    "animation": "27D0F10 / 27D0400 → 40CD80 → 668B30 → 3975D0 → 384340 → 383ED0 → 4B77C0",
     "projectile": "343280",
     "unlink": "4507C0 → 44F180 / 452870 / 44B800 → 3C7FD0",
     "rejoin": "450680 → 44F230 / 44DF30 → 3C7FD0",
@@ -10660,20 +10913,18 @@
     "hp": "506EC0"
   },
   "stubs": [
-    "0x27d0640 isolated actor context / hand identity / empty animation reference list",
-    "0x3d4180 isolated actor context / hand identity / empty animation reference list",
-    "0x3d4c10 isolated actor context / hand identity / empty animation reference list",
-    "0x4d1b20 isolated actor context / hand identity / empty animation reference list",
+    "0x3d4180 isolated actor context / hand identity",
+    "0x3d4c10 isolated actor context / hand identity",
+    "0x4d1b20 isolated actor context / hand identity",
     "0x4e78a0 network-message identity/transport only; no remote delivery",
     "0x4e78c0 network-message identity/transport only; no remote delivery",
-    "0x66b2d0 isolated actor context / hand identity / empty animation reference list",
-    "0xea76f0 isolated actor context / hand identity / empty animation reference list",
-    "0xea9a60 isolated actor context / hand identity / empty animation reference list",
+    "0x66b2d0 isolated actor context / hand identity",
+    "0xea76f0 isolated actor context / hand identity",
+    "0xea9a60 isolated actor context / hand identity",
     "214E8D0 isolated 0x88-byte allocation; native constructor and insertion",
     "2167950/21674E0/2167A40 monotonic notification timestamp fixture",
     "347700 successful projectile recorder, without scene collision",
-    "3975D0 Behavior request recorder; active/stop and conditional-state gates are native",
-    "3CED90 isolated actor context",
+    "3CED90 isolated animation-owner context",
     "3D3390 false special owner predicate; 51B920/6AF640 notification sinks; EA0CA0 absent notification mapping",
     "42C120 explicit source actor identity",
     "519140 explicit network-handle recipient lookup",
@@ -10690,12 +10941,14 @@
     "native self-grant mode 7 and local actor; network singleton present with no peer",
     "network messages and linked recipient identity are supplied; original source map and recipient list insertion/erase are executed",
     "owner vtable +148 false; allocator +68 free recorder",
-    "synthetic player virtuals and equipped weapon 1000",
+    "pinned Beta2 Behavior table is the only input changed in the versioned dispatch control",
+    "selected animation event and explicit attachment transform; 4B77C0 queues are observed before scene insertion",
+    "synthetic animation-owner virtuals and equipped weapon 1000",
     "tether map/list allocator interface with exact 48/24-byte requests; native insert/erase maintained"
   ],
   "routeConfirmed": false,
   "unresolved": [
-    "The current animation selects a melee behavior; no reference to Bullet 30908110 remains in BehaviorParam_PC. Direct projectile/leaf probes below do not establish automatic application."
+    "Hotfix1 dispatch reaches mode 0 for Behavior 700000410 and emits no projectile, melee request or effect grant. Beta2 mode 1 queues Bullet 30908110. Alternate runtime routes and stacking remain unverified."
   ],
   "gameplayVerified": false
 }

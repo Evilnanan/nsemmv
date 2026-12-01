@@ -898,15 +898,23 @@ describe("MMV effect details", () => {
       readFileSync(new URL("../../data/effect-ironeye-ultimate-evidence.json", import.meta.url)),
     ).digest("hex"));
   });
-  it("separates Scholar tether eligibility time from wall time and repeated ultimate applications", () => {
+  it("keeps the Hotfix1 tether result separate from the legacy projectile and direct effect timing", () => {
     const detail = effectDetail(7036400)!;
     expect(detail.stacking).toBe("待确认");
     expect(detail.stackingDetail).toBe("");
     expect(scholarTether.routeConfirmed).toBe(false);
     expect(detail.blocks).toEqual([]);
-    expect(detail.notes).toEqual(["本版本的连结持续伤害触发路径尚未确认。"]);
-    for (const row of scholarTether.checks.dispatch)
-      expect(row.requests).toHaveLength(row.copies && row.active ? 1 : 0);
+    expect(detail.notes).toEqual(["Hotfix1 的连结动作未触发此持续伤害。"]);
+    for (const row of scholarTether.checks.dispatch) {
+      const invoked = Boolean(row.copies && row.active);
+      const legacy = row.version === "beta2";
+      expect(row.behaviorRequests).toEqual(invoked ? [700000410] : []);
+      expect(row.queued).toHaveLength(invoked && legacy ? 1 : 0);
+      expect(row.projectileLookups).toEqual(invoked && legacy ? [30908110] : []);
+      expect(row.meleeRequests).toEqual([]);
+      expect(row.effectGrants).toEqual([]);
+    }
+    expect(scholarTether.checks.relatedEvents.filter(row => row.queued.length)).toHaveLength(3);
     for (const row of scholarTether.checks.unlink) {
       expect(row.paused).toBe(row.before);
       expect(row.after).toBeLessThan(row.before);
