@@ -723,6 +723,16 @@ if not args.extract_only:
     assert mixed_fields['coreEvidenceSha256'] == hashlib.sha256(mixed_magic_path.read_bytes()).hexdigest()
     assert [row[5] for row in mixed_fields['fieldPaths']] == [7034205, 7034206, 7034208]
     assert {k: len(v) for k, v in mixed_fields['checks'].items()} == dict(heal=18, stamina=96, extension=15, launch=18, recipient=36, timing=45, filter=3, connected=18)
+mixed_lightning_path = ROOT / 'data/effect-mixed-magic-lightning-evidence.json'
+mixed_lightning = json.loads(mixed_lightning_path.read_text())
+if not args.extract_only:
+    assert mixed_lightning['schema'] == 1 and mixed_lightning['regulationSha256'] == catalog['regulationSha256']
+    assert mixed_lightning['exeSha256'] == evidence['exeSha256'] and not mixed_lightning['gameplayVerified']
+    assert mixed_lightning['paramSha256'] == evidence['paramSha256']
+    assert mixed_lightning['paramHashes']['Magic'] == mixed_magic['paramHashes']['Magic']
+    assert mixed_lightning['coreEvidenceSha256'] == hashlib.sha256(mixed_magic_path.read_bytes()).hexdigest()
+    assert (mixed_lightning['magic'], mixed_lightning['baseline'], mixed_lightning['marker'], mixed_lightning['emission']) == (8002, 1800200, 7034202, 7034203)
+    assert {k: len(v) for k, v in mixed_lightning['checks'].items()} == dict(launch=36, repeat=54, attack=14, contact=10)
 revenant_self_path = ROOT / 'data/effect-revenant-self-evidence.json'
 revenant_self = json.loads(revenant_self_path.read_text())
 if not args.extract_only:
@@ -1284,6 +1294,7 @@ if args.extract:
             if root == mixed_defense['root']:
                 needed.update((mixed_defense['baseline'], mixed_defense['bonus'], mixed_parry['baseline'], mixed_parry['bonus']))
                 needed.update(row[5] for row in mixed_fields['fieldPaths'])
+                needed.update(mixed_lightning[key] for key in ('baseline', 'marker', 'emission'))
             if root == recovery['root']:
                 needed.add(recovery['leaf'])
             if root == guardian_skill['root']:
@@ -1584,7 +1595,7 @@ def block(id, phase, linked, known_states=frozenset()):
 
 STACKING_RULES = {
     'unknown': ('待确认', '', []),
-    'mixed-magic': ('不可叠加', '重复装备（含两个同名版本）不叠加增伤和耗蓝增幅', ['mixed-magic', 'mixed-magic-defense', 'mixed-magic-parry', 'mixed-magic-fields']),
+    'mixed-magic': ('不可叠加', '重复装备（含两个同名版本）不叠加增伤和耗蓝增幅，也不会重复触发雷步落雷', ['mixed-magic', 'mixed-magic-defense', 'mixed-magic-parry', 'mixed-magic-fields', 'mixed-magic-lightning']),
     'revenant-self': ('不可叠加', '重复装备不增强效果；多名家人同时出战时，可同时获得各自增益', ['revenant-self']),
     'random-enchant': ('不可叠加', '重复装备不增强附魔；同一只手再次触发会替换原随机附魔并刷新持续时间', ['random-enchant']),
     'critical-normal': ('可叠加', '普通版重复装备时倍率相乘；两条合计 +39.24%', ['critical-attack']),
@@ -3210,12 +3221,17 @@ for id, effect in source['effects'].items():
             dict(source=7034208, phase='魔雷圣寒风命中时', linked=True,
                  values=[['属性承伤倍率', '+20%']], scope=[], restrictions=['命中的敌人'], duration=20, interval=None),
         ])
+        lightning = mixed_lightning['emissionLifetime']
+        assert fields['7034202']['cycleOccurrenceSpEffectId'] == 7034203
+        assert fields['7034203']['effectEndurance'] == lightning == 1.5
+        blocks.append(dict(source=7034203, branches=[1800200, 7034202], phase='雷步闪避时', linked=True,
+                           values=[['追加落雷', '约 ' + num(lightning) + ' 秒冷却']],
+                           scope=[], restrictions=[], duration=None, interval=None))
         notes.append('雷圣的额外延长计时为10秒；期间重施不会刷新，计时结束后可重新获得。重复装备不会进一步延长。')
         notes.append('火圣、魔圣和寒风的附加效果各自不叠加，重复命中会刷新持续时间。火圣首次命中立即回血，刷新时保留原有回血节奏。')
         notes.append('魔圣减耗与其他攻击精力消耗倍率相乘，并可受延长法术效果时间影响。')
         notes.append('纯圣两部分防护、雷圣自动弹反及其额外延长计时均可受延长法术效果时间影响。')
         notes.append('与减少法术专注值消耗的效果按乘法计算。')
-        notes.append('雷步的追加落雷仍待核对。')
         rule = 'mixed-magic'
     if id == '6840200':
         assert roots[0]['ultimateArtGaugeRate'] == roots[0]['ultimateArtGaugeChargeRate'] == 0.85
@@ -3555,6 +3571,7 @@ research['runeRateEvidenceSha256'] = hashlib.sha256(rune_rate_path.read_bytes())
 research['hitStaminaEvidenceSha256'] = hashlib.sha256(hit_stamina_path.read_bytes()).hexdigest()
 research['spellDurationEvidenceSha256'] = hashlib.sha256(spell_duration_path.read_bytes()).hexdigest()
 research['ironeyeObservationEvidenceSha256'] = hashlib.sha256(observation_path.read_bytes()).hexdigest()
+research['mixedMagicLightningEvidenceSha256'] = hashlib.sha256(mixed_lightning_path.read_bytes()).hexdigest()
 research['mixedMagicFieldsEvidenceSha256'] = hashlib.sha256(mixed_fields_path.read_bytes()).hexdigest()
 research['mixedMagicParryEvidenceSha256'] = hashlib.sha256(mixed_parry_path.read_bytes()).hexdigest()
 research['mixedMagicDefenseEvidenceSha256'] = hashlib.sha256(mixed_defense_path.read_bytes()).hexdigest()

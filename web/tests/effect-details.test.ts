@@ -1,4 +1,5 @@
 import mixedMagicFields from "../../data/effect-mixed-magic-fields-evidence.json";
+import mixedMagicLightning from "../../data/effect-mixed-magic-lightning-evidence.json";
 import mixedMagicParry from "../../data/effect-mixed-magic-parry-evidence.json";
 import mixedMagicDefense from "../../data/effect-mixed-magic-defense-evidence.json";
 import mixedMagic from "../../data/effect-mixed-magic-evidence.json";
@@ -124,7 +125,7 @@ describe("MMV effect details", () => {
   it("describes the three field effects with their own targets, refresh rules and durations", () => {
     for (const id of [7034200, 7034201]) {
       const detail = effectDetail(id)!;
-      expect(detail.blocks.slice(4)).toMatchObject([
+      expect(detail.blocks.slice(4, 7)).toMatchObject([
         { source: 7034205, duration: 3, interval: 0.5, restrictions: ["自身、队友"], values: [["HP恢复", "10＋最大 HP 的 1%"]] },
         { source: 7034206, duration: 8, interval: null, restrictions: ["自身、队友"], values: [["攻击精力消耗", "-35%"]] },
         { source: 7034208, duration: 20, interval: null, restrictions: ["命中的敌人"], values: [["属性承伤倍率", "+20%"]] },
@@ -137,6 +138,32 @@ describe("MMV effect details", () => {
     expect(healing.find(row => row.hits.some(time => time === 0.2))?.pulses).toEqual(healing.find(row => row.hits.length === 1)?.pulses);
     expect(research.mixedMagicFieldsEvidenceSha256).toBe(createHash("sha256").update(
       readFileSync(new URL("../../data/effect-mixed-magic-fields-evidence.json", import.meta.url)),
+    ).digest("hex"));
+  });
+
+  it("reports the extra lightning and preserves its independent retrigger interval", () => {
+    expect(mixedMagicLightning.checks.launch).toHaveLength(36);
+    for (const row of mixedMagicLightning.checks.launch) {
+      expect(row.lookups).toEqual(row.copies ? [12692020] : []);
+      expect(row.queued).toHaveLength(row.copies ? 1 : 0);
+    }
+    for (const row of mixedMagicLightning.checks.repeat) {
+      const expected = row.copies
+        ? row.times.filter(time => time === 0 || time >= 1.6).map(time => Math.round(time * row.fps) + 1)
+        : [];
+      expect(row.frames).toEqual(expected);
+    }
+    for (const id of [7034200, 7034201]) {
+      const detail = effectDetail(id)!;
+      expect(detail.blocks.find(block => block.source === 7034203)).toMatchObject({
+        phase: "雷步闪避时", values: [["追加落雷", "约 1.5 秒冷却"]], duration: null, interval: null,
+      });
+      expect(detail.stackingDetail).toContain("不会重复触发雷步落雷");
+      expect(research.effects[id.toString() as "7034200"].evidence).toContain("mixed-magic-lightning");
+    }
+    expect(mixedMagicLightning.gameplayVerified).toBe(false);
+    expect(research.mixedMagicLightningEvidenceSha256).toBe(createHash("sha256").update(
+      readFileSync(new URL("../../data/effect-mixed-magic-lightning-evidence.json", import.meta.url)),
     ).digest("hex"));
   });
 
@@ -224,7 +251,6 @@ describe("MMV effect details", () => {
       expect(detail.blocks.slice(0, 2).map(b => b.phase)).toEqual(["混合魔法", "施法时"]);
       expect(detail.blocks[0].scope).toEqual([]);
       expect(detail.notes.join()).toContain("按乘法计算");
-      expect(detail.notes.join()).toContain("雷步的追加落雷仍待核对");
       expect(research.effects[id.toString() as "7034200"].evidence).toContain("mixed-magic");
     }
     expect(mixedMagic.gameplayVerified).toBe(false);

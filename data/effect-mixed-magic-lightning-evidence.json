@@ -1,0 +1,1796 @@
+{
+  "schema": 1,
+  "effects": [
+    7034200,
+    7034201
+  ],
+  "root": 9200006,
+  "magic": 8002,
+  "baseline": 1800200,
+  "marker": 7034202,
+  "emission": 7034203,
+  "emissionLifetime": 1.5,
+  "behavior": 841010001,
+  "projectile": 12692020,
+  "exeSha256": "9545e8732919bb6a63904cb73223641b3c4f9a67869be5722612acca413e8b3a",
+  "regulationSha256": "f7c39ad0cad7653530df4c119b96c9b09abc0d38dccf32dd649275a160bf0342",
+  "paramSha256": "07ec636c5565d4551efeb53e6f08bc633b2aa4f2129f13c61b0638d69b1bc176",
+  "paramHashes": {
+    "AtkParam_Pc": "1ec1893420053cbfb06e3efb269ade4ba9d6a617d1d3dbb370e837847be05676",
+    "BehaviorParam_PC": "f8fa3fd27cb98d45a3e24c69d71d8751df9202e6e379dc34fd77d4ef2e1240bb",
+    "Bullet": "ddce4888040a061cf982a237e8f6e3ddce5f2162a238865a072f75d27b5e9d44",
+    "Magic": "17742eeafe4fade863f3a7ee5f7ff483bd4897f765802fe4a1954dfa8107b63e"
+  },
+  "coreEvidenceSha256": "0070e66bc61a17c7d4b109df48eb51fd4583a1bd8ac47f2c434366ef8cc0a9e4",
+  "assetHashes": {
+    "tae": "95d7311419d4972a7047904cfde1c50c49f893fba2439d56da587fd7aa0d1cc8",
+    "weapon": "28adf74850c88ca0b4bb01f355c4f1f8e1b662a56d77894ae74d591b72c1a0ea"
+  },
+  "graph": {
+    "binding": {
+      "selector": 30640,
+      "bindingSet": 38863,
+      "binding": 43558,
+      "member": "selectedGeneratorIndex",
+      "variable": 379,
+      "name": "RollingVariationIndex",
+      "stringSet": 14,
+      "names": 20
+    },
+    "index": 8,
+    "clips": [
+      "a527_040080",
+      "a527_040081",
+      "a527_040082",
+      "a527_040083"
+    ],
+    "hashes": {
+      "hks": "96339bb15f57559cd42a940d616fcc2a18a10f50845cfc22b46b356ab66c3b29",
+      "graph": "8ea4b1c176f25d804890d5c08b90fbaf077581ae67ca73a7a9ef47655f8b6b32"
+    }
+  },
+  "events": [
+    {
+      "animation": 40080,
+      "payload": "5a556b00000000000000000000000000",
+      "start": 0.0,
+      "end": 0.06666667014360428
+    },
+    {
+      "animation": 40081,
+      "payload": "5a556b00000000000000000000000000",
+      "start": 0.0,
+      "end": 0.06666667759418488
+    },
+    {
+      "animation": 40082,
+      "payload": "5a556b00000000000000000000000000",
+      "start": 0.0,
+      "end": 0.06666667014360428
+    },
+    {
+      "animation": 40083,
+      "payload": "5a556b00000000000000000000000000",
+      "start": 0.0,
+      "end": 0.06666667014360428
+    }
+  ],
+  "checks": {
+    "launch": [
+      {
+        "animation": 40080,
+        "copies": 0,
+        "fps": 30,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40080,
+        "copies": 0,
+        "fps": 60,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40080,
+        "copies": 0,
+        "fps": 120,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40080,
+        "copies": 1,
+        "fps": 30,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40080,
+        "copies": 1,
+        "fps": 60,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40080,
+        "copies": 1,
+        "fps": 120,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40080,
+        "copies": 3,
+        "fps": 30,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40080,
+        "copies": 3,
+        "fps": 60,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40080,
+        "copies": 3,
+        "fps": 120,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40081,
+        "copies": 0,
+        "fps": 30,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40081,
+        "copies": 0,
+        "fps": 60,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40081,
+        "copies": 0,
+        "fps": 120,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40081,
+        "copies": 1,
+        "fps": 30,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40081,
+        "copies": 1,
+        "fps": 60,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40081,
+        "copies": 1,
+        "fps": 120,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40081,
+        "copies": 3,
+        "fps": 30,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40081,
+        "copies": 3,
+        "fps": 60,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40081,
+        "copies": 3,
+        "fps": 120,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40082,
+        "copies": 0,
+        "fps": 30,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40082,
+        "copies": 0,
+        "fps": 60,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40082,
+        "copies": 0,
+        "fps": 120,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40082,
+        "copies": 1,
+        "fps": 30,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40082,
+        "copies": 1,
+        "fps": 60,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40082,
+        "copies": 1,
+        "fps": 120,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40082,
+        "copies": 3,
+        "fps": 30,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40082,
+        "copies": 3,
+        "fps": 60,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40082,
+        "copies": 3,
+        "fps": 120,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40083,
+        "copies": 0,
+        "fps": 30,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40083,
+        "copies": 0,
+        "fps": 60,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40083,
+        "copies": 0,
+        "fps": 120,
+        "requests": [],
+        "lookups": [],
+        "queued": []
+      },
+      {
+        "animation": 40083,
+        "copies": 1,
+        "fps": 30,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40083,
+        "copies": 1,
+        "fps": 60,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40083,
+        "copies": 1,
+        "fps": 120,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40083,
+        "copies": 3,
+        "fps": 30,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40083,
+        "copies": 3,
+        "fps": 60,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      },
+      {
+        "animation": 40083,
+        "copies": 3,
+        "fps": 120,
+        "requests": [
+          {
+            "frame": 1,
+            "behavior": 841010001,
+            "slot": 4294967295,
+            "args": [
+              16,
+              16,
+              1,
+              0,
+              255
+            ],
+            "payload": "8903000002ff000000000000000080bf0101"
+          }
+        ],
+        "lookups": [
+          12692020
+        ],
+        "queued": [
+          {
+            "kind": 0,
+            "behavior": 841010001,
+            "magic": -1,
+            "bullet": -1,
+            "goods": -1,
+            "dummy": 905
+          }
+        ]
+      }
+    ],
+    "repeat": [
+      {
+        "fps": 30,
+        "copies": 0,
+        "times": [
+          0,
+          0.4
+        ],
+        "frames": []
+      },
+      {
+        "fps": 30,
+        "copies": 0,
+        "times": [
+          0,
+          1
+        ],
+        "frames": []
+      },
+      {
+        "fps": 30,
+        "copies": 0,
+        "times": [
+          0,
+          1.45
+        ],
+        "frames": []
+      },
+      {
+        "fps": 30,
+        "copies": 0,
+        "times": [
+          0,
+          1.6
+        ],
+        "frames": []
+      },
+      {
+        "fps": 30,
+        "copies": 0,
+        "times": [
+          0,
+          2
+        ],
+        "frames": []
+      },
+      {
+        "fps": 30,
+        "copies": 0,
+        "times": [
+          0,
+          0.4,
+          1.6
+        ],
+        "frames": []
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "times": [
+          0,
+          0.4
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "times": [
+          0,
+          1
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "times": [
+          0,
+          1.45
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "times": [
+          0,
+          1.6
+        ],
+        "frames": [
+          1,
+          49
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "times": [
+          0,
+          2
+        ],
+        "frames": [
+          1,
+          61
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 1,
+        "times": [
+          0,
+          0.4,
+          1.6
+        ],
+        "frames": [
+          1,
+          49
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "times": [
+          0,
+          0.4
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "times": [
+          0,
+          1
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "times": [
+          0,
+          1.45
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "times": [
+          0,
+          1.6
+        ],
+        "frames": [
+          1,
+          49
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "times": [
+          0,
+          2
+        ],
+        "frames": [
+          1,
+          61
+        ]
+      },
+      {
+        "fps": 30,
+        "copies": 3,
+        "times": [
+          0,
+          0.4,
+          1.6
+        ],
+        "frames": [
+          1,
+          49
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "times": [
+          0,
+          0.4
+        ],
+        "frames": []
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "times": [
+          0,
+          1
+        ],
+        "frames": []
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "times": [
+          0,
+          1.45
+        ],
+        "frames": []
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "times": [
+          0,
+          1.6
+        ],
+        "frames": []
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "times": [
+          0,
+          2
+        ],
+        "frames": []
+      },
+      {
+        "fps": 60,
+        "copies": 0,
+        "times": [
+          0,
+          0.4,
+          1.6
+        ],
+        "frames": []
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "times": [
+          0,
+          0.4
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "times": [
+          0,
+          1
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "times": [
+          0,
+          1.45
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "times": [
+          0,
+          1.6
+        ],
+        "frames": [
+          1,
+          97
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "times": [
+          0,
+          2
+        ],
+        "frames": [
+          1,
+          121
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 1,
+        "times": [
+          0,
+          0.4,
+          1.6
+        ],
+        "frames": [
+          1,
+          97
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "times": [
+          0,
+          0.4
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "times": [
+          0,
+          1
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "times": [
+          0,
+          1.45
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "times": [
+          0,
+          1.6
+        ],
+        "frames": [
+          1,
+          97
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "times": [
+          0,
+          2
+        ],
+        "frames": [
+          1,
+          121
+        ]
+      },
+      {
+        "fps": 60,
+        "copies": 3,
+        "times": [
+          0,
+          0.4,
+          1.6
+        ],
+        "frames": [
+          1,
+          97
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "times": [
+          0,
+          0.4
+        ],
+        "frames": []
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "times": [
+          0,
+          1
+        ],
+        "frames": []
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "times": [
+          0,
+          1.45
+        ],
+        "frames": []
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "times": [
+          0,
+          1.6
+        ],
+        "frames": []
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "times": [
+          0,
+          2
+        ],
+        "frames": []
+      },
+      {
+        "fps": 120,
+        "copies": 0,
+        "times": [
+          0,
+          0.4,
+          1.6
+        ],
+        "frames": []
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "times": [
+          0,
+          0.4
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "times": [
+          0,
+          1
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "times": [
+          0,
+          1.45
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "times": [
+          0,
+          1.6
+        ],
+        "frames": [
+          1,
+          193
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "times": [
+          0,
+          2
+        ],
+        "frames": [
+          1,
+          241
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 1,
+        "times": [
+          0,
+          0.4,
+          1.6
+        ],
+        "frames": [
+          1,
+          193
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "times": [
+          0,
+          0.4
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "times": [
+          0,
+          1
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "times": [
+          0,
+          1.45
+        ],
+        "frames": [
+          1
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "times": [
+          0,
+          1.6
+        ],
+        "frames": [
+          1,
+          193
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "times": [
+          0,
+          2
+        ],
+        "frames": [
+          1,
+          241
+        ]
+      },
+      {
+        "fps": 120,
+        "copies": 3,
+        "times": [
+          0,
+          0.4,
+          1.6
+        ],
+        "frames": [
+          1,
+          193
+        ]
+      }
+    ],
+    "attack": [
+      {
+        "bullet": 12692020,
+        "hitChild": 12692022,
+        "intervalChild": -1,
+        "historyLifetime": 0.30000001192092896,
+        "attack": {
+          "attack": 0,
+          "radius": 0.10000000149011612
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692022,
+        "hitChild": 12692023,
+        "intervalChild": 12692029,
+        "historyLifetime": 0.30000001192092896,
+        "attack": {
+          "attack": 0,
+          "radius": 0.10000000149011612
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692023,
+        "hitChild": 12692024,
+        "intervalChild": 12692029,
+        "historyLifetime": 0.30000001192092896,
+        "attack": {
+          "attack": 0,
+          "radius": 0.10000000149011612
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692024,
+        "hitChild": 12692025,
+        "intervalChild": 12692029,
+        "historyLifetime": 0.30000001192092896,
+        "attack": {
+          "attack": 0,
+          "radius": 0.10000000149011612
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692025,
+        "hitChild": 12692026,
+        "intervalChild": 12692029,
+        "historyLifetime": 0.30000001192092896,
+        "attack": {
+          "attack": 0,
+          "radius": 0.10000000149011612
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692026,
+        "hitChild": -1,
+        "intervalChild": 12692029,
+        "historyLifetime": 0.30000001192092896,
+        "attack": {
+          "attack": 0,
+          "radius": 0.10000000149011612
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692029,
+        "hitChild": 12692030,
+        "intervalChild": -1,
+        "historyLifetime": 0.5,
+        "attack": {
+          "attack": 0,
+          "radius": 0.10000000149011612
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692030,
+        "hitChild": 12692031,
+        "intervalChild": -1,
+        "historyLifetime": 0.5,
+        "attack": {
+          "attack": 0,
+          "radius": 0.10000000149011612
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692031,
+        "hitChild": 12692032,
+        "intervalChild": -1,
+        "historyLifetime": 0.5,
+        "attack": {
+          "attack": 12692012,
+          "radius": 1.2999999523162842
+        },
+        "thunderBase": 186
+      },
+      {
+        "bullet": 12692032,
+        "hitChild": -1,
+        "intervalChild": 12692033,
+        "historyLifetime": 0.5,
+        "attack": {
+          "attack": 12692012,
+          "radius": 0.30000001192092896
+        },
+        "thunderBase": 186
+      },
+      {
+        "bullet": 12692033,
+        "hitChild": 12692034,
+        "intervalChild": -1,
+        "historyLifetime": 0.5,
+        "attack": {
+          "attack": 0,
+          "radius": 0.10000000149011612
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692034,
+        "hitChild": 12692035,
+        "intervalChild": -1,
+        "historyLifetime": 0.5,
+        "attack": {
+          "attack": 0,
+          "radius": 1.0
+        },
+        "thunderBase": 0
+      },
+      {
+        "bullet": 12692035,
+        "hitChild": 12692036,
+        "intervalChild": -1,
+        "historyLifetime": 0.5,
+        "attack": {
+          "attack": 12692016,
+          "radius": 0.5
+        },
+        "thunderBase": 50
+      },
+      {
+        "bullet": 12692036,
+        "hitChild": -1,
+        "intervalChild": -1,
+        "historyLifetime": 0.5,
+        "attack": {
+          "attack": 12692016,
+          "radius": 0.5
+        },
+        "thunderBase": 50
+      }
+    ],
+    "contact": [
+      {
+        "lifetime": 0.3,
+        "fps": 30,
+        "expiryFrame": 10
+      },
+      {
+        "lifetime": 0.3,
+        "fps": 60,
+        "expiryFrame": 18
+      },
+      {
+        "lifetime": 0.3,
+        "fps": 120,
+        "expiryFrame": 36
+      },
+      {
+        "lifetime": 0.5,
+        "fps": 30,
+        "expiryFrame": 16
+      },
+      {
+        "lifetime": 0.5,
+        "fps": 60,
+        "expiryFrame": 30
+      },
+      {
+        "lifetime": 0.5,
+        "fps": 120,
+        "expiryFrame": 61
+      },
+      {
+        "lifetime": 0.3,
+        "order": [
+          123,
+          456
+        ],
+        "head": 456,
+        "repeatedLowIdAccepted": true
+      },
+      {
+        "lifetime": 0.3,
+        "order": [
+          456,
+          123
+        ],
+        "head": 456,
+        "repeatedLowIdAccepted": true
+      },
+      {
+        "lifetime": 0.5,
+        "order": [
+          123,
+          456
+        ],
+        "head": 456,
+        "repeatedLowIdAccepted": true
+      },
+      {
+        "lifetime": 0.5,
+        "order": [
+          456,
+          123
+        ],
+        "head": 456,
+        "repeatedLowIdAccepted": true
+      }
+    ]
+  },
+  "native": {
+    "events": "27D0F10 → 27D0400 → 410CA0 → 40FF20",
+    "emission": "5057D0 → 50ACD0 → 50AA20 → 397570 → 3975D0",
+    "queue": "3975D0 → 384340 → 383ED0 → 384BC0 → 4B77C0",
+    "attackSetup": "362C10 → 34A890",
+    "contact": "36158D → 52E760 / 52DE70, 52E7F0"
+  },
+  "fixtures": [
+    "Selected animation events and frame schedule; actor identity and notification sinks.",
+    "Native shot arguments transferred to an isolated request-conversion actor with a fixed transform.",
+    "Shot queue and attack-instance setup recorded at native submission boundaries.",
+    "Contact gate receives explicit target identities and a referenced hit-history list.",
+    "Scene placement, collision scheduling and final damage are outside this probe."
+  ],
+  "gameplayVerified": false
+}
